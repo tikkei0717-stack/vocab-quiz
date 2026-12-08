@@ -18,22 +18,22 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 h-[100dvh] overflow-hidden flex flex-col">
 
   <!-- ヘッダー -->
-  <header class="bg-blue-600 text-white shadow-md sticky top-0 z-20">
-    <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+  <header class="bg-blue-600 text-white shadow-sm shrink-0 z-20">
+    <div class="max-w-md mx-auto px-3.5 h-11 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <button id="btn-abort" type="button" class="hidden items-center gap-1 text-sm font-medium bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-3 py-1.5 rounded-lg transition">
-          <span>← 中断して戻る</span>
+        <button id="btn-abort" type="button" class="hidden items-center gap-1 text-xs font-bold bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-2.5 py-1 rounded-lg transition">
+          <span>← 中断</span>
         </button>
-        <h1 id="header-title" class="text-base font-bold tracking-wide">英単語穴埋め SRS</h1>
+        <h1 id="header-title" class="text-sm font-bold tracking-wide">英単語穴埋め SRS</h1>
       </div>
       <div class="flex items-center gap-2">
-        <button id="btn-toggle-list" type="button" class="text-xs font-bold bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-3 py-1.5 rounded-lg transition">
+        <button id="btn-toggle-list" type="button" class="text-xs font-bold bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-2.5 py-1 rounded-lg transition">
           一覧・復習予定
         </button>
-        <div id="header-progress" class="hidden text-xs font-semibold bg-blue-500/80 px-2.5 py-1 rounded-full">
+        <div id="header-progress" class="hidden text-xs font-semibold bg-blue-500/80 px-2.5 py-0.5 rounded-full">
           1 / 10
         </div>
       </div>
@@ -41,7 +41,7 @@
   </header>
 
   <!-- メインコンテナ -->
-  <main class="flex-1 max-w-md w-full mx-auto px-4 py-5 flex flex-col">
+  <main class="flex-1 min-h-0 max-w-md w-full mx-auto px-3.5 py-2.5 flex flex-col overflow-hidden">
 
     <!-- ==================== 1. ホーム画面（セクション分けなし・ランダム出題） ==================== -->
     <section id="screen-home" class="screen active flex-col gap-4">
@@ -50,11 +50,11 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Today's Review</span>
             <h2 id="today-due-title" class="text-lg font-extrabold text-slate-900 mt-0.5">
-              今日の復習対象: 117問
+              今日の復習対象: 154問
             </h2>
           </div>
           <span id="total-summary" class="text-xs text-slate-500 font-semibold bg-slate-100 px-2.5 py-1 rounded-full">
-            全117問
+            全154問
           </span>
         </div>
 
@@ -75,111 +75,111 @@
           type="button"
           class="w-full bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 font-bold text-sm py-3 rounded-xl transition"
         >
-          全117問をランダムで開始する
+          全154問をランダムで開始する
         </button>
       </div>
     </section>
 
-    <!-- ==================== 2. クイズ画面 ==================== -->
-    <section id="screen-quiz" class="screen flex-col justify-between flex-1 gap-4">
-      <div class="flex flex-col gap-4">
+    <!-- ==================== 2. クイズ画面（iPhoneワン画面収まり最適化） ==================== -->
+    <section id="screen-quiz" class="screen flex-col justify-between flex-1 min-h-0 gap-2">
+      <div class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto">
         <!-- モード＆スケジュールバッジ -->
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between shrink-0">
           <div class="flex items-center gap-1.5">
-            <span id="quiz-mode-label" class="text-xs font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+            <span id="quiz-mode-label" class="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-full">
               今日の復習
             </span>
-            <span id="quiz-item-id" class="text-xs font-bold text-slate-500 bg-slate-200/70 px-2 py-1 rounded-full">
+            <span id="quiz-item-id" class="text-[11px] font-bold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full">
               #1
             </span>
           </div>
-          <span id="quiz-schedule-tag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+          <span id="quiz-schedule-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
             新規
           </span>
         </div>
 
         <!-- 意味 / Hint カード -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100">
-          <div class="text-xs font-bold text-blue-600 mb-1.5 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+        <div class="bg-white rounded-xl p-3 shadow-xs border border-blue-100 shrink-0">
+          <div class="text-[11px] font-bold text-blue-600 mb-0.5 flex items-center gap-1">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>
             <span>意味 / Hint</span>
           </div>
-          <p id="quiz-word-ja" class="text-lg font-bold text-slate-900 mb-2">
+          <p id="quiz-word-ja" class="text-base font-bold text-slate-900 mb-1.5 leading-snug">
             充電器
           </p>
-          <p id="quiz-phrase-ja" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <p id="quiz-phrase-ja" class="text-xs text-slate-600 leading-snug bg-slate-50 px-2.5 py-2 rounded-lg border border-slate-100">
             丸一日外出する前は、いつもモバイルバッテリーをバッグに入れている。
           </p>
         </div>
 
         <!-- フレーズ（穴埋め / 正解表示）カード -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-200">
-          <div class="text-xs font-bold text-blue-600 mb-2 flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
-            <span>フレーズ</span>
+        <div class="bg-white rounded-xl p-3.5 shadow-xs border border-blue-200 flex-1 min-h-0 flex flex-col justify-between overflow-y-auto">
+          <div>
+            <div class="text-[11px] font-bold text-blue-600 mb-1 flex items-center gap-1">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+              <span>フレーズ</span>
+            </div>
+            <p id="quiz-phrase-en" class="text-base font-medium text-slate-800 leading-snug tracking-normal">
+              I always pack a portable <span class="inline-block font-bold text-blue-600 px-1">(____)</span> in my bag before heading out for a long day.
+            </p>
           </div>
-          <p id="quiz-phrase-en" class="text-lg font-medium text-slate-800 leading-relaxed tracking-normal">
-            I always pack a portable <span class="inline-block font-bold text-blue-600 px-1">(____)</span> in my bag before heading out for a long day.
-          </p>
 
           <!-- 答え表示エリア（初期非表示） -->
-          <div id="answer-reveal-box" class="hidden mt-4 pt-4 border-t border-slate-100">
-            <div class="text-xs font-semibold text-slate-400 mb-1">正解の表現</div>
-            <div id="quiz-answer-word" class="text-xl font-extrabold text-blue-700 mb-3">
-              charger
+          <div id="answer-reveal-box" class="hidden mt-2.5 pt-2.5 border-t border-slate-100">
+            <div class="flex items-baseline gap-2 mb-1.5">
+              <span class="text-[11px] font-semibold text-slate-400 shrink-0">正解:</span>
+              <div id="quiz-answer-word" class="text-base font-extrabold text-blue-700 leading-tight">
+                charger
+              </div>
             </div>
 
             <!-- 語源・ニュアンス表示エリア -->
-            <div id="quiz-notes-box" class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex flex-col gap-2 text-left">
-              <div>
-                <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md mr-1.5">語源</span>
-                <span id="quiz-etymology" class="text-xs text-slate-700 leading-relaxed"></span>
+            <div id="quiz-notes-box" class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 flex flex-col gap-1.5 text-left">
+              <div class="leading-snug">
+                <span class="inline-block text-[10px] font-extrabold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded mr-1">語源</span>
+                <span id="quiz-etymology" class="text-[11px] text-slate-700"></span>
               </div>
-              <div class="pt-2 border-t border-slate-200/80">
-                <span class="inline-block text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md mr-1.5">ニュアンス</span>
-                <span id="quiz-nuance" class="text-xs text-slate-700 leading-relaxed"></span>
+              <div class="pt-1.5 border-t border-slate-200/80 leading-snug">
+                <span class="inline-block text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded mr-1">ニュアンス</span>
+                <span id="quiz-nuance" class="text-[11px] text-slate-700"></span>
               </div>
             </div>
-
           </div>
         </div>
       </div>
 
-      <!-- 下部アクションボタンエリア（Anki式復習間隔ボタン） -->
-      <div class="pt-2 pb-4">
+      <!-- 下部アクションボタンエリア（画面最下部に常時固定・スクロール不要） -->
+      <div class="shrink-0 pt-1 pb-2">
         <!-- 答えを見るボタン -->
-        <button id="btn-show-answer" type="button" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base py-4 rounded-2xl shadow-md shadow-blue-200 transition">
+        <button id="btn-show-answer" type="button" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base py-3.5 rounded-xl shadow-md shadow-blue-200 transition">
           答えを見る
         </button>
 
         <!-- Anki式 復習間隔選択ボタン群（初期非表示） -->
-        <div id="anki-buttons" class="hidden flex-col gap-2">
-          <div class="text-center text-xs font-bold text-slate-500 mb-0.5">
-            手応えに合わせて次回の復習日を選択
-          </div>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" data-interval="0" class="flex flex-col items-center justify-center bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border-2 border-rose-200 text-rose-700 py-3 px-1 rounded-2xl transition">
+        <div id="anki-buttons" class="hidden flex-col gap-1.5">
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-interval="0" class="flex flex-col items-center justify-center bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border-2 border-rose-200 text-rose-700 py-2 px-1 rounded-xl transition">
               <span class="text-xs font-extrabold">もう一度</span>
-              <span class="text-[11px] font-semibold mt-0.5">今日中</span>
+              <span class="text-[10px] font-semibold">今日中</span>
             </button>
-            <button type="button" data-interval="1" class="flex flex-col items-center justify-center bg-amber-50 hover:bg-amber-100 active:bg-amber-200 border-2 border-amber-200 text-amber-800 py-3 px-1 rounded-2xl transition">
+            <button type="button" data-interval="1" class="flex flex-col items-center justify-center bg-amber-50 hover:bg-amber-100 active:bg-amber-200 border-2 border-amber-200 text-amber-800 py-2 px-1 rounded-xl transition">
               <span class="text-xs font-extrabold">難しい</span>
-              <span class="text-[11px] font-semibold mt-0.5">1日後</span>
+              <span class="text-[10px] font-semibold">1日後</span>
             </button>
-            <button type="button" data-interval="3" class="flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-100 active:bg-blue-200 border-2 border-blue-200 text-blue-700 py-3 px-1 rounded-2xl transition">
+            <button type="button" data-interval="3" class="flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-100 active:bg-blue-200 border-2 border-blue-200 text-blue-700 py-2 px-1 rounded-xl transition">
               <span class="text-xs font-extrabold">普通</span>
-              <span class="text-[11px] font-semibold mt-0.5">3日後</span>
+              <span class="text-[10px] font-semibold">3日後</span>
             </button>
-            <button type="button" data-interval="7" class="flex flex-col items-center justify-center bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 border-2 border-emerald-200 text-emerald-700 py-3 px-1 rounded-2xl transition">
+            <button type="button" data-interval="7" class="flex flex-col items-center justify-center bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 border-2 border-emerald-200 text-emerald-700 py-2 px-1 rounded-xl transition">
               <span class="text-xs font-extrabold">簡単</span>
-              <span class="text-[11px] font-semibold mt-0.5">7日後</span>
+              <span class="text-[10px] font-semibold">7日後</span>
             </button>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-0.5">
-            <button type="button" data-interval="14" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-interval="14" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2 rounded-lg transition">
               余裕（14日後）
             </button>
-            <button type="button" data-interval="30" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">
+            <button type="button" data-interval="30" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2 rounded-lg transition">
               完璧（30日後）
             </button>
           </div>
@@ -214,8 +214,8 @@
     </section>
 
     <!-- ==================== 4. 一覧・復習予定画面 ==================== -->
-    <section id="screen-list" class="screen flex-col gap-3 pb-6">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 flex items-center justify-between">
+    <section id="screen-list" class="screen flex-col gap-3 flex-1 min-h-0 overflow-y-auto pb-6">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 flex items-center justify-between shrink-0">
         <div>
           <h2 class="text-sm font-extrabold text-slate-900">全単語一覧・復習スケジュール</h2>
           <p class="text-xs text-slate-500 mt-0.5">タップするとその単語1問をすぐ練習できます</p>
@@ -1441,6 +1441,393 @@
         phraseJa: "海外サプライヤーの品質監査レポートに関するあなたの徹底的な分析を高く評価しています。",
         etymology: "ラテン語 adpretiare（適正な価値を認める・値踏みする）。",
         nuance: "「感謝する」だけでなく、提案・努力・品質などの価値を「高く評価する・真価を認める」意味でも頻出。"
+      },
+      {
+        id: 118,
+        target: "the day ahead",
+        meaning: "これから始まる一日・今後の日々",
+        blankBefore: "I took a deep breath and prepared for the busy ",
+        blankAfter: ".",
+        phraseJa: "深呼吸をして、これから始まる忙しい一日に備えた。",
+        etymology: "day（一日）＋ ahead（前方に・先に）。時間を空間的な前方の道になぞらえた表現。",
+        nuance: "単なる「今日」ではなく、期待や課題を含んだ「これから迎える一日」を表す。"
+      },
+      {
+        id: 119,
+        target: "disturb",
+        meaning: "〜を邪魔する・妨げる",
+        blankBefore: "Sorry to ",
+        blankAfter: " you, but could you check this order?",
+        phraseJa: "お忙しいところすみませんが、この注文を確認していただけますか？",
+        etymology: "ラテン語 dis-（離れて・完全に）＋ turbare（かき乱す・動揺させる）。",
+        nuance: "静けさや集中・平穏を乱すニュアンスがあり、丁寧なビジネスメールや気遣いの場面でも使いやすい。"
+      },
+      {
+        id: 120,
+        target: "than ever",
+        meaning: "これまで以上に・かつてないほど",
+        blankBefore: "I want to practice speaking English more ",
+        blankAfter: ".",
+        phraseJa: "これまで以上に英語を話す練習をしたい。",
+        etymology: "比較の基準を示す than ＋「これまでに」を表す ever。",
+        nuance: "比較級の後ろに添えて「過去や普段と比べて一段と〜だ」という時間軸の高まりを出す。"
+      },
+      {
+        id: 121,
+        target: "catch up on",
+        meaning: "遅れを取り戻す・溜まっていた〜を片付ける",
+        blankBefore: "I want to ",
+        blankAfter: " my reading this weekend.",
+        phraseJa: "今週末に読書の遅れを取り戻したい。",
+        etymology: "catch（捕まえる）＋ up（完全に）＋ on（〜の対象について）。",
+        nuance: "未読の本や溜まった仕事・睡眠など、遅れていた物事に追いつくときに使う。"
+      },
+      {
+        id: 122,
+        target: "stay at a hotel",
+        meaning: "ホテルに泊まる",
+        blankBefore: "My wife and daughter are ",
+        blankAfter: " tonight.",
+        answerInContext: "staying at a hotel",
+        phraseJa: "今夜は妻と娘がホテルに泊まっている。",
+        etymology: "古フランス語 ester（とどまる）由来の stay ＋ at a hotel。",
+        nuance: "チェックインの瞬間ではなく、一晩・数泊「ホテルに滞在して泊まる」全体を表す。"
+      },
+      {
+        id: 123,
+        target: "be supposed to",
+        meaning: "〜することになっていた・〜する予定だった",
+        blankBefore: "I ",
+        blankAfter: " eat dinner alone after work.",
+        answerInContext: "was supposed to",
+        phraseJa: "仕事が終わってから一人で夕食を食べることになっていた。",
+        etymology: "ラテン語 sub-（下に）＋ ponere（置く）＝前提として予定しておく。",
+        nuance: "もともとの段取りや予定を述べつつ、「実際は予定が変わった」含みを持たせる万能表現。"
+      },
+      {
+        id: 124,
+        target: "whip something up",
+        meaning: "（食事などを）ササッと手早く作る",
+        blankBefore: "I planned to ",
+        blankAfter: " with food in the fridge.",
+        phraseJa: "冷蔵庫にあるもので何かササッと作ろうと思っていた。",
+        etymology: "泡立て器（whip）を素早く動かす動作から「手早く料理をこしらえる」に拡大。",
+        nuance: "しっかり料理する（cook）ではなく、ありあわせの材料でパパッと作る軽快な表現。"
+      },
+      {
+        id: 125,
+        target: "whatever I had in the fridge",
+        meaning: "冷蔵庫にあるものなら何でも",
+        blankBefore: "I tried to cook using ",
+        blankAfter: ".",
+        phraseJa: "冷蔵庫にあるものを使って料理しようとした。",
+        etymology: "what（もの）＋ ever（何でも）＋ I had in the fridge。",
+        nuance: "特別な買い物に行かず「今ある手持ちの食材をかき集めて」という生活感を表すチャンク。"
+      },
+      {
+        id: 126,
+        target: "crave a beer",
+        meaning: "ビールが無性に飲みたくなる",
+        blankBefore: "I started ",
+        blankAfter: " right after work.",
+        answerInContext: "craving a cold beer",
+        phraseJa: "仕事が終わってすぐに冷えたビールが無性に飲みたくなった。",
+        etymology: "古英語 crafian（強く求める・渇望する）。",
+        nuance: "単なる want よりも「無性に飲みたい！」という体と心の強い欲求・衝動が伝わる。"
+      },
+      {
+        id: 127,
+        target: "hop in the shower",
+        meaning: "サッとシャワーを浴びる",
+        blankBefore: "I ",
+        blankAfter: " as soon as I got home.",
+        answerInContext: "hopped in the shower",
+        phraseJa: "帰宅してすぐにサッとシャワーを浴びた。",
+        etymology: "古英語 hoppian（ピョンと跳ねる・素早く中に入る）。",
+        nuance: "take a shower より「帰宅してすぐ・出かける前にサッとひと浴びする」軽快さが出る。"
+      },
+      {
+        id: 128,
+        target: "convenience store",
+        meaning: "コンビニ",
+        blankBefore: "I walked to the ",
+        blankAfter: " to buy some beer.",
+        phraseJa: "ビールを買うためにコンビニまで歩いた。",
+        etymology: "convenience（便利さ）＋ store（店）。",
+        nuance: "英語では「コンビニ」と略さず convenience store と最後まで発音する。"
+      },
+      {
+        id: 129,
+        target: "snacks",
+        meaning: "おつまみ・軽食",
+        blankBefore: "I bought some ",
+        blankAfter: " to enjoy with my evening drink.",
+        phraseJa: "夜の晩酌と一緒に楽しむおつまみをいくつか買った。",
+        etymology: "中期オランダ語 snacken（パクリとつまんで食べる）。",
+        nuance: "お酒のお供や小腹が空いたときにサッとつまめる袋菓子や軽食・おつまみ全般。"
+      },
+      {
+        id: 130,
+        target: "get tipsy",
+        meaning: "ほろ酔いになる",
+        blankBefore: "I started ",
+        blankAfter: " after two beers.",
+        answerInContext: "getting a little tipsy",
+        phraseJa: "ビールを2本飲んで少しほろ酔いになってきた。",
+        etymology: "tip（少し傾く・フラッとする）＋ -sy。",
+        nuance: "泥酔（get drunk）ではなく「お酒が回っていい気分にほろ酔いになる」状態。"
+      },
+      {
+        id: 131,
+        target: "call it a night",
+        meaning: "今夜はこれでお開きにする・もう寝ることにする",
+        blankBefore: "I thought about ",
+        blankAfter: " and going to bed.",
+        answerInContext: "calling it a night",
+        phraseJa: "今夜は切り上げて寝ようかと思った。",
+        etymology: "call it a night（今やっていることを「一晩の終わり」と宣言する）。",
+        nuance: "晩酌や作業・集まりに区切りをつけて「今日のところはもう切り上げよう」と幕を引く定番表現。"
+      },
+      {
+        id: 132,
+        target: "end up -ing",
+        meaning: "結局〜することになる・最終的に〜してしまう",
+        blankBefore: "I ",
+        blankAfter: " more beer on Uber Eats.",
+        answerInContext: "ended up ordering",
+        phraseJa: "結局ウーバーイーツでビールを追加注文してしまった。",
+        etymology: "end（終わる）＋ up（完全に）＝最終的にその地点に着地する。",
+        nuance: "最初は別のつもりだったのに、流れや気分で「結局〜する羽目になった」とオチを作る万能フレーズ。"
+      },
+      {
+        id: 133,
+        target: "be flooded with",
+        meaning: "〜が殺到する・〜で溢れかえる",
+        blankBefore: "Our office ",
+        blankAfter: " phone orders this morning.",
+        answerInContext: "was flooded with",
+        phraseJa: "今朝はオフィスに電話注文が殺到した。",
+        etymology: "古英語 flod（洪水）の動詞化。堤防が決壊して水が一気に押し寄せる比喩。",
+        nuance: "処理しきれない勢いで電話や注文が押し寄せる現場の逼迫感を一発で伝える。"
+      },
+      {
+        id: 134,
+        target: "pick up",
+        meaning: "（電話に）出る",
+        blankBefore: "No operators were free to ",
+        blankAfter: " the phone right away.",
+        phraseJa: "すぐに電話に出られるオペレーターがいなかった。",
+        etymology: "受話器を持ち上げる（pick up）動作から定着。",
+        nuance: "コールセンター現場や口語で「電話に出る」を短くテンポよく表す表現。"
+      },
+      {
+        id: 135,
+        target: "pile up",
+        meaning: "（仕事や電話などが）山積みになる・溜まる",
+        blankBefore: "Unanswered phone calls kept ",
+        blankAfter: " all morning.",
+        answerInContext: "piling up",
+        phraseJa: "午前中はずっと未対応の電話が溜まり続けていた。",
+        etymology: "ラテン語 pila（積み重ね）。上に積み上がる動きを表す。",
+        nuance: "処理が追いつかずに未対応のコールやタスクが滞留して山になる感覚。"
+      },
+      {
+        id: 136,
+        target: "calm down",
+        meaning: "落ち着く・静まる",
+        blankBefore: "The busy order rush finally ",
+        blankAfter: " around 2 p.m.",
+        answerInContext: "calmed down",
+        phraseJa: "忙しい注文ラッシュは14時頃にようやく落ち着いた。",
+        etymology: "calm（静けさ・凪）＋ down（落ち着く方向へ）。",
+        nuance: "騒がしさや慌ただしさ、人のイライラなど状況全体が穏やかに鎮まる表現。"
+      },
+      {
+        id: 137,
+        target: "one-on-one",
+        meaning: "1対1の面談・個別ミーティング",
+        blankBefore: "I had a ",
+        blankAfter: " with a new member of our team.",
+        phraseJa: "新しくチームに入ったメンバーと1対1の面談を行った。",
+        etymology: "one on one（1対1で向き合う対話）。",
+        nuance: "人事評価のような堅い面接ではなく、上司と部下が本音や進捗をすり合わせる個別面談。"
+      },
+      {
+        id: 138,
+        target: "transfer to",
+        meaning: "〜へ異動する",
+        blankBefore: "He ",
+        blankAfter: " our department earlier this week.",
+        answerInContext: "transferred to",
+        phraseJa: "彼は今週初めに私たちの部署へ異動してきた。",
+        etymology: "ラテン語 trans-（向こうへ）＋ ferre（運ぶ）。",
+        nuance: "社内人事での「部署異動・転属」をプロフェッショナルに表す標準表現。"
+      },
+      {
+        id: 139,
+        target: "come to terms with",
+        meaning: "（不本意な現実などを）受け入れる・折り合いをつける",
+        blankBefore: "He seems to have ",
+        blankAfter: " the transfer now.",
+        phraseJa: "彼は今はその異動を受け入れたようだ。",
+        etymology: "come to（〜に至る）＋ terms（条件・決め事）。",
+        nuance: "最初は納得できなかったことを、時間をかけて気持ちの整理をつけて受け入れる心の動き。"
+      },
+      {
+        id: 140,
+        target: "mistakenly assume",
+        meaning: "〜だと勘違いする・誤って思い込む",
+        blankBefore: "He ",
+        blankAfter: " his old team was doing badly.",
+        answerInContext: "mistakenly assumed",
+        phraseJa: "彼は前のチームがうまくいっていないと思われていると勘違いした。",
+        etymology: "mistakenly（誤って）＋ assume（根拠なく思い込む）。",
+        nuance: "言葉の誤解ではなく、状況や相手の意図を「勝手に〜だと思い込む・勘違いする」。"
+      },
+      {
+        id: 141,
+        target: "run smoothly",
+        meaning: "順調に回る・滞りなく進む",
+        blankBefore: "We want the call center to ",
+        blankAfter: " every day.",
+        phraseJa: "コールセンターが毎日順調に回るようにしたい。",
+        etymology: "run（作動する・回る）＋ smoothly（滑らかに）。",
+        nuance: "部署・シフト・システムなど継続的に運用される仕組みが引っかかりなく回る様子。"
+      },
+      {
+        id: 142,
+        target: "streamline",
+        meaning: "（業務を）整理する・効率化する",
+        blankBefore: "He had just finished ",
+        blankAfter: " his daily tasks.",
+        answerInContext: "streamlining",
+        phraseJa: "彼はちょうど日々の業務の整理を終えたところだった。",
+        etymology: "stream（流れ）＋ line（線）。流体力学の「流線型」が語源。",
+        nuance: "業務のムダや引っかかりを削ぎ落とし、スッキリ流れるように合理化するビジネス語。"
+      },
+      {
+        id: 143,
+        target: "see the light at the end of the tunnel",
+        meaning: "トンネルの先の光が見える・やっと目処が立つ",
+        blankBefore: "We are finally ",
+        blankAfter: ".",
+        answerInContext: "seeing the light at the end of the tunnel",
+        phraseJa: "ようやく完了の目処が立ってきた。",
+        etymology: "長く暗いトンネルの出口に光が見えて希望が湧く英語の定番慣用句。",
+        nuance: "大変な時期の終わりに「やっと落ち着きそうだ・完了の目処が立った」という安堵感を伝える。"
+      },
+      {
+        id: 144,
+        target: "ease someone into",
+        meaning: "（人に新しい仕事などを）少しずつ慣れさせる",
+        blankBefore: "I will ",
+        blankAfter: " the new job slowly.",
+        answerInContext: "ease him into",
+        phraseJa: "彼を新しい仕事に少しずつ慣れさせていくつもりだ。",
+        etymology: "ease（和らげる・そっと動かす）＋ into（〜の中へ）。",
+        nuance: "相手のペースやメンタルに配慮しながら、負荷を小さくして少しずつ任せるマネジメント表現。"
+      },
+      {
+        id: 145,
+        target: "maternity leave",
+        meaning: "産休・育児休暇",
+        blankBefore: "I called two team members who are on ",
+        blankAfter: ".",
+        phraseJa: "産休中のチームメンバー2人に電話をした。",
+        etymology: "ラテン語 maternus（母の）＋ leave（許可された休暇）。",
+        nuance: "出産・育児に伴う休暇の公式な表現（男性の育休は paternity leave）。"
+      },
+      {
+        id: 146,
+        target: "check in on",
+        meaning: "（人の様子などを）気にかけて確認する",
+        blankBefore: "I called to ",
+        blankAfter: " them and their babies.",
+        phraseJa: "彼女たちと赤ちゃんの様子を確認するために電話をした。",
+        etymology: "check（確認する）＋ in（接触して）＋ on（〜の様子について）。",
+        nuance: "事務的な点検ではなく、体調や成長・近況を気にかけて声をかける温かい表現。"
+      },
+      {
+        id: 147,
+        target: "place an order",
+        meaning: "発注する・注文を出す",
+        blankBefore: "I ",
+        blankAfter: " for our new paper cups today.",
+        answerInContext: "placed an order",
+        phraseJa: "今日、新しい紙コップの発注を出した。",
+        etymology: "place（所定の場所に置く）＋ an order（注文）。",
+        nuance: "購買業務としてメーカーや仕入先に正式に「発注する」ときのプロフェッショナルな表現。"
+      },
+      {
+        id: 148,
+        target: "ship out",
+        meaning: "（商品を）出荷する・発送する",
+        blankBefore: "The factory will ",
+        blankAfter: " the items before the holiday.",
+        phraseJa: "工場は連休前に商品を出荷する予定だ。",
+        etymology: "ship（船・輸送手段に積む）＋ out（外へ送り出す）。",
+        nuance: "顧客への配達完了（deliver）ではなく、工場や倉庫から「送り出す（出荷）」に焦点がある。"
+      },
+      {
+        id: 149,
+        target: "short-staffed",
+        meaning: "人手不足の・人員が足りない",
+        blankBefore: "If we are ",
+        blankAfter: ", we will ask other teams for help.",
+        phraseJa: "もし人手が足りなくなったら、他部署に助けを求めるつもりだ。",
+        etymology: "short（不足している）＋ staffed（職員を配置された）。",
+        nuance: "現場のシフトや部署で「今まさに人手が足りていない」状態を手短に言い表す形容詞。"
+      },
+      {
+        id: 150,
+        target: "workload",
+        meaning: "業務量・仕事量・工数",
+        blankBefore: "I want to check our ",
+        blankAfter: " early to plan the shifts.",
+        phraseJa: "シフトを計画するために、早めに業務量を確認したい。",
+        etymology: "work（仕事）＋ load（荷物・負荷）。",
+        nuance: "シフト管理や人員配置で一人ひとり・チーム全体の「工数・業務負荷」を測るときに使う。"
+      },
+      {
+        id: 151,
+        target: "radius",
+        meaning: "半径・〜圏内",
+        blankBefore: "There are three supermarkets within a two-kilometer ",
+        blankAfter: " of our home.",
+        phraseJa: "自宅から半径2キロ圏内にスーパーが3つある。",
+        etymology: "ラテン語 radius（車輪のスポーク・光の線・半径）。",
+        nuance: "幾何学の半径だけでなく、店舗の商圏や生活の「〜km圏内」を表すときにもよく登場する。"
+      },
+      {
+        id: 152,
+        target: "hit a record high of",
+        meaning: "〜の過去最高を記録する",
+        blankBefore: "Our monthly online orders ",
+        blankAfter: " 18,000 shipments.",
+        phraseJa: "月間のオンライン注文数は過去最高の18,000件を記録した。",
+        etymology: "hit（到達する）＋ a record high（記録上の最高値）＋ of。",
+        nuance: "グラフの線が過去の最高ラインに突き当たるように、客観的な史上最高値を更新したときに使う。"
+      },
+      {
+        id: 153,
+        target: "promotional flyer",
+        meaning: "セールチラシ・販促チラシ",
+        blankBefore: "We received many phone orders after sending out the ",
+        blankAfter: ".",
+        phraseJa: "セールチラシを送ったあと、多くの電話注文が入った。",
+        etymology: "promotional（販促の）＋ flyer（配布される1枚刷りのチラシ）。",
+        nuance: "複数ページの冊子（brochure/catalog）に対し、1枚刷りの「セールチラシ・ビラ」を指す。"
+      },
+      {
+        id: 154,
+        target: "get distracted while feeding",
+        meaning: "遊び飲みをする・授乳中に気が散る",
+        blankBefore: "Her baby has started ",
+        blankAfter: " lately.",
+        answerInContext: "getting distracted while feeding",
+        phraseJa: "彼女の赤ちゃんは最近、遊び飲みをするようになった。",
+        etymology: "distract（注意をそらす）＋ while feeding（授乳・ミルクを飲む間に）。",
+        nuance: "周囲の音や景色が気になってキョロキョロしてしまう赤ちゃんの「遊び飲み」を表す自然な英語。"
       }
     ];
 
