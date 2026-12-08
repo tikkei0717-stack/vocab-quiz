@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>英単語穴埋めクイズ（Anki間隔反復モデル）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-blue-600 text-white shadow-md sticky top-0 z-20">
+    <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <button id="btn-abort" type="button" class="hidden items-center gap-1 text-sm font-medium bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-3 py-1.5 rounded-lg transition">
+          <span>← 中断して戻る</span>
+        </button>
+        <h1 id="header-title" class="text-base font-bold tracking-wide">英単語穴埋め SRS</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-list" type="button" class="text-xs font-bold bg-blue-700 hover:bg-blue-800 active:bg-blue-900 px-3 py-1.5 rounded-lg transition">
+          一覧・復習予定
+        </button>
+        <div id="header-progress" class="hidden text-xs font-semibold bg-blue-500/80 px-2.5 py-1 rounded-full">
+          1 / 10
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテナ -->
+  <main class="flex-1 max-w-md w-full mx-auto px-4 py-5 flex flex-col">
+
+    <!-- ==================== 1. ホーム画面（セクション分けなし・ランダム出題） ==================== -->
+    <section id="screen-home" class="screen active flex-col gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Today's Review</span>
+            <h2 id="today-due-title" class="text-lg font-extrabold text-slate-900 mt-0.5">
+              今日の復習対象: 117問
+            </h2>
+          </div>
+          <span id="total-summary" class="text-xs text-slate-500 font-semibold bg-slate-100 px-2.5 py-1 rounded-full">
+            全117問
+          </span>
+        </div>
+
+        <p id="home-sub-desc" class="text-xs text-slate-500 leading-relaxed">
+          未学習または復習予定日を過ぎた問題をランダム順に出題します。「もう一度」を選ぶと今日中に再度ランダムな位置で出題されます。
+        </p>
+
+        <button
+          id="btn-start-due"
+          type="button"
+          class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md shadow-blue-200 transition disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none disabled:cursor-not-allowed"
+        >
+          今日の復習を開始する
+        </button>
+
+        <button
+          id="btn-start-all"
+          type="button"
+          class="w-full bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 font-bold text-sm py-3 rounded-xl transition"
+        >
+          全117問をランダムで開始する
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. クイズ画面 ==================== -->
+    <section id="screen-quiz" class="screen flex-col justify-between flex-1 gap-4">
+      <div class="flex flex-col gap-4">
+        <!-- モード＆スケジュールバッジ -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span id="quiz-mode-label" class="text-xs font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">
+              今日の復習
+            </span>
+            <span id="quiz-item-id" class="text-xs font-bold text-slate-500 bg-slate-200/70 px-2 py-1 rounded-full">
+              #1
+            </span>
+          </div>
+          <span id="quiz-schedule-tag" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+            新規
+          </span>
+        </div>
+
+        <!-- 意味 / Hint カード -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100">
+          <div class="text-xs font-bold text-blue-600 mb-1.5 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+            <span>意味 / Hint</span>
+          </div>
+          <p id="quiz-word-ja" class="text-lg font-bold text-slate-900 mb-2">
+            充電器
+          </p>
+          <p id="quiz-phrase-ja" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+            丸一日外出する前は、いつもモバイルバッテリーをバッグに入れている。
+          </p>
+        </div>
+
+        <!-- フレーズ（穴埋め / 正解表示）カード -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-blue-200">
+          <div class="text-xs font-bold text-blue-600 mb-2 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+            <span>フレーズ</span>
+          </div>
+          <p id="quiz-phrase-en" class="text-lg font-medium text-slate-800 leading-relaxed tracking-normal">
+            I always pack a portable <span class="inline-block font-bold text-blue-600 px-1">(____)</span> in my bag before heading out for a long day.
+          </p>
+
+          <!-- 答え表示エリア（初期非表示） -->
+          <div id="answer-reveal-box" class="hidden mt-4 pt-4 border-t border-slate-100">
+            <div class="text-xs font-semibold text-slate-400 mb-1">正解の表現</div>
+            <div id="quiz-answer-word" class="text-xl font-extrabold text-blue-700 mb-3">
+              charger
+            </div>
+
+            <!-- 語源・ニュアンス表示エリア -->
+            <div id="quiz-notes-box" class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex flex-col gap-2 text-left">
+              <div>
+                <span class="inline-block text-[11px] font-extrabold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md mr-1.5">語源</span>
+                <span id="quiz-etymology" class="text-xs text-slate-700 leading-relaxed"></span>
+              </div>
+              <div class="pt-2 border-t border-slate-200/80">
+                <span class="inline-block text-[11px] font-extrabold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md mr-1.5">ニュアンス</span>
+                <span id="quiz-nuance" class="text-xs text-slate-700 leading-relaxed"></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部アクションボタンエリア（Anki式復習間隔ボタン） -->
+      <div class="pt-2 pb-4">
+        <!-- 答えを見るボタン -->
+        <button id="btn-show-answer" type="button" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base py-4 rounded-2xl shadow-md shadow-blue-200 transition">
+          答えを見る
+        </button>
+
+        <!-- Anki式 復習間隔選択ボタン群（初期非表示） -->
+        <div id="anki-buttons" class="hidden flex-col gap-2">
+          <div class="text-center text-xs font-bold text-slate-500 mb-0.5">
+            手応えに合わせて次回の復習日を選択
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-interval="0" class="flex flex-col items-center justify-center bg-rose-50 hover:bg-rose-100 active:bg-rose-200 border-2 border-rose-200 text-rose-700 py-3 px-1 rounded-2xl transition">
+              <span class="text-xs font-extrabold">もう一度</span>
+              <span class="text-[11px] font-semibold mt-0.5">今日中</span>
+            </button>
+            <button type="button" data-interval="1" class="flex flex-col items-center justify-center bg-amber-50 hover:bg-amber-100 active:bg-amber-200 border-2 border-amber-200 text-amber-800 py-3 px-1 rounded-2xl transition">
+              <span class="text-xs font-extrabold">難しい</span>
+              <span class="text-[11px] font-semibold mt-0.5">1日後</span>
+            </button>
+            <button type="button" data-interval="3" class="flex flex-col items-center justify-center bg-blue-50 hover:bg-blue-100 active:bg-blue-200 border-2 border-blue-200 text-blue-700 py-3 px-1 rounded-2xl transition">
+              <span class="text-xs font-extrabold">普通</span>
+              <span class="text-[11px] font-semibold mt-0.5">3日後</span>
+            </button>
+            <button type="button" data-interval="7" class="flex flex-col items-center justify-center bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 border-2 border-emerald-200 text-emerald-700 py-3 px-1 rounded-2xl transition">
+              <span class="text-xs font-extrabold">簡単</span>
+              <span class="text-[11px] font-semibold mt-0.5">7日後</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" data-interval="14" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">
+              余裕（14日後）
+            </button>
+            <button type="button" data-interval="30" class="bg-white hover:bg-slate-100 active:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold py-2.5 rounded-xl transition">
+              完璧（30日後）
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 結果画面 ==================== -->
+    <section id="screen-result" class="screen flex-col items-center justify-center flex-1 gap-5 text-center py-6">
+      <div class="bg-white w-full rounded-3xl p-6 shadow-sm border border-blue-100 flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mb-3">
+          🎉
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">復習スケジュール更新完了！</h2>
+        <p id="result-subtitle" class="text-sm text-slate-500 mb-5">お疲れさまでした</p>
+
+        <div class="w-full grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-blue-50/70 rounded-2xl p-3.5 border border-blue-100">
+            <div class="text-xs text-blue-600 font-bold mb-1">今回完了した単語</div>
+            <div id="result-done-count" class="text-2xl font-extrabold text-blue-700">0問</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+            <div class="text-xs text-slate-500 font-bold mb-1">再確認（今日中）回数</div>
+            <div id="result-again-count" class="text-2xl font-extrabold text-slate-700">0回</div>
+          </div>
+        </div>
+
+        <button id="btn-result-home" type="button" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base py-3.5 rounded-2xl shadow-md shadow-blue-200 transition">
+          ホーム画面へ戻る
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 一覧・復習予定画面 ==================== -->
+    <section id="screen-list" class="screen flex-col gap-3 pb-6">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">全単語一覧・復習スケジュール</h2>
+          <p class="text-xs text-slate-500 mt-0.5">タップするとその単語1問をすぐ練習できます</p>
+        </div>
+        <button id="btn-reset-all" type="button" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg">
+          履歴リセット
+        </button>
+      </div>
+
+      <div id="word-list-container" class="flex flex-col gap-2.5">
+        <!-- JSで動的生成 -->
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // 問題データ
+    // ==========================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        target: "charger",
+        meaning: "充電器",
+        blankBefore: "I always pack a portable ",
+        blankAfter: " in my bag before heading out for a long day.",
+        phraseJa: "丸一日外出する前は、いつもモバイルバッテリーをバッグに入れている。",
+        etymology: "charge（充電する・エネルギーを込める）＋ -er（〜するもの）。",
+        nuance: "バッテリーに電力を送り込む装置・ケーブル全般。モバイルバッテリー自体を差すこともある。"
+      },
+      {
+        id: 2,
+        target: "goes off",
+        meaning: "（アラームなどが）鳴る・作動する",
+        blankBefore: "My alarm ",
+        blankAfter: " at 5:30 a.m., giving me time to read before the family wakes up.",
+        phraseJa: "朝5時半にアラームが鳴るので、家族が起きる前に読書する時間が取れる。",
+        etymology: "go（行く・動く）＋ off（離れて・作動して）。",
+        nuance: "アラーム・タイマー・警報などが「鳴り響く・作動する」。火器や爆弾が「発砲・爆発する」意味もある。"
+      },
+      {
+        id: 3,
+        target: "go back to sleep",
+        meaning: "二度寝する・再び眠りにつく",
+        blankBefore: "When our daughter wakes up at night, it takes a while for us to ",
+        blankAfter: ".",
+        phraseJa: "夜中に娘が起きると、私たちが再び眠りにつくまでに少し時間がかかる。",
+        etymology: "go back（戻る）＋ to sleep（眠りへ）。",
+        nuance: "途中で目が覚めたあとに「二度寝する・再び眠りに落ちる」自然な日常表現。"
+      },
+      {
+        id: 4,
+        target: "take care of",
+        meaning: "〜の面倒を見る・対応する",
+        blankBefore: "Since my wife ",
+        blankAfter: " our daughter on weekdays, I give her free time on Saturdays.",
+        answerInContext: "takes care of",
+        phraseJa: "平日は妻が娘の面倒を見てくれているので、土曜日は彼女に自由な時間をあげている。",
+        etymology: "take（取る・引き受ける）＋ care（世話・配慮）＋ of。",
+        nuance: "子ども・ペットの世話から、業務・案件・トラブルの「対応・処理」まで幅広く使える万能句動詞。"
+      },
+      {
+        id: 5,
+        target: "go out on one's own",
+        meaning: "一人で出かける・単独で行動する",
+        blankBefore: "I suggested that she ",
+        blankAfter: " for a change, so she headed over to Sakae.",
+        answerInContext: "go out on her own",
+        phraseJa: "気分転換に一人で出かけてきたらと提案したら、彼女は栄の方へ行ったようだ。",
+        etymology: "go out（外出する）＋ on one's own（自分自身の力で・一人で）。",
+        nuance: "誰かに連れられてではなく、自分の意思やペースで「一人で出かける・自立して踏み出す」。"
+      },
+      {
+        id: 6,
+        target: "try to do ~ while -ing",
+        meaning: "〜しながら…しようと試みる",
+        blankBefore: "I ",
+        blankAfter: " our seven-month-old daughter.",
+        answerInContext: "tried to get some reading done while watching",
+        phraseJa: "7か月の娘の面倒を見ながら読書をしようと試みた。",
+        etymology: "try to do（〜しようと試みる）＋ while -ing（〜しながら）。",
+        nuance: "「〜しながら同時に…を進めようとする」ときの、日常のマルチタスクや工夫を表す型。"
+      },
+      {
+        id: 7,
+        target: "make some progress on",
+        meaning: "〜をある程度進める",
+        blankBefore: "I managed to ",
+        blankAfter: " my book, though it was slower than usual.",
+        phraseJa: "いつもよりペースは遅かったものの、なんとか本を読み進めることはできた。",
+        etymology: "make（作る・進める）＋ progress（ラテン語 progressus＝前へ進むこと）＋ on。",
+        nuance: "完璧や完遂ではなく「ある程度・少しでも前に進める」という現実的で前向きな手応えを表す。"
+      },
+      {
+        id: 8,
+        target: "not nearly as much as I expected",
+        meaning: "思っていた半分も〜ない・期待ほど全然〜ない",
+        blankBefore: "I got through a few chapters, but it wasn't ",
+        blankAfter: " to read.",
+        answerInContext: "nearly as much as I had expected",
+        phraseJa: "数章は読み終えたけれど、自分が思っていた半分も読めなかった。",
+        etymology: "not nearly（まるで〜に近くない）＋ as much as（〜と同じくらい多く）＋ expected。",
+        nuance: "「予想していた量の半分にも満たない・期待ほど全然〜できない」と正直なギャップを伝える口語表現。"
+      },
+      {
+        id: 9,
+        target: "go for a walk",
+        meaning: "散歩に行く",
+        blankBefore: "After my wife got home, we ",
+        blankAfter: " together and stopped by the supermarket.",
+        answerInContext: "went for a walk",
+        phraseJa: "妻が帰宅してから、一緒に散歩がてらスーパーに立ち寄った。",
+        etymology: "go for（〜しに行く）＋ a walk（散歩）。",
+        nuance: "目的地に急ぐというより、気分転換やリフレッシュ・運動のために「散歩に出かける」ニュアンス。"
+      },
+      {
+        id: 10,
+        target: "swing by",
+        meaning: "〜にちょっと立ち寄る",
+        blankBefore: "On our walk, we ",
+        blankAfter: " the local grocery store to pick up a few beers.",
+        answerInContext: "swung by",
+        phraseJa: "散歩のついでに地元のスーパーに立ち寄って、ビールを何本か買った。",
+        etymology: "swing（大きく弧を描いて動く・立ち寄る）＋ by（そばを通って）。",
+        nuance: "移動のルートから大きく外れず、用事や買い物で「サッと・ちょっと立ち寄る」軽快な口語。"
+      },
+      {
+        id: 11,
+        target: "grab a beer",
+        meaning: "ビールをサッと買う・一杯やる",
+        blankBefore: "We swung by the supermarket to ",
+        blankAfter: " for the evening.",
+        answerInContext: "grab some beer",
+        phraseJa: "夜用にビールを買いにスーパーへ立ち寄った。",
+        etymology: "grab（ひょいと掴む・サッと手に入れる）。",
+        nuance: "「ビールをサッと買う」にも「軽く一杯飲みに行く」にも使える気楽な日常表現。"
+      },
+      {
+        id: 12,
+        target: "crack open a beer",
+        meaning: "ビールの栓・プルタブをプシュッと開ける",
+        blankBefore: "I wanted to ",
+        blankAfter: " and unwind with my book once our daughter went to sleep.",
+        phraseJa: "娘が寝たあと、ビールを開けて本を読みながらゆっくりしたかった。",
+        etymology: "crack（パキッ・プシュッと音を立てて割る・開ける）＋ open。",
+        nuance: "缶のプルタブや瓶の栓を「プシュッと開ける」臨場感があり、1日の終わりのリラックス感を伴う。"
+      },
+      {
+        id: 13,
+        target: "get hooked on",
+        meaning: "〜にドハマりする・夢中になる",
+        blankBefore: "I recently ",
+        blankAfter: " a YouTube channel where two hosts chat over beers.",
+        answerInContext: "got hooked on",
+        phraseJa: "最近、2人のパーソナリティがビールを飲みながら語り合うYouTubeチャンネルにハマっている。",
+        etymology: "hook（釣り針・フック）に引っかかる状態から「夢中になる・中毒になる」。",
+        nuance: "興味を持って「ドハマりする・やめられなくなる」という強い没入感を表す口語表現。"
+      },
+      {
+        id: 14,
+        target: "hosts",
+        meaning: "（番組などの）パーソナリティ・司会者",
+        blankBefore: "Watching the two ",
+        blankAfter: " drink beer on the show made me want to have a drink too.",
+        phraseJa: "2人のパーソナリティが番組でビールを飲んでいるのを見て、自分も飲みたくなった。",
+        etymology: "ラテン語 hospes（客をもてなす主人・宿主）。",
+        nuance: "番組やポッドキャスト、イベントの「司会者・パーソナリティ・進行役」。"
+      },
+      {
+        id: 15,
+        target: "rub off on",
+        meaning: "（癖や雰囲気が）〜にうつる・影響する",
+        blankBefore: "They always drink beer on the show, and I guess their habit ",
+        blankAfter: " me.",
+        answerInContext: "rubbed off on",
+        phraseJa: "彼らが番組でいつもビールを飲んでいるので、その習慣が僕にもうつったみたいだ。",
+        etymology: "rub（こする）＋ off（移る）＋ on（〜へ）。",
+        nuance: "一緒に過ごすうちに、癖・口調・雰囲気・習慣などが「自然と〜にうつる・染み込む」。"
+      },
+      {
+        id: 16,
+        target: "hit the road",
+        meaning: "出発する、帰路につく",
+        blankBefore: "We’ve wrapped up the factory tour, so let’s ",
+        blankAfter: " before rush hour starts.",
+        phraseJa: "工場見学も終わったし、ラッシュアワーが始まる前に出発しよう。",
+        etymology: "hit（打ちつける・乗り出す）＋ the road（道・旅路）。",
+        nuance: "車や徒歩で「出発する・帰路につく」ときのテンポの良い定番口語。"
+      },
+      {
+        id: 17,
+        target: "presale",
+        meaning: "先行販売、予約販売",
+        blankBefore: "We’re running a ",
+        blankAfter: " for dental clinics ahead of next month’s product launch.",
+        phraseJa: "来月の新製品発売に先駆けて、歯科医院向けの先行販売を実施している。",
+        etymology: "pre-（前もって・先行して）＋ sale（販売）。",
+        nuance: "一般発売や本販売の前に行う「先行販売・予約販売」。"
+      },
+      {
+        id: 18,
+        target: "doze off",
+        meaning: "うとうとする、居眠りする",
+        blankBefore: "I almost ",
+        blankAfter: " while reading a dense geopolitics book after putting my daughter to bed.",
+        answerInContext: "dozed off",
+        phraseJa: "娘を寝かしつけたあと、内容の濃い地政学の本を読んでいて危うくうたた寝するところだった。",
+        etymology: "doze（うたた寝する・まどろむ）＋ off（意識が離れていく）。",
+        nuance: "本やテレビを見ながら「うとうとする・コックリ居眠りする」自然な表現。"
+      },
+      {
+        id: 19,
+        target: "in the long run",
+        meaning: "長い目で見れば、最終的には",
+        blankBefore: "Delegating call center operations takes time now, but it will make the team much stronger ",
+        blankAfter: ".",
+        phraseJa: "コールセンター業務の権限移譲には今すぐ時間がかかるが、長い目で見ればチームをはるかに強くする。",
+        etymology: "in the long run（長い競走・長い期間の中で）。",
+        nuance: "目先の損得や手間ではなく「長い目で見れば・最終的には」と大局を示すビジネス定番。"
+      },
+      {
+        id: 20,
+        target: "a big no-no",
+        meaning: "絶対にやってはいけないこと、厳禁事項",
+        blankBefore: "In medical device procurement, skipping quality verification with a new supplier is ",
+        blankAfter: ".",
+        phraseJa: "医療機器の調達において、新規サプライヤーとの品質検証を省くことは絶対にNGだ。",
+        etymology: "no（ダメ）を重ねた幼児語・口語由来の名詞 no-no に big を付けた表現。",
+        nuance: "ルールやマナー、実務上「絶対にやってはいけないこと・厳禁事項」を軽妙かつ明確に伝える。"
+      },
+      {
+        id: 21,
+        target: "a silver bullet",
+        meaning: "特効薬、万能の解決策",
+        blankBefore: "Implementing a new IT system isn’t ",
+        blankAfter: "; we still need clear operational rules.",
+        phraseJa: "新しいITシステムの導入は万能の特効薬ではない。明確な運用ルールがやはり必要だ。",
+        etymology: "銀の弾丸（伝説や物語で魔物や難題を一撃で倒す特別な弾丸）に由来。",
+        nuance: "どんな問題も一瞬で解決する「万能の特効薬」。否定文で「それだけでは解決しない」と使うことが多い。"
+      },
+      {
+        id: 22,
+        target: "a bullet point",
+        meaning: "箇条書きの1項目、要点",
+        blankBefore: "Could you summarize the key takeaways from the supplier call in three or four ",
+        blankAfter: "?",
+        answerInContext: "bullet points",
+        phraseJa: "サプライヤーとの電話会議の要点を、3〜4つの箇条書きにまとめてもらえますか？",
+        etymology: "bullet（弾丸・黒丸「•」の点）＋ point（項目・要点）。",
+        nuance: "箇条書きの「・」がついた1項目・要点。会議メモや報告書の整理で頻出。"
+      },
+      {
+        id: 23,
+        target: "unforeseen",
+        meaning: "予期せぬ、想定外の",
+        blankBefore: "Due to ",
+        blankAfter: " customs delays, the shipment of dental supplies will arrive three days late.",
+        phraseJa: "予期せぬ通関の遅延により、歯科用品の出荷は3日遅れて到着する見込みだ。",
+        etymology: "un-（否定）＋ foresee（前もって予見する）の過去分詞 foreseen。",
+        nuance: "計画段階で予測できなかった「予期せぬ・想定外の」（遅延やトラブルなどの文脈で頻出）。"
+      },
+      {
+        id: 24,
+        target: "takeaway",
+        meaning: "持ち帰るべき要点、最大の収穫",
+        blankBefore: "My main ",
+        blankAfter: " from the Cologne trade show was that clinics are rapidly adopting digital tools.",
+        phraseJa: "ケルンの見本市から持ち帰った最大の収穫は、歯科医院がデジタルツールを急速に導入していることだった。",
+        etymology: "take（持ち帰る）＋ away（離れて・持ち去って）。",
+        nuance: "会議・読書・展示会などから「持ち帰るべき要点・最大の学び・収穫」。"
+      },
+      {
+        id: 25,
+        target: "breadwinner",
+        meaning: "家計を支える稼ぎ頭",
+        blankBefore: "With a young daughter at home, my spouse and I talk openly about sharing responsibilities beyond just being a ",
+        blankAfter: ".",
+        phraseJa: "幼い娘がいる中で、家計を支える稼ぎ頭という役割だけでなく、責任をどう分かち合うか妻と率直に話し合っている。",
+        etymology: "bread（パン・生活の糧）＋ winner（稼ぎ出す人）。",
+        nuance: "家庭の収入を主に担う「家計の稼ぎ頭」。"
+      },
+      {
+        id: 26,
+        target: "climb up from",
+        meaning: "〜（の順位・水準）から上昇する",
+        blankBefore: "Our customer satisfaction score ",
+        blankAfter: " 82% to 91% after we restructured the workflow.",
+        answerInContext: "climbed up from",
+        phraseJa: "業務フローを再編したことで、顧客満足度スコアは82%から91%へと上昇した。",
+        etymology: "climb（よじ登る・上昇する）＋ up＋ from（〜から）。",
+        nuance: "数値・ランキング・評価などが低い水準から「着実に上昇する」。"
+      },
+      {
+        id: 27,
+        target: "come fourth on this year's list",
+        meaning: "今年のランキングで4位に入る",
+        blankBefore: "Our private-brand dental composite ",
+        blankAfter: " of best-selling clinic supplies.",
+        answerInContext: "came fourth on this year's list",
+        phraseJa: "当社のプライベートブランドの歯科用コンポジットレジンは、今年の売れ筋医院向け用品リストで4位に入った。",
+        etymology: "come（ある順位に着く）＋ fourth（4位）＋ on this year's list。",
+        nuance: "ランキングやリストの中で「4位に入る」ことを示す自然な英語の言い回し。"
+      },
+      {
+        id: 28,
+        target: "rank A for B",
+        meaning: "Bという観点でAを順位付けする",
+        blankBefore: "We ",
+        blankAfter: " different aspects of reliability, including defect rates and lead times.",
+        answerInContext: "rank our overseas OEM suppliers for",
+        phraseJa: "当社では、不良率やリードタイムなど信頼性のさまざまな側面ごとに海外OEMサプライヤーをランク付けしている。",
+        etymology: "rank（等級・順位をつける）＋ A ＋ for B（Bという観点・基準で）。",
+        nuance: "特定の評価軸（コスト・納期・品質など）ごとにAを「順位付け・格付けする」。"
+      },
+      {
+        id: 29,
+        target: "be looking to bring A to B",
+        meaning: "Aの技術をBの分野に導入しようとしている",
+        blankBefore: "Our company ",
+        blankAfter: " call center quality monitoring.",
+        answerInContext: "is looking to bring similar automation technology to",
+        phraseJa: "当社は同様の自動化技術をコールセンターの品質モニタリングにも導入しようとしている。",
+        etymology: "be looking to ~（〜しようとしている）＋ bring A to B（AをBへもたらす）。",
+        nuance: "技術・仕組み・発想などを別の分野や業務へ「導入・持ち込もうとしている」前向きな計画表現。"
+      },
+      {
+        id: 30,
+        target: "busy places",
+        meaning: "人通りの多い場所、混雑する場所",
+        blankBefore: "When walking with a stroller, we tend to avoid overly ",
+        blankAfter: " on weekends.",
+        phraseJa: "ベビーカーで歩くときは、週末の混雑しすぎる場所は避けるようにしている。",
+        etymology: "busy（忙しい・賑わっている）＋ places（場所）。",
+        nuance: "「忙しい場所」ではなく、人通りや車・買い物客が多くて「混雑する・賑やかな場所」。"
+      },
+      {
+        id: 31,
+        target: "fine A for B",
+        meaning: "Bの違反でAに罰金を科す",
+        blankBefore: "Police have started using a new ticket system to ",
+        blankAfter: " breaking traffic rules.",
+        answerInContext: "fine cyclists for",
+        phraseJa: "警察は交通ルールを破った自転車運転者に罰金を科すため、新しい切符制度の運用を開始した。",
+        etymology: "fine（罰金を科す・罰金）＋ A ＋ for B（Bの行為に対して）。",
+        nuance: "規則違反や迷惑行為に対して「AにBの科料・罰金を科す」。"
+      },
+      {
+        id: 32,
+        target: "ride through a red light",
+        meaning: "（自転車などで）赤信号無視して走る",
+        blankBefore: "",
+        blankAfter: " is one of the most dangerous habits among commuters rushing to the station.",
+        answerInContext: "Riding through a red light",
+        phraseJa: "赤信号無視で走り抜けることは、駅へ急ぐ通勤客の間で最も危険な習慣の1つだ。",
+        etymology: "ride（乗って行く）＋ through（通り抜ける）＋ a red light（赤信号）。",
+        nuance: "自転車やバイクなどで「赤信号を無視して突っ切る・走り抜ける」。"
+      },
+      {
+        id: 33,
+        target: "type in",
+        meaning: "（文字やデータを）打ち込む、入力する",
+        blankBefore: "Just ",
+        blankAfter: " the product code to check real-time warehouse inventory.",
+        phraseJa: "リアルタイムの倉庫在庫を確認するには、製品コードを入力するだけです。",
+        etymology: "type（打鍵する・タイプする）＋ in（システム・画面の中へ）。",
+        nuance: "コード・ID・数値などをキーボードや画面から「打ち込む・入力する」。"
+      },
+      {
+        id: 34,
+        target: "typical",
+        meaning: "典型的な、いかにも〜らしい",
+        blankBefore: "Delays around the Lunar New Year are ",
+        blankAfter: " when sourcing OEM products from East Asia.",
+        phraseJa: "東アジアからOEM製品を調達する際、旧正月前後の遅延はよくある典型的な事象だ。",
+        etymology: "ギリシャ語 typos（型・刻印・見本）に由来。",
+        nuance: "そのジャンルや状況において「典型的な・いかにもありそうな」。"
+      },
+      {
+        id: 35,
+        target: "believe in",
+        meaning: "〜の力・価値を信じている、信条としている",
+        blankBefore: "I strongly ",
+        blankAfter: " delegating real authority so my team members can grow into future leaders.",
+        phraseJa: "チームのメンバーが将来のリーダーへと成長できるよう、実質的な権限を委譲することの力を強く信じている。",
+        etymology: "believe（信じる）＋ in（〜の中に価値・存在を認める）。",
+        nuance: "単なる事実の信憑性ではなく、理念・人物・仕組みの「価値や力を信条として信じる」。"
+      },
+      {
+        id: 36,
+        target: "beyond belief",
+        meaning: "信じられないほど、想像を絶するほど",
+        blankBefore: "The speed at which AI tools are transforming daily office workflows is almost ",
+        blankAfter: ".",
+        phraseJa: "AIツールが日々のオフィス業務を変革しているスピードは、ほとんど信じられないほどだ。",
+        etymology: "beyond（〜の向こう・限界を超えて）＋ belief（信じられること）。",
+        nuance: "常識や想像を超えて「信じられないほど・驚異的な」。"
+      },
+      {
+        id: 37,
+        target: "attend to",
+        meaning: "〜に丁寧に対応する、処理する",
+        blankBefore: "Our call center team aims to ",
+        blankAfter: " every defective product report within two business hours.",
+        phraseJa: "当社のコールセンターチームは、すべての不良品報告に対して2営業時間以内に対応することを目指している。",
+        etymology: "ラテン語 attendere（ad-「〜へ」＋ tendere「伸ばす・心を向ける」）。",
+        nuance: "問い合わせ・クレーム・依頼・用件などに「心を向けて丁寧に対応する・処理する」。"
+      },
+      {
+        id: 38,
+        target: "pursue",
+        meaning: "〜を追求する、目指す",
+        blankBefore: "The company is ",
+        blankAfter: " direct OEM sourcing to improve margins on core consumables.",
+        answerInContext: "pursuing",
+        phraseJa: "同社は主力消耗品の利益率を改善するため、直接OEM調達を推し進めている。",
+        etymology: "ラテン語 prosequi（後ろから追い続ける・遂行する）。",
+        nuance: "目標・戦略・方針などを粘り強く「追求する・推し進める」やや引き締まったビジネス語。"
+      },
+      {
+        id: 39,
+        target: "have access to",
+        meaning: "〜を利用できる、アクセス権がある",
+        blankBefore: "Once we upgrade the CRM, every operator will ",
+        blankAfter: " the customer’s complete order history.",
+        phraseJa: "CRMをアップグレードすれば、すべてのオペレーターが顧客の完全な注文履歴にアクセスできるようになる。",
+        etymology: "ラテン語 accedere（近づく・到達する）に由来する access。",
+        nuance: "情報・システム・データ・施設などを「利用できる・閲覧できる権限や手段を持っている」。"
+      },
+      {
+        id: 40,
+        target: "accessible",
+        meaning: "アクセスしやすい、使いやすい、理解しやすい",
+        blankBefore: "Podcasts and audio summaries make IT security concepts much more ",
+        blankAfter: " during my daily walk.",
+        phraseJa: "ポッドキャストや音声解説のおかげで、毎日のウォーキング中にITセキュリティの概念がずっと理解しやすくなる。",
+        etymology: "access（近づく・利用する）＋ -ible（〜できる）。",
+        nuance: "「利用しやすい」だけでなく、専門知識がなくても「理解しやすい・とっつきやすい」意味でも頻出。"
+      },
+      {
+        id: 41,
+        target: "benefit",
+        meaning: "恩恵、メリット／恩恵を受ける",
+        blankBefore: "Both our purchasing team and our clinic customers will ",
+        blankAfter: " from shorter lead times.",
+        phraseJa: "リードタイムが短縮されれば、当社の購買チームと歯科医院のお客様の双方が恩恵を受ける。",
+        etymology: "ラテン語 bene facere（善いことをする・利益を与える）。",
+        nuance: "実際に得られる「利益・恩恵・メリット」。動詞でも「恩恵を受ける・利する」と使える。"
+      },
+      {
+        id: 42,
+        target: "beneficial",
+        meaning: "有益な、ためになる",
+        blankBefore: "Face-to-face meetings with overseas suppliers are often more ",
+        blankAfter: " than months of email exchanges.",
+        phraseJa: "海外サプライヤーとの対面ミーティングは、何ヶ月ものメールのやり取りよりも有益であることが多い。",
+        etymology: "benefit ＋ -ial（〜の性質を持つ）。",
+        nuance: "健康・経営・関係性などに対して「有益な・プラスになる・ためになる」。"
+      },
+      {
+        id: 43,
+        target: "a sense of direction",
+        meaning: "方向感覚、明確な方向性・指針",
+        blankBefore: "Giving the call center team ",
+        blankAfter: " has helped reduce daily micromanagement.",
+        phraseJa: "コールセンターチームに明確な方向性を示したことで、日々の細かい管理を減らすことができた。",
+        etymology: "sense（感覚・意識）＋ of ＋ direction（方向・方針）。",
+        nuance: "進むべき「方向感覚・見通し・軸」。チーム運営やキャリアの文脈でよく使う。"
+      },
+      {
+        id: 44,
+        target: "reveal",
+        meaning: "〜を明らかにする、公開する",
+        blankBefore: "A closer look at our inventory data ",
+        blankAfter: " several slow-moving items tying up warehouse space.",
+        answerInContext: "revealed",
+        phraseJa: "在庫データを詳しく調べたところ、倉庫スペースを圧迫している複数の滞留在庫が明らかになった。",
+        etymology: "ラテン語 revelare（re-「引き剥がす」＋ velum「ベール・覆い」＝覆いを取る）。",
+        nuance: "隠れていた事実・データ・傾向などを「明らかにする・浮かび上がらせる」。"
+      },
+      {
+        id: 45,
+        target: "go-ahead",
+        meaning: "ゴーサイン、承認",
+        blankBefore: "Once we get the ",
+        blankAfter: " from quality assurance, I’ll place the initial OEM order.",
+        phraseJa: "品質保証部門からゴーサインが出次第、初回のOEM発注を行います。",
+        etymology: "go ahead（前へ進め・続けろ）が名詞化した語。",
+        nuance: "企画・発注・実行に対する「ゴーサイン・承認・許可」。"
+      },
+      {
+        id: 46,
+        target: "in order",
+        meaning: "整って、不備がなくて、適切で",
+        blankBefore: "Before importing medical devices, we double-check that all regulatory documents are ",
+        blankAfter: ".",
+        phraseJa: "医療機器を輸入する前に、すべての薬事関連書類に不備がないか二重チェックしている。",
+        etymology: "in（〜の状態で）＋ order（整然とした秩序・配列）。",
+        nuance: "書類・手続き・準備などが「整っている・不備がない・正常な状態だ」。"
+      },
+      {
+        id: 47,
+        target: "what's the situation with",
+        meaning: "〜の件はどういう状況ですか",
+        blankBefore: "Hi Mark, ",
+        blankAfter: " the delayed shipment from the Shenzhen factory?",
+        phraseJa: "マークさん、深セン工場からの遅延している出荷の件、今どういう状況ですか？",
+        etymology: "what's the situation（状況はどうだ）＋ with（〜に関して）。",
+        nuance: "案件・納期・トラブルなどの「現在の進捗や状況はどうなっているか」を自然に尋ねる表現。"
+      },
+      {
+        id: 48,
+        target: "run late",
+        meaning: "（予定・会議・交通が）遅れている",
+        blankBefore: "Sorry, my previous supplier call is ",
+        blankAfter: "—can we push our meeting back by ten minutes?",
+        answerInContext: "running late",
+        phraseJa: "すみません、前のサプライヤーとの電話会議が押していて——ミーティングを10分後ろにずらせますか？",
+        etymology: "run（進行する・走る）＋ late（遅れて）。",
+        nuance: "会議・スケジュール・電車・作業などが「押している・遅れている」。"
+      },
+      {
+        id: 49,
+        target: "work out",
+        meaning: "うまくいく、解決する／筋トレする",
+        blankBefore: "There were a few hiccups during the shift handover, but everything ",
+        blankAfter: " smoothly in the end.",
+        answerInContext: "worked out",
+        phraseJa: "シフトの引き継ぎ中に小さなトラブルはあったが、最終的にはすべてうまくいった。",
+        etymology: "work（働く・動かす）＋ out（最後まで・外へ出し切る）。",
+        nuance: "「うまくいく・解決する」と「筋トレ・運動をする」の2つの定番の意味を持つ。"
+      },
+      {
+        id: 50,
+        target: "reliable",
+        meaning: "信頼できる、当てになる",
+        blankBefore: "Finding ",
+        blankAfter: " overseas OEM partners is the backbone of our purchasing strategy.",
+        phraseJa: "信頼できる海外OEMパートナーを見つけることが、当社の購買戦略の要だ。",
+        etymology: "rely（頼る・信頼する）＋ -able（〜できる）。",
+        nuance: "約束や品質・データにおいて「信頼できる・当てになる」。"
+      },
+      {
+        id: 51,
+        target: "opt",
+        meaning: "（〜を）選択する、選ぶ",
+        blankBefore: "Many dental clinics are ",
+        blankAfter: " for digital ordering instead of traditional FAX sheets.",
+        answerInContext: "opting",
+        phraseJa: "多くの歯科医院が、従来のFAX用紙ではなくデジタル発注を選択している。",
+        etymology: "ラテン語 optare（望む・選ぶ）。",
+        nuance: "複数の選択肢の中から「（〜を）選ぶ・選択する」。やや簡潔でスマートな響き。"
+      },
+      {
+        id: 52,
+        target: "nightmare",
+        meaning: "悪夢のような事態、大混乱",
+        blankBefore: "A sudden port strike right before peak season would be a logistical ",
+        blankAfter: " for our team.",
+        phraseJa: "繁忙期直前の突然の港湾ストライキは、チームにとって物流上の悪夢になるだろう。",
+        etymology: "night（夜）＋ mare（古英語 mara＝悪霊・圧迫する怪物）。",
+        nuance: "実際の悪夢だけでなく、業務や物流・スケジュール上の「悪夢のような事態・大混乱」。"
+      },
+      {
+        id: 53,
+        target: "afford to",
+        meaning: "〜する（金銭的・時間的）余裕がある",
+        blankBefore: "In medical device supply, we cannot ",
+        blankAfter: " make mistakes when verifying regulatory compliance.",
+        phraseJa: "医療機器の供給においては、薬事コンプライアンスの確認でミスを犯す余裕は一切ない。",
+        etymology: "古英語 geforthian（前に進める・余裕を持たせる）に由来。",
+        nuance: "お金だけでなく時間・リスク・キャパシティ面で「〜する余裕がある」。否定文（cannot afford to）が超頻出。"
+      },
+      {
+        id: 54,
+        target: "at an all-time low",
+        meaning: "過去最低水準にある",
+        blankBefore: "Thanks to smoother call center workflows, customer complaint rates are ",
+        blankAfter: " this quarter.",
+        phraseJa: "コールセンターの業務フローが円滑になったおかげで、今四半期の顧客クレーム率は過去最低水準となっている。",
+        etymology: "at ＋ an all-time（史上いつでも・全期間を通じた）＋ low（最低水準）。",
+        nuance: "記録開始以来またはこれまでの期間で「過去最低水準にある」。"
+      },
+      {
+        id: 55,
+        target: "flexible",
+        meaning: "柔軟な、融通が利く",
+        blankBefore: "Our OEM partner is quite ",
+        blankAfter: " on minimum order quantities when we test a new dental product.",
+        phraseJa: "当社のOEMパートナーは、新しい歯科製品をテストする際の最小発注数量についてかなり柔軟に対応してくれる。",
+        etymology: "ラテン語 flectere（曲げる・たわめる）＋ -ible。",
+        nuance: "物理的に「しなやかな」だけでなく、条件・働き方・対応が「柔軟な・融通が利く」。"
+      },
+      {
+        id: 56,
+        target: "trade-offs",
+        meaning: "トレードオフ、交換条件、二律背反",
+        blankBefore: "In purchasing, there are always ",
+        blankAfter: " between unit cost, lead time, and quality consistency.",
+        phraseJa: "購買業務においては、単価、リードタイム、品質の安定性の間に常にトレードオフが存在する。",
+        etymology: "trade（取引・交換）＋ off（引き換えに）。",
+        nuance: "一方を得れば他方を失う「トレードオフ・二律背反・交換条件」。コストと品質・納期の議論で必須。"
+      },
+      {
+        id: 57,
+        target: "tidy",
+        meaning: "小ぎれいに整頓された、片付いた",
+        blankBefore: "Keeping the warehouse layout ",
+        blankAfter: " significantly reduces picking errors during peak shipping hours.",
+        phraseJa: "倉庫のレイアウトを整然と保っておくことで、出荷ピーク時のピッキングミスが大幅に減る。",
+        etymology: "tide（適切な時期・整った状態）＋ -y。",
+        nuance: "散らかっておらず「小ぎれいに整頓された・片付いた」。数値や数字が「まとまった」意味もある。"
+      },
+      {
+        id: 58,
+        target: "rope in",
+        meaning: "（仕事や計画に）うまく巻き込む、引っ張り込む",
+        blankBefore: "We ",
+        blankAfter: " two senior operators to help train the new call center hires this week.",
+        answerInContext: "roped in",
+        phraseJa: "今週、新人のコールセンタースタッフの研修を手伝ってもらうために、ベテランオペレーター2人を引っ張り込んだ。",
+        etymology: "rope（縄・ロープ）＋ in（中へ引き込む）。",
+        nuance: "縄で手繰り寄せるように、人を仕事や企画・手伝いに「うまく巻き込む・引っ張り込む」。"
+      },
+      {
+        id: 59,
+        target: "potluck",
+        meaning: "持ち寄りパーティー",
+        blankBefore: "Everyone brought a dish from their home region to the office ",
+        blankAfter: ".",
+        phraseJa: "オフィスの持ち寄りパーティーに、みんな自分の出身地の料理を一品ずつ持参した。",
+        etymology: "pot（鍋・料理）＋ luck（運・成り行き）。",
+        nuance: "鍋にあるものを分け合う感覚から来た「持ち寄りパーティー・持ち寄り食事会」。"
+      },
+      {
+        id: 60,
+        target: "retention",
+        meaning: "保持、定着率（社員・顧客・記憶）",
+        blankBefore: "Improving staff ",
+        blankAfter: " in the call center is essential before I hand over management duties next year.",
+        phraseJa: "来年管理業務を引き継ぐ前に、コールセンターのスタッフ定着率を向上させることが不可欠だ。",
+        etymology: "ラテン語 retinere（re-「後ろに・保持して」＋ tenere「保つ」）。",
+        nuance: "人材の「定着率」、顧客の「継続率・リテンション」、記憶の「保持」。"
+      },
+      {
+        id: 61,
+        target: "perk",
+        meaning: "嬉しい特典、役得、福利厚生",
+        blankBefore: "One major ",
+        blankAfter: " of living a ten-minute walk from the office is saving over an hour of commuting time daily.",
+        phraseJa: "オフィスから徒歩10分の場所に住む大きな特典の1つは、毎日1時間以上の通勤時間を節約できることだ。",
+        etymology: "perquisite（役得・特別手当）の短縮形。",
+        nuance: "給与や基本条件に付随する「嬉しい特典・役得・福利厚生」。"
+      },
+      {
+        id: 62,
+        target: "indispensable",
+        meaning: "不可欠な、なくてはならない",
+        blankBefore: "A reliable inventory tracking system has become ",
+        blankAfter: " for managing domestic and overseas orders.",
+        phraseJa: "信頼性の高い在庫追跡システムは、国内外の注文を管理する上で不可欠なものとなっている。",
+        etymology: "in-（否定）＋ dispensable（省ける・分配可能な）。",
+        nuance: "それなしでは成り立たないほど「不可欠な・なくてはならない」。"
+      },
+      {
+        id: 63,
+        target: "gather speed",
+        meaning: "スピードを上げる、加速する",
+        blankBefore: "Digitalization in dental clinics is ",
+        blankAfter: ", with more practices switching from FAX to online ordering.",
+        answerInContext: "gathering speed",
+        phraseJa: "歯科医院のデジタル化は加速しており、FAXからオンライン発注へ切り替える医院が増えている。",
+        etymology: "gather（集める・増やす）＋ speed（速度）。",
+        nuance: "動きや変化・普及などが「スピードを上げる・加速する」。"
+      },
+      {
+        id: 64,
+        target: "gather momentum",
+        meaning: "勢いを増す、推進力がつく",
+        blankBefore: "Our delegation plan in the call center is finally ",
+        blankAfter: " as senior staff take on more ownership.",
+        answerInContext: "gathering momentum",
+        phraseJa: "シニアスタッフがより多くの主体性を持つようになり、コールセンターの権限移譲計画はついに勢いを増している。",
+        etymology: "gather（集める・高める）＋ momentum（勢い・推進力・運動量）。",
+        nuance: "プロジェクトや取り組み・機運が「勢いを増す・弾みがつく」。"
+      },
+      {
+        id: 65,
+        target: "undoubtedly",
+        meaning: "間違いなく、疑いなく",
+        blankBefore: "The Cologne trade show is ",
+        blankAfter: " the most important networking event on our calendar for 2027.",
+        phraseJa: "ケルンの見本市は、2027年の私たちの予定表の中で間違いなく最も重要なネットワーキングイベントだ。",
+        etymology: "un-（否定）＋ doubted（疑われた）＋ -ly。",
+        nuance: "反論の余地がないほど「間違いなく・疑いなく」。"
+      },
+      {
+        id: 66,
+        target: "no doubt",
+        meaning: "きっと、おそらく、間違いなく",
+        blankBefore: "",
+        blankAfter: " the first few weeks of handing over management duties will require close follow-up.",
+        phraseJa: "管理業務を引き継ぐ最初の数週間は、きっと密なフォローアップが必要になるだろう。",
+        etymology: "no（ない）＋ doubt（疑い）。",
+        nuance: "文頭に置くと「きっと・おそらく」、文末や挿入では「間違いなく」と幅のある確信を表す。"
+      },
+      {
+        id: 67,
+        target: "without doubt",
+        meaning: "疑いようもなく、確実に",
+        blankBefore: "She is, ",
+        blankAfter: ", one of the most reliable supervisors in our call center department.",
+        phraseJa: "彼女は間違いなく、コールセンター部門で最も頼りになるスーパーバイザーの1人だ。",
+        etymology: "without（〜なしで）＋ doubt（疑い）。",
+        nuance: "疑いの余地がまったくない「疑いようもなく・確実に」。no doubt より確信度が高い。"
+      },
+      {
+        id: 68,
+        target: "in part",
+        meaning: "一部には、一因として",
+        blankBefore: "The recent rise in import costs is due ",
+        blankAfter: " to currency fluctuations and higher freight rates.",
+        phraseJa: "最近の輸入コストの上昇は、一部には為替変動と海上運賃の高騰によるものだ。",
+        etymology: "in（〜の状態で）＋ part（部分）。",
+        nuance: "全体を1つの原因に帰さず「一部には・一因として」とバランスの取れた説明ができる。"
+      },
+      {
+        id: 69,
+        target: "continuous",
+        meaning: "途切れのない、連続的な",
+        blankBefore: "",
+        blankAfter: " improvement in call center scripts helps reduce average handling time without sacrificing quality.",
+        phraseJa: "コールセンターのスクリプトを継続的に改善することで、品質を犠牲にすることなく平均対応時間を短縮できる。",
+        etymology: "ラテン語 continuus（途切れなく続く・結合した）。",
+        nuance: "中断や切れ目なく「途切れのない・連続的な」。continual（断続的に繰り返す）との違いに注意。"
+      },
+      {
+        id: 70,
+        target: "draw attention",
+        meaning: "注目を集める、注意を向けさせる",
+        blankBefore: "We want our booth at the Cologne trade show to ",
+        blankAfter: " to our latest high-precision instruments.",
+        phraseJa: "ケルンの見本市では、当社の最新の高精度歯科器具に注目を集めるブースにしたい。",
+        etymology: "draw（引き寄せる・引く）＋ attention（注意）。",
+        nuance: "視線や関心を「引きつける・注目を集める」。"
+      },
+      {
+        id: 71,
+        target: "draw a conclusion",
+        meaning: "結論を導き出す",
+        blankBefore: "Before ",
+        blankAfter: " about the defect rate, let’s inspect samples from three production lots.",
+        answerInContext: "drawing any conclusions",
+        phraseJa: "不良率について何らかの結論を出す前に、3つの生産ロットのサンプルを検査しよう。",
+        etymology: "draw（引き出す・導き出す）＋ a conclusion（結論）。",
+        nuance: "情報や検証をもとに「結論を導き出す・下す」。"
+      },
+      {
+        id: 72,
+        target: "unfamiliar",
+        meaning: "不慣れな、よく知らない",
+        blankBefore: "When I first rotated into purchasing, I was completely ",
+        blankAfter: " with overseas customs clearance procedures.",
+        phraseJa: "最初に購買部門へ異動したとき、私は海外の通関手続きについてまったく不慣れだった。",
+        etymology: "un-（否定）＋ familiar（家族のような・親しみのある）。",
+        nuance: "経験や知識がなく「不慣れな・よく知らない・なじみのない」。"
+      },
+      {
+        id: 73,
+        target: "familiarize",
+        meaning: "（自分・人を）精通させる、慣れさせる",
+        blankBefore: "Ahead of the Cologne show, I’m ",
+        blankAfter: " myself with key European regulatory terms.",
+        answerInContext: "familiarizing",
+        phraseJa: "ケルンの見本市を前に、欧州の主要な薬事関連用語に精通しておこうとしている。",
+        etymology: "familiar ＋ -ize（〜にする・〜させる）。",
+        nuance: "familiarize oneself with ~ で「〜に精通する・慣れる」という能動的な学習表現になる。"
+      },
+      {
+        id: 74,
+        target: "surround",
+        meaning: "取り囲む、周囲に置く",
+        blankBefore: "",
+        blankAfter: " myself with capable team members is key to delegating call center operations smoothly.",
+        answerInContext: "Surrounding",
+        phraseJa: "有能なチームメンバーに囲まれることが、コールセンター業務を円滑に権限移譲する鍵だ。",
+        etymology: "ラテン語 superundare（超えてあふれる・取り囲む）。",
+        nuance: "物理的に「囲む」だけでなく、優れた人材や環境を「周囲に置く・取り囲む」文脈でも使える。"
+      },
+      {
+        id: 75,
+        target: "perceive",
+        meaning: "〜と認識する、捉える",
+        blankBefore: "How dental clinics ",
+        blankAfter: " our brand reliability matters just as much as competitive pricing.",
+        phraseJa: "歯科医院が当社ブランドの信頼性をどう認識しているかは、競争力のある価格設定と同じくらい重要だ。",
+        etymology: "ラテン語 percipere（per-「完全に」＋ capere「捉える」）。",
+        nuance: "単に見る・聞くだけでなく、意味や印象・価値として「認識する・捉える」。"
+      },
+      {
+        id: 76,
+        target: "mixed up",
+        meaning: "ごちゃ混ぜになった、取り違えた",
+        blankBefore: "I got the two supplier invoices ",
+        blankAfter: " because they had similar reference numbers.",
+        phraseJa: "参照番号が似ていたため、2社のサプライヤーの請求書を取り違えてしまいました。",
+        etymology: "mix（混ぜる）＋ up（ごちゃ混ぜに）。",
+        nuance: "get A and B mixed up で「AとBを取り違える・混同する」日常・実務の定番。"
+      },
+      {
+        id: 77,
+        target: "mainstream",
+        meaning: "主流の、一般的な",
+        blankBefore: "Digital impression scanners have moved from niche equipment to ",
+        blankAfter: " tools in modern dental practices.",
+        phraseJa: "光学印象スキャナーは、ニッチな機器から現代の歯科医院における主流のツールへと移行した。",
+        etymology: "main（主要な・本流の）＋ stream（流れ）。",
+        nuance: "時代の「主流の・一般的な」。ニッチ（niche）の対比語としてよく使われる。"
+      },
+      {
+        id: 78,
+        target: "it's not as easy as just",
+        meaning: "ただ〜するだけで済むほど簡単ではない",
+        blankBefore: "Delegating call center operations ",
+        blankAfter: " handing over a manual.",
+        answerInContext: "is not as easy as just",
+        phraseJa: "コールセンター業務の権限移譲は、ただマニュアルを渡すだけというほど簡単ではない。",
+        etymology: "not as easy as（〜ほど簡単ではない）＋ just（ただ〜するだけ）。",
+        nuance: "「単に〜するだけで済む話ではない」と、実務や判断の奥深さを冷静に伝える前置きチャンク。"
+      },
+      {
+        id: 79,
+        target: "overflow",
+        meaning: "溢れ出る、容量オーバーになる",
+        blankBefore: "Our main warehouse is nearly full, so we need to arrange ",
+        blankAfter: " storage before the year-end rush.",
+        phraseJa: "メイン倉庫がほぼ満杯なので、年末の繁忙期前に溢れた分を保管する追加スペースを手配する必要がある。",
+        etymology: "over（越えて）＋ flow（流れる）。",
+        nuance: "容量や限界を超えて「溢れ出る」。在庫・回線・受信トレイ・感情など幅広く使える。"
+      },
+      {
+        id: 80,
+        target: "compact",
+        meaning: "コンパクトな、場所を取らない",
+        blankBefore: "Japanese dental clinics often have limited floor space, so ",
+        blankAfter: " diagnostic equipment sells very well.",
+        phraseJa: "日本の歯科医院は床面積が限られていることが多いため、コンパクトな診断機器は非常に売れ行きが良い。",
+        etymology: "ラテン語 compactus（com-「共に」＋ pangere「押し固める」）。",
+        nuance: "無駄なくギュッとまとまって「コンパクトな・場所を取らない」ポジティブな語。"
+      },
+      {
+        id: 81,
+        target: "win over",
+        meaning: "説得して味方につける、心をつかむ",
+        blankBefore: "We ",
+        blankAfter: " the skeptical overseas manufacturer by presenting clear sales projections for Japan.",
+        answerInContext: "won over",
+        phraseJa: "日本市場の明確な販売予測を提示することで、懐疑的だった海外メーカーを説得し味方につけることができた。",
+        etymology: "win（勝ち取る）＋ over（こちら側へ）。",
+        nuance: "懐疑的・反対だった相手を説得や誠意で「味方につける・心をつかむ」。"
+      },
+      {
+        id: 82,
+        target: "makeover",
+        meaning: "大改造、全面リニューアル",
+        blankBefore: "Our in-house e-commerce site is getting a complete ",
+        blankAfter: " this quarter to speed up reordering.",
+        phraseJa: "再注文を速くするため、今四半期に自社ECサイトを全面リニューアルする予定だ。",
+        etymology: "句動詞 make over（作り直す）の名詞化。",
+        nuance: "見た目やUI・ブランドなどを「見違えるように一新する・イメージチェンジ」。"
+      },
+      {
+        id: 83,
+        target: "radiography",
+        meaning: "放射線撮影、X線撮影技術",
+        blankBefore: "Digital dental ",
+        blankAfter: " reduces radiation exposure while delivering much clearer diagnostic images.",
+        phraseJa: "デジタル歯科X線撮影は、被ばく量を減らしつつ、はるかに鮮明な診断画像を提供する。",
+        etymology: "ラテン語 radius（光線）＋ ギリシャ語 -graphia（描くこと・記録法）。",
+        nuance: "X線などによる「放射線撮影・X線撮影技術」。医療・歯科機器の専門用語。"
+      },
+      {
+        id: 84,
+        target: "in response",
+        meaning: "〜に応える形で、対応として",
+        blankBefore: "",
+        blankAfter: " to growing clinic demand, we expanded our lineup of eco-friendly sterilization pouches.",
+        phraseJa: "歯科医院からの需要の高まりに応える形で、環境に配慮した滅菌パウチのラインナップを拡充した。",
+        etymology: "ラテン語 respondere（返答する）に由来する response。",
+        nuance: "相手の問いかけや市場の変化など「先行する動きへの対応・返答として」。"
+      },
+      {
+        id: 85,
+        target: "pick up",
+        meaning: "（趣味・語学などを）始める、身につける",
+        blankBefore: "I recently ",
+        blankAfter: " golf and started taking lessons before hitting the driving range.",
+        answerInContext: "picked up",
+        phraseJa: "最近ゴルフを始め、打ちっぱなしに行く前にレッスンを受け始めた。",
+        etymology: "pick（つまみ上げる）＋ up（上へ）。",
+        nuance: "趣味・語学・習慣などを「気軽に始める／実践の中で自然と身につける」。"
+      },
+      {
+        id: 86,
+        target: "pour",
+        meaning: "（時間・労力・資金を）注ぎ込む",
+        blankBefore: "I’ve ",
+        blankAfter: " a lot of time and energy into building a delegation system for our call center team.",
+        answerInContext: "poured",
+        phraseJa: "コールセンターチームの権限移譲の仕組みを作るために、多くの時間とエネルギーを注ぎ込んできた。",
+        etymology: "中英語 pouren（液体を注ぐ・どっと流す）。",
+        nuance: "時間・労力・資金・情熱などを「惜しみなく注ぎ込む」スケール感・熱量のある表現。"
+      },
+      {
+        id: 87,
+        target: "show some patience",
+        meaning: "少し辛抱強く待つ、忍耐を見せる",
+        blankBefore: "Training new supervisors takes time, so we need to ",
+        blankAfter: " while they build confidence.",
+        phraseJa: "新しいスーパーバイザーの育成には時間がかかるため、彼らが自信をつけるまでは少し辛抱強く見守る必要がある。",
+        etymology: "show（示す）＋ some ＋ patience（ラテン語 patientia＝耐えること・忍耐）。",
+        nuance: "急かさず温かく見守る「少し辛抱強く待つ・忍耐を見せる」大人の表現。"
+      },
+      {
+        id: 88,
+        target: "build up",
+        meaning: "徐々に積み上げる、増強する",
+        blankBefore: "I’m gradually ",
+        blankAfter: " my gym sessions from once to twice a week to improve my stamina.",
+        answerInContext: "building up",
+        phraseJa: "体力を高めるため、ジムでのトレーニングを週1回から週2回へと徐々に増やしている。",
+        etymology: "build（建てる・作る）＋ up（積み上げる）。",
+        nuance: "体力・信頼・経験・在庫などを段階的に「積み上げる・増強する・蓄積する」。"
+      },
+      {
+        id: 89,
+        target: "assume",
+        meaning: "思い込む／（役職・責任を）引き受ける",
+        blankBefore: "When I ",
+        blankAfter: " the role of Call Center Manager in September, my first priority was mapping out workflows.",
+        answerInContext: "assumed",
+        phraseJa: "9月にコールセンターマネージャーの役職を引き受けたとき、私の最優先事項は業務フローを可視化することだった。",
+        etymology: "ラテン語 assumere（ad-「〜へ」＋ sumere「取る・引き受ける」）。",
+        nuance: "「（根拠が十分でないまま）〜と思い込む」と「（役職・責任を）引き受ける」の2大用法。"
+      },
+      {
+        id: 90,
+        target: "at some point",
+        meaning: "いずれどこかの時点で、そのうち",
+        blankBefore: "We’ll need to upgrade our warehouse management system ",
+        blankAfter: " next year.",
+        phraseJa: "来年のどこかの時点で倉庫管理システムをアップグレードする必要があるだろう。",
+        etymology: "at ＋ some（ある）＋ point（時点）。",
+        nuance: "正確な日時は未定だが「いずれどこかの時点で・そのうち」と柔軟に見通しを語る表現。"
+      },
+      {
+        id: 91,
+        target: "overnight",
+        meaning: "一夜にして／一晩で、翌日配送の",
+        blankBefore: "True language fluency doesn’t happen ",
+        blankAfter: "; it’s the result of consistent daily practice.",
+        phraseJa: "本当の意味での語学の流暢さは一夜にして身につくものではなく、毎日の継続的な練習の賜物だ。",
+        etymology: "over（夜を越えて）＋ night（夜）。",
+        nuance: "「一晩で・翌日配送の」と、変化の速さを表す「一夜にして」の両方で頻出。"
+      },
+      {
+        id: 92,
+        target: "a nine-to-five job",
+        meaning: "定時勤務の仕事、一般的な会社員生活",
+        blankBefore: "Even with a demanding ",
+        blankAfter: ", carving out thirty minutes each morning for study keeps me grounded.",
+        phraseJa: "忙しいフルタイムの仕事があっても、毎朝30分を学習に充てることで自分の軸を保てている。",
+        etymology: "9時（nine）から5時（five）までの定時勤務時間に由来。",
+        nuance: "決まった時間帯で働く「一般的な会社員の仕事・定時勤務の仕事」。"
+      },
+      {
+        id: 93,
+        target: "far from alone",
+        meaning: "決して1人ではない、他にも大勢いる",
+        blankBefore: "If you find balancing management responsibilities with family life challenging, you’re ",
+        blankAfter: ".",
+        phraseJa: "管理職の責任と家庭生活の両立が難しいと感じているなら、そう思っているのは決してあなただけではない。",
+        etymology: "far from（〜からはほど遠い）＋ alone（孤立した）。",
+        nuance: "「1人どころか同じ状況の人がたくさんいる」と共感や安心感を与える洗練された表現。"
+      },
+      {
+        id: 94,
+        target: "rosy",
+        meaning: "バラ色の、明るい、楽観的な",
+        blankBefore: "While the overall outlook for the dental market is ",
+        blankAfter: ", rising import costs remain a concern.",
+        phraseJa: "歯科市場全体の見通しは明るいものの、輸入コストの上昇は依然として懸念材料だ。",
+        etymology: "rose（バラ）＋ -y。",
+        nuance: "見通しや未来が「バラ色の・明るい・楽観的な」（やや楽観的すぎるニュアンスを含むことも）。"
+      },
+      {
+        id: 95,
+        target: "upsides",
+        meaning: "プラスの側面、メリット、上振れ余地",
+        blankBefore: "One of the biggest ",
+        blankAfter: " of automating order entry is that operators can focus on complex inquiries.",
+        phraseJa: "受注入力を自動化する最大のメリットの1つは、オペレーターが複雑な問い合わせに集中できることだ。",
+        etymology: "up（上向き・プラス）＋ side（側面）。",
+        nuance: "現在の利点だけでなく、将来的な伸びしろを含む「プラスの側面・メリット」。"
+      },
+      {
+        id: 96,
+        target: "for some time",
+        meaning: "しばらくの間、かなり前から",
+        blankBefore: "We have been exploring direct OEM partnerships in Europe ",
+        blankAfter: " ahead of the Cologne show.",
+        phraseJa: "ケルン見本市を見据えて、私たちはかなり前から欧州での直接OEM提携を模索してきた。",
+        etymology: "for ＋ some（かなりの・ある程度の）＋ time。",
+        nuance: "「しばらくの間・ここしばらくずっと」というまとまった時間の幅を自然に示す。"
+      },
+      {
+        id: 97,
+        target: "extracurricular",
+        meaning: "課外活動の、本業以外の自主的な",
+        blankBefore: "Studying geopolitics and golf feels like my personal ",
+        blankAfter: " curriculum outside of work.",
+        phraseJa: "地政学やゴルフを学ぶことは、仕事以外の自分だけの課外カリキュラムのように感じられる。",
+        etymology: "extra-（外側・範囲外）＋ curricular（教育課程・カリキュラム）。",
+        nuance: "本来のカリキュラムや本業の外にある「課外活動の・自主的な学びや活動」。"
+      },
+      {
+        id: 98,
+        target: "in play",
+        meaning: "有効に働いている、検討の土俵に乗っている",
+        blankBefore: "Direct OEM sourcing in Europe is definitely ",
+        blankAfter: " as we prepare for next year’s trade show.",
+        phraseJa: "来年の見本市に向けた準備を進める中で、欧州での直接OEM調達は間違いなく検討の選択肢に入っている。",
+        etymology: "in ＋ play（試合・動き）。スポーツでボールが生きている状態から転用。",
+        nuance: "選択肢・要因・案件などが「有効に働いている・検討の土俵に乗っている」。"
+      },
+      {
+        id: 99,
+        target: "dictate",
+        meaning: "指示する、左右する、決定づける",
+        blankBefore: "Strict regulatory standards ",
+        blankAfter: " how every medical device must be labeled and documented.",
+        phraseJa: "厳格な薬事基準によって、すべての医療機器のラベル表示や書類作成の方法が厳密に規定されている。",
+        etymology: "ラテン語 dictare（dicere「言う」の反復形＝口述する・指図する）。",
+        nuance: "強い力やルール・状況が「指示する・左右する・決定づける」。"
+      },
+      {
+        id: 100,
+        target: "feel alert",
+        meaning: "頭が冴えている、意識がはっきりしている",
+        blankBefore: "Taking an 8,000-step walk in the morning helps me ",
+        blankAfter: " before diving into supplier negotiations.",
+        phraseJa: "朝に8,000歩ウォーキングすることで、サプライヤーとの交渉に取りかかる前に頭がシャキッと冴えた状態になる。",
+        etymology: "イタリア語 all'erta（見張り台に立って警戒せよ）に由来する alert。",
+        nuance: "眠気がなく思考や感覚が冴えて「頭がシャキッとしている・意識がはっきりしている」。"
+      },
+      {
+        id: 101,
+        target: "unacceptable",
+        meaning: "受け入れられない、容認できない",
+        blankBefore: "A defect rate above 2% is completely ",
+        blankAfter: " for sterile dental consumables.",
+        phraseJa: "滅菌済みの歯科用消耗品において2%を超える不良率は到底容認できない。",
+        etymology: "un-（否定）＋ accept（受け取る）＋ -able。",
+        nuance: "基準や契約・倫理に照らして「到底受け入れられない・容認できない」と毅然と線引きする語。"
+      },
+      {
+        id: 102,
+        target: "considerate",
+        meaning: "思いやりのある、気配りができる",
+        blankBefore: "Our senior call center operators are remarkably ",
+        blankAfter: " of anxious patients calling on behalf of clinics.",
+        phraseJa: "当社のベテランオペレーターたちは、医院を代表して電話をかけてくる不安な担当者にも驚くほど気配りが行き届いている。",
+        etymology: "ラテン語 considerare（星をじっくり観察する・熟考する）＋ -ate。",
+        nuance: "相手の立場や気持ちを思いやって「気配りができる・配慮のある」。considerable と混同注意。"
+      },
+      {
+        id: 103,
+        target: "considerable",
+        meaning: "かなりの、相当な（量・規模）",
+        blankBefore: "Automating order processing saved our call center a ",
+        blankAfter: " amount of time.",
+        phraseJa: "受注処理を自動化したことで、コールセンターはかなりの時間を節約できた。",
+        etymology: "consider ＋ -able（考慮に値する）。",
+        nuance: "量・金額・時間・労力などが無視できないほど「かなりの・相当な」。"
+      },
+      {
+        id: 104,
+        target: "merit",
+        meaning: "本質的な価値、功績、一理ある点",
+        blankBefore: "There is definitely ",
+        blankAfter: " in testing a small batch from the new supplier before signing an annual contract.",
+        phraseJa: "年間契約を結ぶ前に、その新規サプライヤーから小ロットで試験調達してみることには確かに価値がある。",
+        etymology: "ラテン語 meritum（功績・報酬・価値、mereri「値する」に由来）。",
+        nuance: "努力や実力・品質に基づく「本質的な価値・功績・一理ある点」。"
+      },
+      {
+        id: 105,
+        target: "based on merit",
+        meaning: "実力・成果・本質的価値に基づいて",
+        blankBefore: "In our call center, promotions to team leader are decided strictly ",
+        blankAfter: ", not seniority.",
+        phraseJa: "当社のコールセンターでは、チームリーダーへの昇格は年功序列ではなく、厳密に実力と成果に基づいて決定される。",
+        etymology: "based on（〜に基づいて）＋ merit（実力・本質的価値）。",
+        nuance: "年功や情実・先入観ではなく「純粋な実力・成果・内容の良さに基づいて」公平に判断すること。"
+      },
+      {
+        id: 106,
+        target: "merit attention",
+        meaning: "注目・検討に値する",
+        blankBefore: "Rising shipping lead times from overseas suppliers ",
+        blankAfter: " ahead of our peak season.",
+        phraseJa: "繁忙期を前に、海外サプライヤーからの輸送リードタイムの長期化は細心の注意を払うに値する問題だ。",
+        etymology: "merit（価値がある）＋ attention（注意）。",
+        nuance: "重要性や影響ゆえに「注目・検討・対応するに値する」と冷静に伝える表現。"
+      },
+      {
+        id: 107,
+        target: "appeal",
+        meaning: "魅力を訴える、心に響く／訴えかける",
+        blankBefore: "Compact, quiet dental equipment really ",
+        blankAfter: " to clinics operating in tight urban spaces.",
+        answerInContext: "appeals",
+        phraseJa: "コンパクトで静音性の高い歯科機器は、限られた都市部のスペースで運営する医院に強く響く。",
+        etymology: "ラテン語 appellare（呼びかける・訴える）。",
+        nuance: "ニーズや価値観に「魅力を訴える・心に響く」ほか、「助けや道理に訴えかける」意味もある。"
+      },
+      {
+        id: 108,
+        target: "appealing",
+        meaning: "魅力的な、心惹かれる",
+        blankBefore: "Bundling high-turnover consumables with next-day delivery makes our offer much more ",
+        blankAfter: ".",
+        phraseJa: "回転率の高い消耗品に翌日配送をセットにすることで、当社の提案がはるかに魅力的になる。",
+        etymology: "appeal ＋ -ing。",
+        nuance: "相手の好みや条件に「魅力的な・心惹かれる・そそられる」。sound appealing で「いいね！」にもなる。"
+      },
+      {
+        id: 109,
+        target: "respectful",
+        meaning: "敬意を表す、礼儀正しい",
+        blankBefore: "Always be ",
+        blankAfter: " of cultural differences and local business customs when visiting overseas suppliers.",
+        phraseJa: "海外サプライヤーを訪問する際は、文化の違いや現地の商習慣に対して常に敬意を払うようにしよう。",
+        etymology: "respect（敬意・振り返って見ること）＋ -ful。",
+        nuance: "相手に対して敬意や礼儀を持って接する「敬意を表す・礼儀正しい・尊重する」。"
+      },
+      {
+        id: 110,
+        target: "respective",
+        meaning: "それぞれの、各自の",
+        blankBefore: "Purchasing and call center staff have their own ",
+        blankAfter: " workflows, yet they need tight coordination.",
+        phraseJa: "購買とコールセンターのスタッフにはそれぞれの業務フローがあるが、緊密な連携が必要だ。",
+        etymology: "ラテン語 respectivus（関係づける・個別に向けられた）。",
+        nuance: "複数の対象それぞれに属する「それぞれの・各自の」。必ず複数名詞の前に置く。"
+      },
+      {
+        id: 111,
+        target: "tremendous",
+        meaning: "ものすごい、莫大な、途方もない",
+        blankBefore: "Rebuilding a call center delegation system takes ",
+        blankAfter: " effort upfront, but it pays off over time.",
+        phraseJa: "コールセンターの権限移譲の仕組みを再構築するには最初に大変な労力がかかるが、やがて大きな成果につながる。",
+        etymology: "ラテン語 tremendus（tremere「震える」に由来）。",
+        nuance: "規模・労力・効果などが「ものすごい・莫大な・途方もない」と強く強調する表現。"
+      },
+      {
+        id: 112,
+        target: "figure out",
+        meaning: "突き止める、解決策を見つけ出す",
+        blankBefore: "We need to ",
+        blankAfter: " why order processing slows down during afternoon peaks.",
+        phraseJa: "午後のピーク時間帯になぜ受注処理が遅くなるのか、原因を突き止める必要がある。",
+        etymology: "figure（形・計算）＋ out（導き出す）。",
+        nuance: "考えたり調べたりして原因・方法・意味を「突き止める・見つけ出す・理解する」万能句動詞。"
+      },
+      {
+        id: 113,
+        target: "last but not least",
+        meaning: "最後になりましたが、それと同じくらい重要なことに",
+        blankBefore: "",
+        blankAfter: ", thank you to everyone in the call center for keeping customer satisfaction high.",
+        phraseJa: "最後になりましたが、今月も高い顧客満足度を維持してくれたコールセンターの皆さん、本当にありがとうございます。",
+        etymology: "last（最後）＋ but ＋ not least（最も少なくない＝軽視できない）。",
+        nuance: "「最後になりましたが、それと同じくらい重要なことに」と敬意や重みを込めて締めくくる定番。"
+      },
+      {
+        id: 114,
+        target: "the last thing I want to do",
+        meaning: "一番やりたくないこと、真っ先に避けたいこと",
+        blankBefore: "",
+        blankAfter: " is deal with an out-of-stock crisis right before a major campaign.",
+        phraseJa: "大型キャンペーンの直前に欠品危機に対応することなんて、一番やりたくないことだ。",
+        etymology: "一番最後＝真っ先に避けたいこと（the last thing I want to do）。",
+        nuance: "「一番やりたくないこと・絶対に避けたいこと」という強い嫌悪感や危機感を自然に伝える。"
+      },
+      {
+        id: 115,
+        target: "impacted wisdom teeth",
+        meaning: "埋伏親知らず、埋伏智歯",
+        blankBefore: "Surgical instruments designed for extracting ",
+        blankAfter: " are a steady category in dental supply.",
+        phraseJa: "埋伏智歯の抜歯用に設計された外科用器具は、歯科サプライにおける安定したカテゴリーだ。",
+        etymology: "impacted（押し込まれた・埋伏した）＋ wisdom teeth（親知らず）。",
+        nuance: "歯茎や骨の中に埋まって正常に生えていない「埋伏親知らず・埋伏智歯」の歯科表現。"
+      },
+      {
+        id: 116,
+        target: "on a scale of",
+        meaning: "〜段階評価で、〜の尺度で",
+        blankBefore: "",
+        blankAfter: " one to ten, how confident do our supervisors feel handling escalations independently?",
+        phraseJa: "1から10までの段階で、スーパーバイザーたちはエスカレーション対応を独力でこなすことにどのくらい自信を持っていますか？",
+        etymology: "on ＋ a scale（ラテン語 scala＝はしご・目盛り）＋ of。",
+        nuance: "「〜段階評価で・〜の尺度で」と評価基準の物差しを提示するときの定番。"
+      },
+      {
+        id: 117,
+        target: "appreciate",
+        meaning: "高く評価する、真価を認める／感謝する",
+        blankBefore: "I really ",
+        blankAfter: " your thorough analysis of the overseas supplier’s quality audit report.",
+        phraseJa: "海外サプライヤーの品質監査レポートに関するあなたの徹底的な分析を高く評価しています。",
+        etymology: "ラテン語 adpretiare（適正な価値を認める・値踏みする）。",
+        nuance: "「感謝する」だけでなく、提案・努力・品質などの価値を「高く評価する・真価を認める」意味でも頻出。"
+      }
+    ];
+
+    // ==========================================
+    // Anki式 間隔反復（SRS）データ管理
+    // ==========================================
+    const STORAGE_KEY_SRS = "vocab_quiz_srs_v1";
+
+    let currentQueue = [];
+    let currentIndex = 0;
+    let currentLabel = "今日の復習";
+    let sessionDoneCount = 0;
+    let sessionAgainCount = 0;
+    let isListOpen = false;
+
+    // Fisher-Yates シャッフル関数
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getTodayString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToToday(days) {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + days);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "今日";
+      const today = getTodayString();
+      if (dateStr <= today) return "今日（復習対象）";
+      const [, m, d] = dateStr.split("-");
+      return `${Number(m)}/${Number(d)} 予定`;
+    }
+
+    function getSrsMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SRS);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveSrsMap(map) {
+      localStorage.setItem(STORAGE_KEY_SRS, JSON.stringify(map));
+    }
+
+    function scheduleWord(id, intervalDays) {
+      const map = getSrsMap();
+      const prev = map[id] || { reps: 0 };
+      map[id] = {
+        nextDate: addDaysToToday(intervalDays),
+        intervalDays: intervalDays,
+        reps: intervalDays === 0 ? 0 : (prev.reps || 0) + 1
+      };
+      saveSrsMap(map);
+    }
+
+    function isItemDue(item, map, today) {
+      const rec = map[item.id];
+      return !rec || !rec.nextDate || rec.nextDate <= today;
+    }
+
+    // ==========================================
+    // 画面遷移制御
+    // ==========================================
+    function showScreen(screenName) {
+      const allScreens = document.querySelectorAll(".screen");
+      allScreens.forEach(el => {
+        el.classList.remove("active");
+        el.style.display = "none";
+      });
+
+      const btnAbort = document.getElementById("btn-abort");
+      const btnToggleList = document.getElementById("btn-toggle-list");
+      const headerProgress = document.getElementById("header-progress");
+      const headerTitle = document.getElementById("header-title");
+
+      btnAbort.classList.add("hidden");
+      btnAbort.classList.remove("flex");
+      btnToggleList.classList.add("hidden");
+      headerProgress.classList.add("hidden");
+
+      const targetScreen = document.getElementById("screen-" + screenName);
+      if (targetScreen) {
+        targetScreen.classList.add("active");
+        targetScreen.style.display = "flex";
+      }
+
+      if (screenName === "home") {
+        isListOpen = false;
+        headerTitle.textContent = "英単語穴埋め SRS";
+        btnToggleList.textContent = "一覧・復習予定";
+        btnToggleList.classList.remove("hidden");
+        renderHome();
+      } else if (screenName === "quiz") {
+        isListOpen = false;
+        headerTitle.textContent = "";
+        btnAbort.classList.remove("hidden");
+        btnAbort.classList.add("flex");
+        headerProgress.classList.remove("hidden");
+      } else if (screenName === "result") {
+        isListOpen = false;
+        headerTitle.textContent = "学習結果";
+      } else if (screenName === "list") {
+        isListOpen = true;
+        headerTitle.textContent = "復習スケジュール";
+        btnToggleList.textContent = "ホームに戻る";
+        btnToggleList.classList.remove("hidden");
+        renderWordList();
+      }
+    }
+
+    // ==========================================
+    // 文字列フォーマット
+    // ==========================================
+    function preserveSpecialCasing(str) {
+      return str.replace(/\bi\b/g, "I");
+    }
+
+    function formatAnswerText(item) {
+      const raw = preserveSpecialCasing((item.answerInContext || item.target || "").trim().toLowerCase());
+      const isAtSentenceStart = item.blankBefore.trim().length === 0;
+      if (isAtSentenceStart && raw.length > 0) {
+        return raw.charAt(0).toUpperCase() + raw.slice(1);
+      }
+      return raw;
+    }
+
+    function formatDisplayTarget(item) {
+      return preserveSpecialCasing((item.target || "").trim());
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ==========================================
+    // ホーム画面描画
+    // ==========================================
+    function renderHome() {
+      const map = getSrsMap();
+      const today = getTodayString();
+      const dueItems = QUIZ_DATA.filter(item => isItemDue(item, map, today));
+
+      document.getElementById("total-summary").textContent = `全${QUIZ_DATA.length}問`;
+      const dueTitleEl = document.getElementById("today-due-title");
+      const btnDue = document.getElementById("btn-start-due");
+
+      if (dueItems.length === 0) {
+        dueTitleEl.textContent = "今日の復習はすべて完了 ✨";
+        btnDue.disabled = true;
+        btnDue.textContent = "今日の復習対象はありません";
+      } else {
+        dueTitleEl.textContent = `今日の復習対象: ${dueItems.length}問`;
+        btnDue.disabled = false;
+        btnDue.textContent = `今日の復習（${dueItems.length}問）を開始する`;
+      }
+    }
+
+    // ==========================================
+    // 一覧・復習予定画面描画
+    // ==========================================
+    function renderWordList() {
+      const container = document.getElementById("word-list-container");
+      container.innerHTML = "";
+      const map = getSrsMap();
+      const today = getTodayString();
+
+      QUIZ_DATA.forEach((item, idx) => {
+        const rec = map[item.id];
+        const due = isItemDue(item, map, today);
+        const scheduleLabel = rec ? formatDisplayDate(rec.nextDate) : "未学習（今日）";
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-4 border transition cursor-pointer ${
+          due
+            ? "bg-white border-blue-200 hover:border-blue-400 shadow-xs"
+            : "bg-slate-100/80 border-slate-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold text-blue-600">#${idx + 1} ${escapeHtml(formatDisplayTarget(item))}</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+              due ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"
+            }">
+              ${scheduleLabel}
+            </span>
+          </div>
+          <p class="text-sm font-bold text-slate-800 mb-1">${escapeHtml(item.meaning)}</p>
+          <p class="text-xs text-slate-500">${escapeHtml(item.phraseJa)}</p>
+        `;
+
+        card.addEventListener("click", () => {
+          startQuizQueue([item], `個別復習 (#${idx + 1})`, false);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // クイズ開始・出題ロジック（ランダム順）
+    // ==========================================
+    function startQuizQueue(items, label, shouldShuffle = true) {
+      if (!items || items.length === 0) return;
+      currentQueue = shouldShuffle ? shuffleArray(items) : [...items];
+      currentLabel = label;
+      currentIndex = 0;
+      sessionDoneCount = 0;
+      sessionAgainCount = 0;
+
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = currentQueue[currentIndex];
+      const total = currentQueue.length;
+      const map = getSrsMap();
+      const rec = map[item.id];
+
+      document.getElementById("header-progress").textContent = `${currentIndex + 1} / ${total}`;
+      document.getElementById("quiz-mode-label").textContent = currentLabel;
+      document.getElementById("quiz-item-id").textContent = `#${item.id}`;
+
+      const tagEl = document.getElementById("quiz-schedule-tag");
+      if (!rec) {
+        tagEl.textContent = "新規";
+        tagEl.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700";
+      } else if (rec.intervalDays === 0) {
+        tagEl.textContent = "再確認（今日中）";
+        tagEl.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700";
+      } else {
+        tagEl.textContent = `前回: ${rec.intervalDays}日後設定`;
+        tagEl.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+      }
+
+      document.getElementById("quiz-word-ja").textContent = item.meaning;
+      document.getElementById("quiz-phrase-ja").textContent = item.phraseJa;
+
+      const phraseEl = document.getElementById("quiz-phrase-en");
+      phraseEl.innerHTML =
+        `${escapeHtml(item.blankBefore)}<span class="inline-block font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200 mx-0.5">(____)</span>${escapeHtml(item.blankAfter)}`;
+
+      document.getElementById("answer-reveal-box").classList.add("hidden");
+      const ankiBtns = document.getElementById("anki-buttons");
+      ankiBtns.classList.add("hidden");
+      ankiBtns.classList.remove("flex");
+      document.getElementById("btn-show-answer").classList.remove("hidden");
+    }
+
+    function revealAnswer() {
+      const item = currentQueue[currentIndex];
+      const filledWord = formatAnswerText(item);
+      const displayTarget = formatDisplayTarget(item);
+
+      const phraseEl = document.getElementById("quiz-phrase-en");
+      phraseEl.innerHTML =
+        `${escapeHtml(item.blankBefore)}<span class="font-extrabold text-blue-700 underline decoration-blue-400 decoration-2 underline-offset-4">${escapeHtml(filledWord)}</span>${escapeHtml(item.blankAfter)}`;
+
+      const answerLabel =
+        filledWord.toLowerCase() !== displayTarget.toLowerCase()
+          ? `${displayTarget}（文中: ${filledWord}）`
+          : filledWord;
+      document.getElementById("quiz-answer-word").textContent = answerLabel;
+
+      const notesBox = document.getElementById("quiz-notes-box");
+      const etymEl = document.getElementById("quiz-etymology");
+      const nuanceEl = document.getElementById("quiz-nuance");
+      if (item.etymology || item.nuance) {
+        etymEl.textContent = item.etymology || "—";
+        nuanceEl.textContent = item.nuance || "—";
+        notesBox.classList.remove("hidden");
+      } else {
+        notesBox.classList.add("hidden");
+      }
+
+      document.getElementById("answer-reveal-box").classList.remove("hidden");
+      document.getElementById("btn-show-answer").classList.add("hidden");
+      const ankiBtns = document.getElementById("anki-buttons");
+      ankiBtns.classList.remove("hidden");
+      ankiBtns.classList.add("flex");
+    }
+
+    function handleIntervalChoice(intervalDays) {
+      const item = currentQueue[currentIndex];
+      scheduleWord(item.id, intervalDays);
+
+      if (intervalDays === 0) {
+        sessionAgainCount++;
+        currentQueue.splice(currentIndex, 1);
+        if (currentQueue.length === 0) {
+          currentQueue.push(item);
+        } else {
+          const minPos = Math.min(1, currentQueue.length);
+          const randomPos = minPos + Math.floor(Math.random() * (currentQueue.length - minPos + 1));
+          currentQueue.splice(randomPos, 0, item);
+        }
+        if (currentIndex >= currentQueue.length) {
+          currentIndex = 0;
+        }
+        renderQuestion();
+      } else {
+        sessionDoneCount++;
+        currentQueue.splice(currentIndex, 1);
+        if (currentQueue.length > 0) {
+          if (currentIndex >= currentQueue.length) {
+            currentIndex = 0;
+          }
+          renderQuestion();
+        } else {
+          document.getElementById("result-done-count").textContent = `${sessionDoneCount}問`;
+          document.getElementById("result-again-count").textContent = `${sessionAgainCount}回`;
+          document.getElementById("result-subtitle").textContent = `${currentLabel} の復習予定を保存しました`;
+          showScreen("result");
+        }
+      }
+    }
+
+    // ==========================================
+    // イベントリスナー登録
+    // ==========================================
+    document.getElementById("btn-start-due").addEventListener("click", () => {
+      const map = getSrsMap();
+      const today = getTodayString();
+      const dueItems = QUIZ_DATA.filter(item => isItemDue(item, map, today));
+      startQuizQueue(dueItems, "今日の復習", true);
+    });
+
+    document.getElementById("btn-start-all").addEventListener("click", () => {
+      startQuizQueue(QUIZ_DATA, `全${QUIZ_DATA.length}問`, true);
+    });
+
+    document.getElementById("btn-show-answer").addEventListener("click", revealAnswer);
+
+    document.getElementById("anki-buttons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-interval]");
+      if (!btn) return;
+      const days = Number(btn.getAttribute("data-interval"));
+      handleIntervalChoice(days);
+    });
+
+    document.getElementById("btn-toggle-list").addEventListener("click", () => {
+      if (isListOpen) {
+        showScreen("home");
+      } else {
+        showScreen("list");
+      }
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (window.confirm("すべての復習スケジュールをリセットして初期状態に戻しますか？")) {
+        saveSrsMap({});
+        renderWordList();
+      }
+    });
+
+    document.getElementById("btn-abort").addEventListener("click", () => {
+      const confirmed = window.confirm("現在のセッションを中断してホーム画面に戻りますか？（すでに選択した単語のスケジュールは保存されています）");
+      if (confirmed) {
+        currentQueue = [];
+        currentIndex = 0;
+        sessionDoneCount = 0;
+        sessionAgainCount = 0;
+        showScreen("home");
+      }
+    });
+
+    document.getElementById("btn-result-home").addEventListener("click", () => {
+      showScreen("home");
+    });
+
+    // 初期表示
+    showScreen("home");
+  </script>
+</body>
+</html>
