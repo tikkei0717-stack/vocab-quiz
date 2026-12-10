@@ -50,11 +50,11 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Today's Review</span>
             <h2 id="today-due-title" class="text-lg font-extrabold text-slate-900 mt-0.5">
-              今日の復習対象: 154問
+              今日の復習対象: 157問
             </h2>
           </div>
           <span id="total-summary" class="text-xs text-slate-500 font-semibold bg-slate-100 px-2.5 py-1 rounded-full">
-            全154問
+            全157問
           </span>
         </div>
 
@@ -75,7 +75,7 @@
           type="button"
           class="w-full bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 font-bold text-sm py-3 rounded-xl transition"
         >
-          全154問をランダムで開始する
+          全157問をランダムで開始する
         </button>
       </div>
     </section>
@@ -133,7 +133,7 @@
               </div>
             </div>
 
-            <!-- 語源・ニュアンス表示エリア -->
+            <!-- 語源・ニュアンス・類義語表示エリア -->
             <div id="quiz-notes-box" class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 flex flex-col gap-1.5 text-left">
               <div class="leading-snug">
                 <span class="inline-block text-[10px] font-extrabold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded mr-1">語源</span>
@@ -142,6 +142,10 @@
               <div class="pt-1.5 border-t border-slate-200/80 leading-snug">
                 <span class="inline-block text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded mr-1">ニュアンス</span>
                 <span id="quiz-nuance" class="text-[11px] text-slate-700"></span>
+              </div>
+              <div id="quiz-synonyms-row" class="pt-1.5 border-t border-slate-200/80 leading-snug">
+                <span class="inline-block text-[10px] font-extrabold text-violet-800 bg-violet-100 px-1.5 py-0.5 rounded mr-1">類義語</span>
+                <span id="quiz-synonyms" class="text-[11px] text-slate-700"></span>
               </div>
             </div>
           </div>
@@ -234,1602 +238,1784 @@
 
   <script>
     // ==========================================
-    // 問題データ
+    // 問題データ（全157問：語源・ニュアンス・類義語比較付き）
     // ==========================================
     const QUIZ_DATA = [
       {
-        id: 1,
-        target: "charger",
-        meaning: "充電器",
-        blankBefore: "I always pack a portable ",
-        blankAfter: " in my bag before heading out for a long day.",
-        phraseJa: "丸一日外出する前は、いつもモバイルバッテリーをバッグに入れている。",
-        etymology: "charge（充電する・エネルギーを込める）＋ -er（〜するもの）。",
-        nuance: "バッテリーに電力を送り込む装置・ケーブル全般。モバイルバッテリー自体を差すこともある。"
-      },
-      {
-        id: 2,
-        target: "goes off",
-        meaning: "（アラームなどが）鳴る・作動する",
-        blankBefore: "My alarm ",
-        blankAfter: " at 5:30 a.m., giving me time to read before the family wakes up.",
-        phraseJa: "朝5時半にアラームが鳴るので、家族が起きる前に読書する時間が取れる。",
-        etymology: "go（行く・動く）＋ off（離れて・作動して）。",
-        nuance: "アラーム・タイマー・警報などが「鳴り響く・作動する」。火器や爆弾が「発砲・爆発する」意味もある。"
-      },
-      {
-        id: 3,
-        target: "go back to sleep",
-        meaning: "二度寝する・再び眠りにつく",
-        blankBefore: "When our daughter wakes up at night, it takes a while for us to ",
-        blankAfter: ".",
-        phraseJa: "夜中に娘が起きると、私たちが再び眠りにつくまでに少し時間がかかる。",
-        etymology: "go back（戻る）＋ to sleep（眠りへ）。",
-        nuance: "途中で目が覚めたあとに「二度寝する・再び眠りに落ちる」自然な日常表現。"
-      },
-      {
-        id: 4,
-        target: "take care of",
-        meaning: "〜の面倒を見る・対応する",
-        blankBefore: "Since my wife ",
-        blankAfter: " our daughter on weekdays, I give her free time on Saturdays.",
-        answerInContext: "takes care of",
-        phraseJa: "平日は妻が娘の面倒を見てくれているので、土曜日は彼女に自由な時間をあげている。",
-        etymology: "take（取る・引き受ける）＋ care（世話・配慮）＋ of。",
-        nuance: "子ども・ペットの世話から、業務・案件・トラブルの「対応・処理」まで幅広く使える万能句動詞。"
-      },
-      {
-        id: 5,
-        target: "go out on one's own",
-        meaning: "一人で出かける・単独で行動する",
-        blankBefore: "I suggested that she ",
-        blankAfter: " for a change, so she headed over to Sakae.",
-        answerInContext: "go out on her own",
-        phraseJa: "気分転換に一人で出かけてきたらと提案したら、彼女は栄の方へ行ったようだ。",
-        etymology: "go out（外出する）＋ on one's own（自分自身の力で・一人で）。",
-        nuance: "誰かに連れられてではなく、自分の意思やペースで「一人で出かける・自立して踏み出す」。"
-      },
-      {
-        id: 6,
-        target: "try to do ~ while -ing",
-        meaning: "〜しながら…しようと試みる",
-        blankBefore: "I ",
-        blankAfter: " our seven-month-old daughter.",
-        answerInContext: "tried to get some reading done while watching",
-        phraseJa: "7か月の娘の面倒を見ながら読書をしようと試みた。",
-        etymology: "try to do（〜しようと試みる）＋ while -ing（〜しながら）。",
-        nuance: "「〜しながら同時に…を進めようとする」ときの、日常のマルチタスクや工夫を表す型。"
-      },
-      {
-        id: 7,
-        target: "make some progress on",
-        meaning: "〜をある程度進める",
-        blankBefore: "I managed to ",
-        blankAfter: " my book, though it was slower than usual.",
-        phraseJa: "いつもよりペースは遅かったものの、なんとか本を読み進めることはできた。",
-        etymology: "make（作る・進める）＋ progress（ラテン語 progressus＝前へ進むこと）＋ on。",
-        nuance: "完璧や完遂ではなく「ある程度・少しでも前に進める」という現実的で前向きな手応えを表す。"
-      },
-      {
-        id: 8,
-        target: "not nearly as much as I expected",
-        meaning: "思っていた半分も〜ない・期待ほど全然〜ない",
-        blankBefore: "I got through a few chapters, but it wasn't ",
-        blankAfter: " to read.",
-        answerInContext: "nearly as much as I had expected",
-        phraseJa: "数章は読み終えたけれど、自分が思っていた半分も読めなかった。",
-        etymology: "not nearly（まるで〜に近くない）＋ as much as（〜と同じくらい多く）＋ expected。",
-        nuance: "「予想していた量の半分にも満たない・期待ほど全然〜できない」と正直なギャップを伝える口語表現。"
-      },
-      {
-        id: 9,
-        target: "go for a walk",
-        meaning: "散歩に行く",
-        blankBefore: "After my wife got home, we ",
-        blankAfter: " together and stopped by the supermarket.",
-        answerInContext: "went for a walk",
-        phraseJa: "妻が帰宅してから、一緒に散歩がてらスーパーに立ち寄った。",
-        etymology: "go for（〜しに行く）＋ a walk（散歩）。",
-        nuance: "目的地に急ぐというより、気分転換やリフレッシュ・運動のために「散歩に出かける」ニュアンス。"
-      },
-      {
-        id: 10,
-        target: "swing by",
-        meaning: "〜にちょっと立ち寄る",
-        blankBefore: "On our walk, we ",
-        blankAfter: " the local grocery store to pick up a few beers.",
-        answerInContext: "swung by",
-        phraseJa: "散歩のついでに地元のスーパーに立ち寄って、ビールを何本か買った。",
-        etymology: "swing（大きく弧を描いて動く・立ち寄る）＋ by（そばを通って）。",
-        nuance: "移動のルートから大きく外れず、用事や買い物で「サッと・ちょっと立ち寄る」軽快な口語。"
-      },
-      {
-        id: 11,
-        target: "grab a beer",
-        meaning: "ビールをサッと買う・一杯やる",
-        blankBefore: "We swung by the supermarket to ",
-        blankAfter: " for the evening.",
-        answerInContext: "grab some beer",
-        phraseJa: "夜用にビールを買いにスーパーへ立ち寄った。",
-        etymology: "grab（ひょいと掴む・サッと手に入れる）。",
-        nuance: "「ビールをサッと買う」にも「軽く一杯飲みに行く」にも使える気楽な日常表現。"
-      },
-      {
-        id: 12,
-        target: "crack open a beer",
-        meaning: "ビールの栓・プルタブをプシュッと開ける",
-        blankBefore: "I wanted to ",
-        blankAfter: " and unwind with my book once our daughter went to sleep.",
-        phraseJa: "娘が寝たあと、ビールを開けて本を読みながらゆっくりしたかった。",
-        etymology: "crack（パキッ・プシュッと音を立てて割る・開ける）＋ open。",
-        nuance: "缶のプルタブや瓶の栓を「プシュッと開ける」臨場感があり、1日の終わりのリラックス感を伴う。"
-      },
-      {
-        id: 13,
-        target: "get hooked on",
-        meaning: "〜にドハマりする・夢中になる",
-        blankBefore: "I recently ",
-        blankAfter: " a YouTube channel where two hosts chat over beers.",
-        answerInContext: "got hooked on",
-        phraseJa: "最近、2人のパーソナリティがビールを飲みながら語り合うYouTubeチャンネルにハマっている。",
-        etymology: "hook（釣り針・フック）に引っかかる状態から「夢中になる・中毒になる」。",
-        nuance: "興味を持って「ドハマりする・やめられなくなる」という強い没入感を表す口語表現。"
-      },
-      {
-        id: 14,
-        target: "hosts",
-        meaning: "（番組などの）パーソナリティ・司会者",
-        blankBefore: "Watching the two ",
-        blankAfter: " drink beer on the show made me want to have a drink too.",
-        phraseJa: "2人のパーソナリティが番組でビールを飲んでいるのを見て、自分も飲みたくなった。",
-        etymology: "ラテン語 hospes（客をもてなす主人・宿主）。",
-        nuance: "番組やポッドキャスト、イベントの「司会者・パーソナリティ・進行役」。"
-      },
-      {
-        id: 15,
-        target: "rub off on",
-        meaning: "（癖や雰囲気が）〜にうつる・影響する",
-        blankBefore: "They always drink beer on the show, and I guess their habit ",
-        blankAfter: " me.",
-        answerInContext: "rubbed off on",
-        phraseJa: "彼らが番組でいつもビールを飲んでいるので、その習慣が僕にもうつったみたいだ。",
-        etymology: "rub（こする）＋ off（移る）＋ on（〜へ）。",
-        nuance: "一緒に過ごすうちに、癖・口調・雰囲気・習慣などが「自然と〜にうつる・染み込む」。"
-      },
-      {
-        id: 16,
-        target: "hit the road",
-        meaning: "出発する、帰路につく",
-        blankBefore: "We’ve wrapped up the factory tour, so let’s ",
-        blankAfter: " before rush hour starts.",
-        phraseJa: "工場見学も終わったし、ラッシュアワーが始まる前に出発しよう。",
-        etymology: "hit（打ちつける・乗り出す）＋ the road（道・旅路）。",
-        nuance: "車や徒歩で「出発する・帰路につく」ときのテンポの良い定番口語。"
-      },
-      {
-        id: 17,
-        target: "presale",
-        meaning: "先行販売、予約販売",
-        blankBefore: "We’re running a ",
-        blankAfter: " for dental clinics ahead of next month’s product launch.",
-        phraseJa: "来月の新製品発売に先駆けて、歯科医院向けの先行販売を実施している。",
-        etymology: "pre-（前もって・先行して）＋ sale（販売）。",
-        nuance: "一般発売や本販売の前に行う「先行販売・予約販売」。"
-      },
-      {
-        id: 18,
-        target: "doze off",
-        meaning: "うとうとする、居眠りする",
-        blankBefore: "I almost ",
-        blankAfter: " while reading a dense geopolitics book after putting my daughter to bed.",
-        answerInContext: "dozed off",
-        phraseJa: "娘を寝かしつけたあと、内容の濃い地政学の本を読んでいて危うくうたた寝するところだった。",
-        etymology: "doze（うたた寝する・まどろむ）＋ off（意識が離れていく）。",
-        nuance: "本やテレビを見ながら「うとうとする・コックリ居眠りする」自然な表現。"
-      },
-      {
-        id: 19,
-        target: "in the long run",
-        meaning: "長い目で見れば、最終的には",
-        blankBefore: "Delegating call center operations takes time now, but it will make the team much stronger ",
-        blankAfter: ".",
-        phraseJa: "コールセンター業務の権限移譲には今すぐ時間がかかるが、長い目で見ればチームをはるかに強くする。",
-        etymology: "in the long run（長い競走・長い期間の中で）。",
-        nuance: "目先の損得や手間ではなく「長い目で見れば・最終的には」と大局を示すビジネス定番。"
-      },
-      {
-        id: 20,
-        target: "a big no-no",
-        meaning: "絶対にやってはいけないこと、厳禁事項",
-        blankBefore: "In medical device procurement, skipping quality verification with a new supplier is ",
-        blankAfter: ".",
-        phraseJa: "医療機器の調達において、新規サプライヤーとの品質検証を省くことは絶対にNGだ。",
-        etymology: "no（ダメ）を重ねた幼児語・口語由来の名詞 no-no に big を付けた表現。",
-        nuance: "ルールやマナー、実務上「絶対にやってはいけないこと・厳禁事項」を軽妙かつ明確に伝える。"
-      },
-      {
-        id: 21,
-        target: "a silver bullet",
-        meaning: "特効薬、万能の解決策",
-        blankBefore: "Implementing a new IT system isn’t ",
-        blankAfter: "; we still need clear operational rules.",
-        phraseJa: "新しいITシステムの導入は万能の特効薬ではない。明確な運用ルールがやはり必要だ。",
-        etymology: "銀の弾丸（伝説や物語で魔物や難題を一撃で倒す特別な弾丸）に由来。",
-        nuance: "どんな問題も一瞬で解決する「万能の特効薬」。否定文で「それだけでは解決しない」と使うことが多い。"
-      },
-      {
-        id: 22,
-        target: "a bullet point",
-        meaning: "箇条書きの1項目、要点",
-        blankBefore: "Could you summarize the key takeaways from the supplier call in three or four ",
-        blankAfter: "?",
-        answerInContext: "bullet points",
-        phraseJa: "サプライヤーとの電話会議の要点を、3〜4つの箇条書きにまとめてもらえますか？",
-        etymology: "bullet（弾丸・黒丸「•」の点）＋ point（項目・要点）。",
-        nuance: "箇条書きの「・」がついた1項目・要点。会議メモや報告書の整理で頻出。"
-      },
-      {
-        id: 23,
-        target: "unforeseen",
-        meaning: "予期せぬ、想定外の",
-        blankBefore: "Due to ",
-        blankAfter: " customs delays, the shipment of dental supplies will arrive three days late.",
-        phraseJa: "予期せぬ通関の遅延により、歯科用品の出荷は3日遅れて到着する見込みだ。",
-        etymology: "un-（否定）＋ foresee（前もって予見する）の過去分詞 foreseen。",
-        nuance: "計画段階で予測できなかった「予期せぬ・想定外の」（遅延やトラブルなどの文脈で頻出）。"
-      },
-      {
-        id: 24,
-        target: "takeaway",
-        meaning: "持ち帰るべき要点、最大の収穫",
-        blankBefore: "My main ",
-        blankAfter: " from the Cologne trade show was that clinics are rapidly adopting digital tools.",
-        phraseJa: "ケルンの見本市から持ち帰った最大の収穫は、歯科医院がデジタルツールを急速に導入していることだった。",
-        etymology: "take（持ち帰る）＋ away（離れて・持ち去って）。",
-        nuance: "会議・読書・展示会などから「持ち帰るべき要点・最大の学び・収穫」。"
-      },
-      {
-        id: 25,
-        target: "breadwinner",
-        meaning: "家計を支える稼ぎ頭",
-        blankBefore: "With a young daughter at home, my spouse and I talk openly about sharing responsibilities beyond just being a ",
-        blankAfter: ".",
-        phraseJa: "幼い娘がいる中で、家計を支える稼ぎ頭という役割だけでなく、責任をどう分かち合うか妻と率直に話し合っている。",
-        etymology: "bread（パン・生活の糧）＋ winner（稼ぎ出す人）。",
-        nuance: "家庭の収入を主に担う「家計の稼ぎ頭」。"
-      },
-      {
-        id: 26,
-        target: "climb up from",
-        meaning: "〜（の順位・水準）から上昇する",
-        blankBefore: "Our customer satisfaction score ",
-        blankAfter: " 82% to 91% after we restructured the workflow.",
-        answerInContext: "climbed up from",
-        phraseJa: "業務フローを再編したことで、顧客満足度スコアは82%から91%へと上昇した。",
-        etymology: "climb（よじ登る・上昇する）＋ up＋ from（〜から）。",
-        nuance: "数値・ランキング・評価などが低い水準から「着実に上昇する」。"
-      },
-      {
-        id: 27,
-        target: "come fourth on this year's list",
-        meaning: "今年のランキングで4位に入る",
-        blankBefore: "Our private-brand dental composite ",
-        blankAfter: " of best-selling clinic supplies.",
-        answerInContext: "came fourth on this year's list",
-        phraseJa: "当社のプライベートブランドの歯科用コンポジットレジンは、今年の売れ筋医院向け用品リストで4位に入った。",
-        etymology: "come（ある順位に着く）＋ fourth（4位）＋ on this year's list。",
-        nuance: "ランキングやリストの中で「4位に入る」ことを示す自然な英語の言い回し。"
-      },
-      {
-        id: 28,
-        target: "rank A for B",
-        meaning: "Bという観点でAを順位付けする",
-        blankBefore: "We ",
-        blankAfter: " different aspects of reliability, including defect rates and lead times.",
-        answerInContext: "rank our overseas OEM suppliers for",
-        phraseJa: "当社では、不良率やリードタイムなど信頼性のさまざまな側面ごとに海外OEMサプライヤーをランク付けしている。",
-        etymology: "rank（等級・順位をつける）＋ A ＋ for B（Bという観点・基準で）。",
-        nuance: "特定の評価軸（コスト・納期・品質など）ごとにAを「順位付け・格付けする」。"
-      },
-      {
-        id: 29,
-        target: "be looking to bring A to B",
-        meaning: "Aの技術をBの分野に導入しようとしている",
-        blankBefore: "Our company ",
-        blankAfter: " call center quality monitoring.",
-        answerInContext: "is looking to bring similar automation technology to",
-        phraseJa: "当社は同様の自動化技術をコールセンターの品質モニタリングにも導入しようとしている。",
-        etymology: "be looking to ~（〜しようとしている）＋ bring A to B（AをBへもたらす）。",
-        nuance: "技術・仕組み・発想などを別の分野や業務へ「導入・持ち込もうとしている」前向きな計画表現。"
-      },
-      {
-        id: 30,
-        target: "busy places",
-        meaning: "人通りの多い場所、混雑する場所",
-        blankBefore: "When walking with a stroller, we tend to avoid overly ",
-        blankAfter: " on weekends.",
-        phraseJa: "ベビーカーで歩くときは、週末の混雑しすぎる場所は避けるようにしている。",
-        etymology: "busy（忙しい・賑わっている）＋ places（場所）。",
-        nuance: "「忙しい場所」ではなく、人通りや車・買い物客が多くて「混雑する・賑やかな場所」。"
-      },
-      {
-        id: 31,
-        target: "fine A for B",
-        meaning: "Bの違反でAに罰金を科す",
-        blankBefore: "Police have started using a new ticket system to ",
-        blankAfter: " breaking traffic rules.",
-        answerInContext: "fine cyclists for",
-        phraseJa: "警察は交通ルールを破った自転車運転者に罰金を科すため、新しい切符制度の運用を開始した。",
-        etymology: "fine（罰金を科す・罰金）＋ A ＋ for B（Bの行為に対して）。",
-        nuance: "規則違反や迷惑行為に対して「AにBの科料・罰金を科す」。"
-      },
-      {
-        id: 32,
-        target: "ride through a red light",
-        meaning: "（自転車などで）赤信号無視して走る",
-        blankBefore: "",
-        blankAfter: " is one of the most dangerous habits among commuters rushing to the station.",
-        answerInContext: "Riding through a red light",
-        phraseJa: "赤信号無視で走り抜けることは、駅へ急ぐ通勤客の間で最も危険な習慣の1つだ。",
-        etymology: "ride（乗って行く）＋ through（通り抜ける）＋ a red light（赤信号）。",
-        nuance: "自転車やバイクなどで「赤信号を無視して突っ切る・走り抜ける」。"
-      },
-      {
-        id: 33,
-        target: "type in",
-        meaning: "（文字やデータを）打ち込む、入力する",
-        blankBefore: "Just ",
-        blankAfter: " the product code to check real-time warehouse inventory.",
-        phraseJa: "リアルタイムの倉庫在庫を確認するには、製品コードを入力するだけです。",
-        etymology: "type（打鍵する・タイプする）＋ in（システム・画面の中へ）。",
-        nuance: "コード・ID・数値などをキーボードや画面から「打ち込む・入力する」。"
-      },
-      {
-        id: 34,
-        target: "typical",
-        meaning: "典型的な、いかにも〜らしい",
-        blankBefore: "Delays around the Lunar New Year are ",
-        blankAfter: " when sourcing OEM products from East Asia.",
-        phraseJa: "東アジアからOEM製品を調達する際、旧正月前後の遅延はよくある典型的な事象だ。",
-        etymology: "ギリシャ語 typos（型・刻印・見本）に由来。",
-        nuance: "そのジャンルや状況において「典型的な・いかにもありそうな」。"
-      },
-      {
-        id: 35,
-        target: "believe in",
-        meaning: "〜の力・価値を信じている、信条としている",
-        blankBefore: "I strongly ",
-        blankAfter: " delegating real authority so my team members can grow into future leaders.",
-        phraseJa: "チームのメンバーが将来のリーダーへと成長できるよう、実質的な権限を委譲することの力を強く信じている。",
-        etymology: "believe（信じる）＋ in（〜の中に価値・存在を認める）。",
-        nuance: "単なる事実の信憑性ではなく、理念・人物・仕組みの「価値や力を信条として信じる」。"
-      },
-      {
-        id: 36,
-        target: "beyond belief",
-        meaning: "信じられないほど、想像を絶するほど",
-        blankBefore: "The speed at which AI tools are transforming daily office workflows is almost ",
-        blankAfter: ".",
-        phraseJa: "AIツールが日々のオフィス業務を変革しているスピードは、ほとんど信じられないほどだ。",
-        etymology: "beyond（〜の向こう・限界を超えて）＋ belief（信じられること）。",
-        nuance: "常識や想像を超えて「信じられないほど・驚異的な」。"
-      },
-      {
-        id: 37,
-        target: "attend to",
-        meaning: "〜に丁寧に対応する、処理する",
-        blankBefore: "Our call center team aims to ",
-        blankAfter: " every defective product report within two business hours.",
-        phraseJa: "当社のコールセンターチームは、すべての不良品報告に対して2営業時間以内に対応することを目指している。",
-        etymology: "ラテン語 attendere（ad-「〜へ」＋ tendere「伸ばす・心を向ける」）。",
-        nuance: "問い合わせ・クレーム・依頼・用件などに「心を向けて丁寧に対応する・処理する」。"
-      },
-      {
-        id: 38,
-        target: "pursue",
-        meaning: "〜を追求する、目指す",
-        blankBefore: "The company is ",
-        blankAfter: " direct OEM sourcing to improve margins on core consumables.",
-        answerInContext: "pursuing",
-        phraseJa: "同社は主力消耗品の利益率を改善するため、直接OEM調達を推し進めている。",
-        etymology: "ラテン語 prosequi（後ろから追い続ける・遂行する）。",
-        nuance: "目標・戦略・方針などを粘り強く「追求する・推し進める」やや引き締まったビジネス語。"
-      },
-      {
-        id: 39,
-        target: "have access to",
-        meaning: "〜を利用できる、アクセス権がある",
-        blankBefore: "Once we upgrade the CRM, every operator will ",
-        blankAfter: " the customer’s complete order history.",
-        phraseJa: "CRMをアップグレードすれば、すべてのオペレーターが顧客の完全な注文履歴にアクセスできるようになる。",
-        etymology: "ラテン語 accedere（近づく・到達する）に由来する access。",
-        nuance: "情報・システム・データ・施設などを「利用できる・閲覧できる権限や手段を持っている」。"
-      },
-      {
-        id: 40,
-        target: "accessible",
-        meaning: "アクセスしやすい、使いやすい、理解しやすい",
-        blankBefore: "Podcasts and audio summaries make IT security concepts much more ",
-        blankAfter: " during my daily walk.",
-        phraseJa: "ポッドキャストや音声解説のおかげで、毎日のウォーキング中にITセキュリティの概念がずっと理解しやすくなる。",
-        etymology: "access（近づく・利用する）＋ -ible（〜できる）。",
-        nuance: "「利用しやすい」だけでなく、専門知識がなくても「理解しやすい・とっつきやすい」意味でも頻出。"
-      },
-      {
-        id: 41,
-        target: "benefit",
-        meaning: "恩恵、メリット／恩恵を受ける",
-        blankBefore: "Both our purchasing team and our clinic customers will ",
-        blankAfter: " from shorter lead times.",
-        phraseJa: "リードタイムが短縮されれば、当社の購買チームと歯科医院のお客様の双方が恩恵を受ける。",
-        etymology: "ラテン語 bene facere（善いことをする・利益を与える）。",
-        nuance: "実際に得られる「利益・恩恵・メリット」。動詞でも「恩恵を受ける・利する」と使える。"
-      },
-      {
-        id: 42,
-        target: "beneficial",
-        meaning: "有益な、ためになる",
-        blankBefore: "Face-to-face meetings with overseas suppliers are often more ",
-        blankAfter: " than months of email exchanges.",
-        phraseJa: "海外サプライヤーとの対面ミーティングは、何ヶ月ものメールのやり取りよりも有益であることが多い。",
-        etymology: "benefit ＋ -ial（〜の性質を持つ）。",
-        nuance: "健康・経営・関係性などに対して「有益な・プラスになる・ためになる」。"
-      },
-      {
-        id: 43,
-        target: "a sense of direction",
-        meaning: "方向感覚、明確な方向性・指針",
-        blankBefore: "Giving the call center team ",
-        blankAfter: " has helped reduce daily micromanagement.",
-        phraseJa: "コールセンターチームに明確な方向性を示したことで、日々の細かい管理を減らすことができた。",
-        etymology: "sense（感覚・意識）＋ of ＋ direction（方向・方針）。",
-        nuance: "進むべき「方向感覚・見通し・軸」。チーム運営やキャリアの文脈でよく使う。"
-      },
-      {
-        id: 44,
-        target: "reveal",
-        meaning: "〜を明らかにする、公開する",
-        blankBefore: "A closer look at our inventory data ",
-        blankAfter: " several slow-moving items tying up warehouse space.",
-        answerInContext: "revealed",
-        phraseJa: "在庫データを詳しく調べたところ、倉庫スペースを圧迫している複数の滞留在庫が明らかになった。",
-        etymology: "ラテン語 revelare（re-「引き剥がす」＋ velum「ベール・覆い」＝覆いを取る）。",
-        nuance: "隠れていた事実・データ・傾向などを「明らかにする・浮かび上がらせる」。"
-      },
-      {
-        id: 45,
-        target: "go-ahead",
-        meaning: "ゴーサイン、承認",
-        blankBefore: "Once we get the ",
-        blankAfter: " from quality assurance, I’ll place the initial OEM order.",
-        phraseJa: "品質保証部門からゴーサインが出次第、初回のOEM発注を行います。",
-        etymology: "go ahead（前へ進め・続けろ）が名詞化した語。",
-        nuance: "企画・発注・実行に対する「ゴーサイン・承認・許可」。"
-      },
-      {
-        id: 46,
-        target: "in order",
-        meaning: "整って、不備がなくて、適切で",
-        blankBefore: "Before importing medical devices, we double-check that all regulatory documents are ",
-        blankAfter: ".",
-        phraseJa: "医療機器を輸入する前に、すべての薬事関連書類に不備がないか二重チェックしている。",
-        etymology: "in（〜の状態で）＋ order（整然とした秩序・配列）。",
-        nuance: "書類・手続き・準備などが「整っている・不備がない・正常な状態だ」。"
-      },
-      {
-        id: 47,
-        target: "what's the situation with",
-        meaning: "〜の件はどういう状況ですか",
-        blankBefore: "Hi Mark, ",
-        blankAfter: " the delayed shipment from the Shenzhen factory?",
-        phraseJa: "マークさん、深セン工場からの遅延している出荷の件、今どういう状況ですか？",
-        etymology: "what's the situation（状況はどうだ）＋ with（〜に関して）。",
-        nuance: "案件・納期・トラブルなどの「現在の進捗や状況はどうなっているか」を自然に尋ねる表現。"
-      },
-      {
-        id: 48,
-        target: "run late",
-        meaning: "（予定・会議・交通が）遅れている",
-        blankBefore: "Sorry, my previous supplier call is ",
-        blankAfter: "—can we push our meeting back by ten minutes?",
-        answerInContext: "running late",
-        phraseJa: "すみません、前のサプライヤーとの電話会議が押していて——ミーティングを10分後ろにずらせますか？",
-        etymology: "run（進行する・走る）＋ late（遅れて）。",
-        nuance: "会議・スケジュール・電車・作業などが「押している・遅れている」。"
-      },
-      {
-        id: 49,
-        target: "work out",
-        meaning: "うまくいく、解決する／筋トレする",
-        blankBefore: "There were a few hiccups during the shift handover, but everything ",
-        blankAfter: " smoothly in the end.",
-        answerInContext: "worked out",
-        phraseJa: "シフトの引き継ぎ中に小さなトラブルはあったが、最終的にはすべてうまくいった。",
-        etymology: "work（働く・動かす）＋ out（最後まで・外へ出し切る）。",
-        nuance: "「うまくいく・解決する」と「筋トレ・運動をする」の2つの定番の意味を持つ。"
-      },
-      {
-        id: 50,
-        target: "reliable",
-        meaning: "信頼できる、当てになる",
-        blankBefore: "Finding ",
-        blankAfter: " overseas OEM partners is the backbone of our purchasing strategy.",
-        phraseJa: "信頼できる海外OEMパートナーを見つけることが、当社の購買戦略の要だ。",
-        etymology: "rely（頼る・信頼する）＋ -able（〜できる）。",
-        nuance: "約束や品質・データにおいて「信頼できる・当てになる」。"
-      },
-      {
-        id: 51,
-        target: "opt",
-        meaning: "（〜を）選択する、選ぶ",
-        blankBefore: "Many dental clinics are ",
-        blankAfter: " for digital ordering instead of traditional FAX sheets.",
-        answerInContext: "opting",
-        phraseJa: "多くの歯科医院が、従来のFAX用紙ではなくデジタル発注を選択している。",
-        etymology: "ラテン語 optare（望む・選ぶ）。",
-        nuance: "複数の選択肢の中から「（〜を）選ぶ・選択する」。やや簡潔でスマートな響き。"
-      },
-      {
-        id: 52,
-        target: "nightmare",
-        meaning: "悪夢のような事態、大混乱",
-        blankBefore: "A sudden port strike right before peak season would be a logistical ",
-        blankAfter: " for our team.",
-        phraseJa: "繁忙期直前の突然の港湾ストライキは、チームにとって物流上の悪夢になるだろう。",
-        etymology: "night（夜）＋ mare（古英語 mara＝悪霊・圧迫する怪物）。",
-        nuance: "実際の悪夢だけでなく、業務や物流・スケジュール上の「悪夢のような事態・大混乱」。"
-      },
-      {
-        id: 53,
-        target: "afford to",
-        meaning: "〜する（金銭的・時間的）余裕がある",
-        blankBefore: "In medical device supply, we cannot ",
-        blankAfter: " make mistakes when verifying regulatory compliance.",
-        phraseJa: "医療機器の供給においては、薬事コンプライアンスの確認でミスを犯す余裕は一切ない。",
-        etymology: "古英語 geforthian（前に進める・余裕を持たせる）に由来。",
-        nuance: "お金だけでなく時間・リスク・キャパシティ面で「〜する余裕がある」。否定文（cannot afford to）が超頻出。"
-      },
-      {
-        id: 54,
-        target: "at an all-time low",
-        meaning: "過去最低水準にある",
-        blankBefore: "Thanks to smoother call center workflows, customer complaint rates are ",
-        blankAfter: " this quarter.",
-        phraseJa: "コールセンターの業務フローが円滑になったおかげで、今四半期の顧客クレーム率は過去最低水準となっている。",
-        etymology: "at ＋ an all-time（史上いつでも・全期間を通じた）＋ low（最低水準）。",
-        nuance: "記録開始以来またはこれまでの期間で「過去最低水準にある」。"
-      },
-      {
-        id: 55,
-        target: "flexible",
-        meaning: "柔軟な、融通が利く",
-        blankBefore: "Our OEM partner is quite ",
-        blankAfter: " on minimum order quantities when we test a new dental product.",
-        phraseJa: "当社のOEMパートナーは、新しい歯科製品をテストする際の最小発注数量についてかなり柔軟に対応してくれる。",
-        etymology: "ラテン語 flectere（曲げる・たわめる）＋ -ible。",
-        nuance: "物理的に「しなやかな」だけでなく、条件・働き方・対応が「柔軟な・融通が利く」。"
-      },
-      {
-        id: 56,
-        target: "trade-offs",
-        meaning: "トレードオフ、交換条件、二律背反",
-        blankBefore: "In purchasing, there are always ",
-        blankAfter: " between unit cost, lead time, and quality consistency.",
-        phraseJa: "購買業務においては、単価、リードタイム、品質の安定性の間に常にトレードオフが存在する。",
-        etymology: "trade（取引・交換）＋ off（引き換えに）。",
-        nuance: "一方を得れば他方を失う「トレードオフ・二律背反・交換条件」。コストと品質・納期の議論で必須。"
-      },
-      {
-        id: 57,
-        target: "tidy",
-        meaning: "小ぎれいに整頓された、片付いた",
-        blankBefore: "Keeping the warehouse layout ",
-        blankAfter: " significantly reduces picking errors during peak shipping hours.",
-        phraseJa: "倉庫のレイアウトを整然と保っておくことで、出荷ピーク時のピッキングミスが大幅に減る。",
-        etymology: "tide（適切な時期・整った状態）＋ -y。",
-        nuance: "散らかっておらず「小ぎれいに整頓された・片付いた」。数値や数字が「まとまった」意味もある。"
-      },
-      {
-        id: 58,
-        target: "rope in",
-        meaning: "（仕事や計画に）うまく巻き込む、引っ張り込む",
-        blankBefore: "We ",
-        blankAfter: " two senior operators to help train the new call center hires this week.",
-        answerInContext: "roped in",
-        phraseJa: "今週、新人のコールセンタースタッフの研修を手伝ってもらうために、ベテランオペレーター2人を引っ張り込んだ。",
-        etymology: "rope（縄・ロープ）＋ in（中へ引き込む）。",
-        nuance: "縄で手繰り寄せるように、人を仕事や企画・手伝いに「うまく巻き込む・引っ張り込む」。"
-      },
-      {
-        id: 59,
-        target: "potluck",
-        meaning: "持ち寄りパーティー",
-        blankBefore: "Everyone brought a dish from their home region to the office ",
-        blankAfter: ".",
-        phraseJa: "オフィスの持ち寄りパーティーに、みんな自分の出身地の料理を一品ずつ持参した。",
-        etymology: "pot（鍋・料理）＋ luck（運・成り行き）。",
-        nuance: "鍋にあるものを分け合う感覚から来た「持ち寄りパーティー・持ち寄り食事会」。"
-      },
-      {
-        id: 60,
-        target: "retention",
-        meaning: "保持、定着率（社員・顧客・記憶）",
-        blankBefore: "Improving staff ",
-        blankAfter: " in the call center is essential before I hand over management duties next year.",
-        phraseJa: "来年管理業務を引き継ぐ前に、コールセンターのスタッフ定着率を向上させることが不可欠だ。",
-        etymology: "ラテン語 retinere（re-「後ろに・保持して」＋ tenere「保つ」）。",
-        nuance: "人材の「定着率」、顧客の「継続率・リテンション」、記憶の「保持」。"
-      },
-      {
-        id: 61,
-        target: "perk",
-        meaning: "嬉しい特典、役得、福利厚生",
-        blankBefore: "One major ",
-        blankAfter: " of living a ten-minute walk from the office is saving over an hour of commuting time daily.",
-        phraseJa: "オフィスから徒歩10分の場所に住む大きな特典の1つは、毎日1時間以上の通勤時間を節約できることだ。",
-        etymology: "perquisite（役得・特別手当）の短縮形。",
-        nuance: "給与や基本条件に付随する「嬉しい特典・役得・福利厚生」。"
-      },
-      {
-        id: 62,
-        target: "indispensable",
-        meaning: "不可欠な、なくてはならない",
-        blankBefore: "A reliable inventory tracking system has become ",
-        blankAfter: " for managing domestic and overseas orders.",
-        phraseJa: "信頼性の高い在庫追跡システムは、国内外の注文を管理する上で不可欠なものとなっている。",
-        etymology: "in-（否定）＋ dispensable（省ける・分配可能な）。",
-        nuance: "それなしでは成り立たないほど「不可欠な・なくてはならない」。"
-      },
-      {
-        id: 63,
-        target: "gather speed",
-        meaning: "スピードを上げる、加速する",
-        blankBefore: "Digitalization in dental clinics is ",
-        blankAfter: ", with more practices switching from FAX to online ordering.",
-        answerInContext: "gathering speed",
-        phraseJa: "歯科医院のデジタル化は加速しており、FAXからオンライン発注へ切り替える医院が増えている。",
-        etymology: "gather（集める・増やす）＋ speed（速度）。",
-        nuance: "動きや変化・普及などが「スピードを上げる・加速する」。"
-      },
-      {
-        id: 64,
-        target: "gather momentum",
-        meaning: "勢いを増す、推進力がつく",
-        blankBefore: "Our delegation plan in the call center is finally ",
-        blankAfter: " as senior staff take on more ownership.",
-        answerInContext: "gathering momentum",
-        phraseJa: "シニアスタッフがより多くの主体性を持つようになり、コールセンターの権限移譲計画はついに勢いを増している。",
-        etymology: "gather（集める・高める）＋ momentum（勢い・推進力・運動量）。",
-        nuance: "プロジェクトや取り組み・機運が「勢いを増す・弾みがつく」。"
-      },
-      {
-        id: 65,
-        target: "undoubtedly",
-        meaning: "間違いなく、疑いなく",
-        blankBefore: "The Cologne trade show is ",
-        blankAfter: " the most important networking event on our calendar for 2027.",
-        phraseJa: "ケルンの見本市は、2027年の私たちの予定表の中で間違いなく最も重要なネットワーキングイベントだ。",
-        etymology: "un-（否定）＋ doubted（疑われた）＋ -ly。",
-        nuance: "反論の余地がないほど「間違いなく・疑いなく」。"
-      },
-      {
-        id: 66,
-        target: "no doubt",
-        meaning: "きっと、おそらく、間違いなく",
-        blankBefore: "",
-        blankAfter: " the first few weeks of handing over management duties will require close follow-up.",
-        phraseJa: "管理業務を引き継ぐ最初の数週間は、きっと密なフォローアップが必要になるだろう。",
-        etymology: "no（ない）＋ doubt（疑い）。",
-        nuance: "文頭に置くと「きっと・おそらく」、文末や挿入では「間違いなく」と幅のある確信を表す。"
-      },
-      {
-        id: 67,
-        target: "without doubt",
-        meaning: "疑いようもなく、確実に",
-        blankBefore: "She is, ",
-        blankAfter: ", one of the most reliable supervisors in our call center department.",
-        phraseJa: "彼女は間違いなく、コールセンター部門で最も頼りになるスーパーバイザーの1人だ。",
-        etymology: "without（〜なしで）＋ doubt（疑い）。",
-        nuance: "疑いの余地がまったくない「疑いようもなく・確実に」。no doubt より確信度が高い。"
-      },
-      {
-        id: 68,
-        target: "in part",
-        meaning: "一部には、一因として",
-        blankBefore: "The recent rise in import costs is due ",
-        blankAfter: " to currency fluctuations and higher freight rates.",
-        phraseJa: "最近の輸入コストの上昇は、一部には為替変動と海上運賃の高騰によるものだ。",
-        etymology: "in（〜の状態で）＋ part（部分）。",
-        nuance: "全体を1つの原因に帰さず「一部には・一因として」とバランスの取れた説明ができる。"
-      },
-      {
-        id: 69,
-        target: "continuous",
-        meaning: "途切れのない、連続的な",
-        blankBefore: "",
-        blankAfter: " improvement in call center scripts helps reduce average handling time without sacrificing quality.",
-        phraseJa: "コールセンターのスクリプトを継続的に改善することで、品質を犠牲にすることなく平均対応時間を短縮できる。",
-        etymology: "ラテン語 continuus（途切れなく続く・結合した）。",
-        nuance: "中断や切れ目なく「途切れのない・連続的な」。continual（断続的に繰り返す）との違いに注意。"
-      },
-      {
-        id: 70,
-        target: "draw attention",
-        meaning: "注目を集める、注意を向けさせる",
-        blankBefore: "We want our booth at the Cologne trade show to ",
-        blankAfter: " to our latest high-precision instruments.",
-        phraseJa: "ケルンの見本市では、当社の最新の高精度歯科器具に注目を集めるブースにしたい。",
-        etymology: "draw（引き寄せる・引く）＋ attention（注意）。",
-        nuance: "視線や関心を「引きつける・注目を集める」。"
-      },
-      {
-        id: 71,
-        target: "draw a conclusion",
-        meaning: "結論を導き出す",
-        blankBefore: "Before ",
-        blankAfter: " about the defect rate, let’s inspect samples from three production lots.",
-        answerInContext: "drawing any conclusions",
-        phraseJa: "不良率について何らかの結論を出す前に、3つの生産ロットのサンプルを検査しよう。",
-        etymology: "draw（引き出す・導き出す）＋ a conclusion（結論）。",
-        nuance: "情報や検証をもとに「結論を導き出す・下す」。"
-      },
-      {
-        id: 72,
-        target: "unfamiliar",
-        meaning: "不慣れな、よく知らない",
-        blankBefore: "When I first rotated into purchasing, I was completely ",
-        blankAfter: " with overseas customs clearance procedures.",
-        phraseJa: "最初に購買部門へ異動したとき、私は海外の通関手続きについてまったく不慣れだった。",
-        etymology: "un-（否定）＋ familiar（家族のような・親しみのある）。",
-        nuance: "経験や知識がなく「不慣れな・よく知らない・なじみのない」。"
-      },
-      {
-        id: 73,
-        target: "familiarize",
-        meaning: "（自分・人を）精通させる、慣れさせる",
-        blankBefore: "Ahead of the Cologne show, I’m ",
-        blankAfter: " myself with key European regulatory terms.",
-        answerInContext: "familiarizing",
-        phraseJa: "ケルンの見本市を前に、欧州の主要な薬事関連用語に精通しておこうとしている。",
-        etymology: "familiar ＋ -ize（〜にする・〜させる）。",
-        nuance: "familiarize oneself with ~ で「〜に精通する・慣れる」という能動的な学習表現になる。"
-      },
-      {
-        id: 74,
-        target: "surround",
-        meaning: "取り囲む、周囲に置く",
-        blankBefore: "",
-        blankAfter: " myself with capable team members is key to delegating call center operations smoothly.",
-        answerInContext: "Surrounding",
-        phraseJa: "有能なチームメンバーに囲まれることが、コールセンター業務を円滑に権限移譲する鍵だ。",
-        etymology: "ラテン語 superundare（超えてあふれる・取り囲む）。",
-        nuance: "物理的に「囲む」だけでなく、優れた人材や環境を「周囲に置く・取り囲む」文脈でも使える。"
-      },
-      {
-        id: 75,
-        target: "perceive",
-        meaning: "〜と認識する、捉える",
-        blankBefore: "How dental clinics ",
-        blankAfter: " our brand reliability matters just as much as competitive pricing.",
-        phraseJa: "歯科医院が当社ブランドの信頼性をどう認識しているかは、競争力のある価格設定と同じくらい重要だ。",
-        etymology: "ラテン語 percipere（per-「完全に」＋ capere「捉える」）。",
-        nuance: "単に見る・聞くだけでなく、意味や印象・価値として「認識する・捉える」。"
-      },
-      {
-        id: 76,
-        target: "mixed up",
-        meaning: "ごちゃ混ぜになった、取り違えた",
-        blankBefore: "I got the two supplier invoices ",
-        blankAfter: " because they had similar reference numbers.",
-        phraseJa: "参照番号が似ていたため、2社のサプライヤーの請求書を取り違えてしまいました。",
-        etymology: "mix（混ぜる）＋ up（ごちゃ混ぜに）。",
-        nuance: "get A and B mixed up で「AとBを取り違える・混同する」日常・実務の定番。"
-      },
-      {
-        id: 77,
-        target: "mainstream",
-        meaning: "主流の、一般的な",
-        blankBefore: "Digital impression scanners have moved from niche equipment to ",
-        blankAfter: " tools in modern dental practices.",
-        phraseJa: "光学印象スキャナーは、ニッチな機器から現代の歯科医院における主流のツールへと移行した。",
-        etymology: "main（主要な・本流の）＋ stream（流れ）。",
-        nuance: "時代の「主流の・一般的な」。ニッチ（niche）の対比語としてよく使われる。"
-      },
-      {
-        id: 78,
-        target: "it's not as easy as just",
-        meaning: "ただ〜するだけで済むほど簡単ではない",
-        blankBefore: "Delegating call center operations ",
-        blankAfter: " handing over a manual.",
-        answerInContext: "is not as easy as just",
-        phraseJa: "コールセンター業務の権限移譲は、ただマニュアルを渡すだけというほど簡単ではない。",
-        etymology: "not as easy as（〜ほど簡単ではない）＋ just（ただ〜するだけ）。",
-        nuance: "「単に〜するだけで済む話ではない」と、実務や判断の奥深さを冷静に伝える前置きチャンク。"
-      },
-      {
-        id: 79,
-        target: "overflow",
-        meaning: "溢れ出る、容量オーバーになる",
-        blankBefore: "Our main warehouse is nearly full, so we need to arrange ",
-        blankAfter: " storage before the year-end rush.",
-        phraseJa: "メイン倉庫がほぼ満杯なので、年末の繁忙期前に溢れた分を保管する追加スペースを手配する必要がある。",
-        etymology: "over（越えて）＋ flow（流れる）。",
-        nuance: "容量や限界を超えて「溢れ出る」。在庫・回線・受信トレイ・感情など幅広く使える。"
-      },
-      {
-        id: 80,
-        target: "compact",
-        meaning: "コンパクトな、場所を取らない",
-        blankBefore: "Japanese dental clinics often have limited floor space, so ",
-        blankAfter: " diagnostic equipment sells very well.",
-        phraseJa: "日本の歯科医院は床面積が限られていることが多いため、コンパクトな診断機器は非常に売れ行きが良い。",
-        etymology: "ラテン語 compactus（com-「共に」＋ pangere「押し固める」）。",
-        nuance: "無駄なくギュッとまとまって「コンパクトな・場所を取らない」ポジティブな語。"
-      },
-      {
-        id: 81,
-        target: "win over",
-        meaning: "説得して味方につける、心をつかむ",
-        blankBefore: "We ",
-        blankAfter: " the skeptical overseas manufacturer by presenting clear sales projections for Japan.",
-        answerInContext: "won over",
-        phraseJa: "日本市場の明確な販売予測を提示することで、懐疑的だった海外メーカーを説得し味方につけることができた。",
-        etymology: "win（勝ち取る）＋ over（こちら側へ）。",
-        nuance: "懐疑的・反対だった相手を説得や誠意で「味方につける・心をつかむ」。"
-      },
-      {
-        id: 82,
-        target: "makeover",
-        meaning: "大改造、全面リニューアル",
-        blankBefore: "Our in-house e-commerce site is getting a complete ",
-        blankAfter: " this quarter to speed up reordering.",
-        phraseJa: "再注文を速くするため、今四半期に自社ECサイトを全面リニューアルする予定だ。",
-        etymology: "句動詞 make over（作り直す）の名詞化。",
-        nuance: "見た目やUI・ブランドなどを「見違えるように一新する・イメージチェンジ」。"
-      },
-      {
-        id: 83,
-        target: "radiography",
-        meaning: "放射線撮影、X線撮影技術",
-        blankBefore: "Digital dental ",
-        blankAfter: " reduces radiation exposure while delivering much clearer diagnostic images.",
-        phraseJa: "デジタル歯科X線撮影は、被ばく量を減らしつつ、はるかに鮮明な診断画像を提供する。",
-        etymology: "ラテン語 radius（光線）＋ ギリシャ語 -graphia（描くこと・記録法）。",
-        nuance: "X線などによる「放射線撮影・X線撮影技術」。医療・歯科機器の専門用語。"
-      },
-      {
-        id: 84,
-        target: "in response",
-        meaning: "〜に応える形で、対応として",
-        blankBefore: "",
-        blankAfter: " to growing clinic demand, we expanded our lineup of eco-friendly sterilization pouches.",
-        phraseJa: "歯科医院からの需要の高まりに応える形で、環境に配慮した滅菌パウチのラインナップを拡充した。",
-        etymology: "ラテン語 respondere（返答する）に由来する response。",
-        nuance: "相手の問いかけや市場の変化など「先行する動きへの対応・返答として」。"
-      },
-      {
-        id: 85,
-        target: "pick up",
-        meaning: "（趣味・語学などを）始める、身につける",
-        blankBefore: "I recently ",
-        blankAfter: " golf and started taking lessons before hitting the driving range.",
-        answerInContext: "picked up",
-        phraseJa: "最近ゴルフを始め、打ちっぱなしに行く前にレッスンを受け始めた。",
-        etymology: "pick（つまみ上げる）＋ up（上へ）。",
-        nuance: "趣味・語学・習慣などを「気軽に始める／実践の中で自然と身につける」。"
-      },
-      {
-        id: 86,
-        target: "pour",
-        meaning: "（時間・労力・資金を）注ぎ込む",
-        blankBefore: "I’ve ",
-        blankAfter: " a lot of time and energy into building a delegation system for our call center team.",
-        answerInContext: "poured",
-        phraseJa: "コールセンターチームの権限移譲の仕組みを作るために、多くの時間とエネルギーを注ぎ込んできた。",
-        etymology: "中英語 pouren（液体を注ぐ・どっと流す）。",
-        nuance: "時間・労力・資金・情熱などを「惜しみなく注ぎ込む」スケール感・熱量のある表現。"
-      },
-      {
-        id: 87,
-        target: "show some patience",
-        meaning: "少し辛抱強く待つ、忍耐を見せる",
-        blankBefore: "Training new supervisors takes time, so we need to ",
-        blankAfter: " while they build confidence.",
-        phraseJa: "新しいスーパーバイザーの育成には時間がかかるため、彼らが自信をつけるまでは少し辛抱強く見守る必要がある。",
-        etymology: "show（示す）＋ some ＋ patience（ラテン語 patientia＝耐えること・忍耐）。",
-        nuance: "急かさず温かく見守る「少し辛抱強く待つ・忍耐を見せる」大人の表現。"
-      },
-      {
-        id: 88,
-        target: "build up",
-        meaning: "徐々に積み上げる、増強する",
-        blankBefore: "I’m gradually ",
-        blankAfter: " my gym sessions from once to twice a week to improve my stamina.",
-        answerInContext: "building up",
-        phraseJa: "体力を高めるため、ジムでのトレーニングを週1回から週2回へと徐々に増やしている。",
-        etymology: "build（建てる・作る）＋ up（積み上げる）。",
-        nuance: "体力・信頼・経験・在庫などを段階的に「積み上げる・増強する・蓄積する」。"
-      },
-      {
-        id: 89,
-        target: "assume",
-        meaning: "思い込む／（役職・責任を）引き受ける",
-        blankBefore: "When I ",
-        blankAfter: " the role of Call Center Manager in September, my first priority was mapping out workflows.",
-        answerInContext: "assumed",
-        phraseJa: "9月にコールセンターマネージャーの役職を引き受けたとき、私の最優先事項は業務フローを可視化することだった。",
-        etymology: "ラテン語 assumere（ad-「〜へ」＋ sumere「取る・引き受ける」）。",
-        nuance: "「（根拠が十分でないまま）〜と思い込む」と「（役職・責任を）引き受ける」の2大用法。"
-      },
-      {
-        id: 90,
-        target: "at some point",
-        meaning: "いずれどこかの時点で、そのうち",
-        blankBefore: "We’ll need to upgrade our warehouse management system ",
-        blankAfter: " next year.",
-        phraseJa: "来年のどこかの時点で倉庫管理システムをアップグレードする必要があるだろう。",
-        etymology: "at ＋ some（ある）＋ point（時点）。",
-        nuance: "正確な日時は未定だが「いずれどこかの時点で・そのうち」と柔軟に見通しを語る表現。"
-      },
-      {
-        id: 91,
-        target: "overnight",
-        meaning: "一夜にして／一晩で、翌日配送の",
-        blankBefore: "True language fluency doesn’t happen ",
-        blankAfter: "; it’s the result of consistent daily practice.",
-        phraseJa: "本当の意味での語学の流暢さは一夜にして身につくものではなく、毎日の継続的な練習の賜物だ。",
-        etymology: "over（夜を越えて）＋ night（夜）。",
-        nuance: "「一晩で・翌日配送の」と、変化の速さを表す「一夜にして」の両方で頻出。"
-      },
-      {
-        id: 92,
-        target: "a nine-to-five job",
-        meaning: "定時勤務の仕事、一般的な会社員生活",
-        blankBefore: "Even with a demanding ",
-        blankAfter: ", carving out thirty minutes each morning for study keeps me grounded.",
-        phraseJa: "忙しいフルタイムの仕事があっても、毎朝30分を学習に充てることで自分の軸を保てている。",
-        etymology: "9時（nine）から5時（five）までの定時勤務時間に由来。",
-        nuance: "決まった時間帯で働く「一般的な会社員の仕事・定時勤務の仕事」。"
-      },
-      {
-        id: 93,
-        target: "far from alone",
-        meaning: "決して1人ではない、他にも大勢いる",
-        blankBefore: "If you find balancing management responsibilities with family life challenging, you’re ",
-        blankAfter: ".",
-        phraseJa: "管理職の責任と家庭生活の両立が難しいと感じているなら、そう思っているのは決してあなただけではない。",
-        etymology: "far from（〜からはほど遠い）＋ alone（孤立した）。",
-        nuance: "「1人どころか同じ状況の人がたくさんいる」と共感や安心感を与える洗練された表現。"
-      },
-      {
-        id: 94,
-        target: "rosy",
-        meaning: "バラ色の、明るい、楽観的な",
-        blankBefore: "While the overall outlook for the dental market is ",
-        blankAfter: ", rising import costs remain a concern.",
-        phraseJa: "歯科市場全体の見通しは明るいものの、輸入コストの上昇は依然として懸念材料だ。",
-        etymology: "rose（バラ）＋ -y。",
-        nuance: "見通しや未来が「バラ色の・明るい・楽観的な」（やや楽観的すぎるニュアンスを含むことも）。"
-      },
-      {
-        id: 95,
-        target: "upsides",
-        meaning: "プラスの側面、メリット、上振れ余地",
-        blankBefore: "One of the biggest ",
-        blankAfter: " of automating order entry is that operators can focus on complex inquiries.",
-        phraseJa: "受注入力を自動化する最大のメリットの1つは、オペレーターが複雑な問い合わせに集中できることだ。",
-        etymology: "up（上向き・プラス）＋ side（側面）。",
-        nuance: "現在の利点だけでなく、将来的な伸びしろを含む「プラスの側面・メリット」。"
-      },
-      {
-        id: 96,
-        target: "for some time",
-        meaning: "しばらくの間、かなり前から",
-        blankBefore: "We have been exploring direct OEM partnerships in Europe ",
-        blankAfter: " ahead of the Cologne show.",
-        phraseJa: "ケルン見本市を見据えて、私たちはかなり前から欧州での直接OEM提携を模索してきた。",
-        etymology: "for ＋ some（かなりの・ある程度の）＋ time。",
-        nuance: "「しばらくの間・ここしばらくずっと」というまとまった時間の幅を自然に示す。"
-      },
-      {
-        id: 97,
-        target: "extracurricular",
-        meaning: "課外活動の、本業以外の自主的な",
-        blankBefore: "Studying geopolitics and golf feels like my personal ",
-        blankAfter: " curriculum outside of work.",
-        phraseJa: "地政学やゴルフを学ぶことは、仕事以外の自分だけの課外カリキュラムのように感じられる。",
-        etymology: "extra-（外側・範囲外）＋ curricular（教育課程・カリキュラム）。",
-        nuance: "本来のカリキュラムや本業の外にある「課外活動の・自主的な学びや活動」。"
-      },
-      {
-        id: 98,
-        target: "in play",
-        meaning: "有効に働いている、検討の土俵に乗っている",
-        blankBefore: "Direct OEM sourcing in Europe is definitely ",
-        blankAfter: " as we prepare for next year’s trade show.",
-        phraseJa: "来年の見本市に向けた準備を進める中で、欧州での直接OEM調達は間違いなく検討の選択肢に入っている。",
-        etymology: "in ＋ play（試合・動き）。スポーツでボールが生きている状態から転用。",
-        nuance: "選択肢・要因・案件などが「有効に働いている・検討の土俵に乗っている」。"
-      },
-      {
-        id: 99,
-        target: "dictate",
-        meaning: "指示する、左右する、決定づける",
-        blankBefore: "Strict regulatory standards ",
-        blankAfter: " how every medical device must be labeled and documented.",
-        phraseJa: "厳格な薬事基準によって、すべての医療機器のラベル表示や書類作成の方法が厳密に規定されている。",
-        etymology: "ラテン語 dictare（dicere「言う」の反復形＝口述する・指図する）。",
-        nuance: "強い力やルール・状況が「指示する・左右する・決定づける」。"
-      },
-      {
-        id: 100,
-        target: "feel alert",
-        meaning: "頭が冴えている、意識がはっきりしている",
-        blankBefore: "Taking an 8,000-step walk in the morning helps me ",
-        blankAfter: " before diving into supplier negotiations.",
-        phraseJa: "朝に8,000歩ウォーキングすることで、サプライヤーとの交渉に取りかかる前に頭がシャキッと冴えた状態になる。",
-        etymology: "イタリア語 all'erta（見張り台に立って警戒せよ）に由来する alert。",
-        nuance: "眠気がなく思考や感覚が冴えて「頭がシャキッとしている・意識がはっきりしている」。"
-      },
-      {
-        id: 101,
-        target: "unacceptable",
-        meaning: "受け入れられない、容認できない",
-        blankBefore: "A defect rate above 2% is completely ",
-        blankAfter: " for sterile dental consumables.",
-        phraseJa: "滅菌済みの歯科用消耗品において2%を超える不良率は到底容認できない。",
-        etymology: "un-（否定）＋ accept（受け取る）＋ -able。",
-        nuance: "基準や契約・倫理に照らして「到底受け入れられない・容認できない」と毅然と線引きする語。"
-      },
-      {
-        id: 102,
-        target: "considerate",
-        meaning: "思いやりのある、気配りができる",
-        blankBefore: "Our senior call center operators are remarkably ",
-        blankAfter: " of anxious patients calling on behalf of clinics.",
-        phraseJa: "当社のベテランオペレーターたちは、医院を代表して電話をかけてくる不安な担当者にも驚くほど気配りが行き届いている。",
-        etymology: "ラテン語 considerare（星をじっくり観察する・熟考する）＋ -ate。",
-        nuance: "相手の立場や気持ちを思いやって「気配りができる・配慮のある」。considerable と混同注意。"
-      },
-      {
-        id: 103,
-        target: "considerable",
-        meaning: "かなりの、相当な（量・規模）",
-        blankBefore: "Automating order processing saved our call center a ",
-        blankAfter: " amount of time.",
-        phraseJa: "受注処理を自動化したことで、コールセンターはかなりの時間を節約できた。",
-        etymology: "consider ＋ -able（考慮に値する）。",
-        nuance: "量・金額・時間・労力などが無視できないほど「かなりの・相当な」。"
-      },
-      {
-        id: 104,
-        target: "merit",
-        meaning: "本質的な価値、功績、一理ある点",
-        blankBefore: "There is definitely ",
-        blankAfter: " in testing a small batch from the new supplier before signing an annual contract.",
-        phraseJa: "年間契約を結ぶ前に、その新規サプライヤーから小ロットで試験調達してみることには確かに価値がある。",
-        etymology: "ラテン語 meritum（功績・報酬・価値、mereri「値する」に由来）。",
-        nuance: "努力や実力・品質に基づく「本質的な価値・功績・一理ある点」。"
-      },
-      {
-        id: 105,
-        target: "based on merit",
-        meaning: "実力・成果・本質的価値に基づいて",
-        blankBefore: "In our call center, promotions to team leader are decided strictly ",
-        blankAfter: ", not seniority.",
-        phraseJa: "当社のコールセンターでは、チームリーダーへの昇格は年功序列ではなく、厳密に実力と成果に基づいて決定される。",
-        etymology: "based on（〜に基づいて）＋ merit（実力・本質的価値）。",
-        nuance: "年功や情実・先入観ではなく「純粋な実力・成果・内容の良さに基づいて」公平に判断すること。"
-      },
-      {
-        id: 106,
-        target: "merit attention",
-        meaning: "注目・検討に値する",
-        blankBefore: "Rising shipping lead times from overseas suppliers ",
-        blankAfter: " ahead of our peak season.",
-        phraseJa: "繁忙期を前に、海外サプライヤーからの輸送リードタイムの長期化は細心の注意を払うに値する問題だ。",
-        etymology: "merit（価値がある）＋ attention（注意）。",
-        nuance: "重要性や影響ゆえに「注目・検討・対応するに値する」と冷静に伝える表現。"
-      },
-      {
-        id: 107,
-        target: "appeal",
-        meaning: "魅力を訴える、心に響く／訴えかける",
-        blankBefore: "Compact, quiet dental equipment really ",
-        blankAfter: " to clinics operating in tight urban spaces.",
-        answerInContext: "appeals",
-        phraseJa: "コンパクトで静音性の高い歯科機器は、限られた都市部のスペースで運営する医院に強く響く。",
-        etymology: "ラテン語 appellare（呼びかける・訴える）。",
-        nuance: "ニーズや価値観に「魅力を訴える・心に響く」ほか、「助けや道理に訴えかける」意味もある。"
-      },
-      {
-        id: 108,
-        target: "appealing",
-        meaning: "魅力的な、心惹かれる",
-        blankBefore: "Bundling high-turnover consumables with next-day delivery makes our offer much more ",
-        blankAfter: ".",
-        phraseJa: "回転率の高い消耗品に翌日配送をセットにすることで、当社の提案がはるかに魅力的になる。",
-        etymology: "appeal ＋ -ing。",
-        nuance: "相手の好みや条件に「魅力的な・心惹かれる・そそられる」。sound appealing で「いいね！」にもなる。"
-      },
-      {
-        id: 109,
-        target: "respectful",
-        meaning: "敬意を表す、礼儀正しい",
-        blankBefore: "Always be ",
-        blankAfter: " of cultural differences and local business customs when visiting overseas suppliers.",
-        phraseJa: "海外サプライヤーを訪問する際は、文化の違いや現地の商習慣に対して常に敬意を払うようにしよう。",
-        etymology: "respect（敬意・振り返って見ること）＋ -ful。",
-        nuance: "相手に対して敬意や礼儀を持って接する「敬意を表す・礼儀正しい・尊重する」。"
-      },
-      {
-        id: 110,
-        target: "respective",
-        meaning: "それぞれの、各自の",
-        blankBefore: "Purchasing and call center staff have their own ",
-        blankAfter: " workflows, yet they need tight coordination.",
-        phraseJa: "購買とコールセンターのスタッフにはそれぞれの業務フローがあるが、緊密な連携が必要だ。",
-        etymology: "ラテン語 respectivus（関係づける・個別に向けられた）。",
-        nuance: "複数の対象それぞれに属する「それぞれの・各自の」。必ず複数名詞の前に置く。"
-      },
-      {
-        id: 111,
-        target: "tremendous",
-        meaning: "ものすごい、莫大な、途方もない",
-        blankBefore: "Rebuilding a call center delegation system takes ",
-        blankAfter: " effort upfront, but it pays off over time.",
-        phraseJa: "コールセンターの権限移譲の仕組みを再構築するには最初に大変な労力がかかるが、やがて大きな成果につながる。",
-        etymology: "ラテン語 tremendus（tremere「震える」に由来）。",
-        nuance: "規模・労力・効果などが「ものすごい・莫大な・途方もない」と強く強調する表現。"
-      },
-      {
-        id: 112,
-        target: "figure out",
-        meaning: "突き止める、解決策を見つけ出す",
-        blankBefore: "We need to ",
-        blankAfter: " why order processing slows down during afternoon peaks.",
-        phraseJa: "午後のピーク時間帯になぜ受注処理が遅くなるのか、原因を突き止める必要がある。",
-        etymology: "figure（形・計算）＋ out（導き出す）。",
-        nuance: "考えたり調べたりして原因・方法・意味を「突き止める・見つけ出す・理解する」万能句動詞。"
-      },
-      {
-        id: 113,
-        target: "last but not least",
-        meaning: "最後になりましたが、それと同じくらい重要なことに",
-        blankBefore: "",
-        blankAfter: ", thank you to everyone in the call center for keeping customer satisfaction high.",
-        phraseJa: "最後になりましたが、今月も高い顧客満足度を維持してくれたコールセンターの皆さん、本当にありがとうございます。",
-        etymology: "last（最後）＋ but ＋ not least（最も少なくない＝軽視できない）。",
-        nuance: "「最後になりましたが、それと同じくらい重要なことに」と敬意や重みを込めて締めくくる定番。"
-      },
-      {
-        id: 114,
-        target: "the last thing I want to do",
-        meaning: "一番やりたくないこと、真っ先に避けたいこと",
-        blankBefore: "",
-        blankAfter: " is deal with an out-of-stock crisis right before a major campaign.",
-        phraseJa: "大型キャンペーンの直前に欠品危機に対応することなんて、一番やりたくないことだ。",
-        etymology: "一番最後＝真っ先に避けたいこと（the last thing I want to do）。",
-        nuance: "「一番やりたくないこと・絶対に避けたいこと」という強い嫌悪感や危機感を自然に伝える。"
-      },
-      {
-        id: 115,
-        target: "impacted wisdom teeth",
-        meaning: "埋伏親知らず、埋伏智歯",
-        blankBefore: "Surgical instruments designed for extracting ",
-        blankAfter: " are a steady category in dental supply.",
-        phraseJa: "埋伏智歯の抜歯用に設計された外科用器具は、歯科サプライにおける安定したカテゴリーだ。",
-        etymology: "impacted（押し込まれた・埋伏した）＋ wisdom teeth（親知らず）。",
-        nuance: "歯茎や骨の中に埋まって正常に生えていない「埋伏親知らず・埋伏智歯」の歯科表現。"
-      },
-      {
-        id: 116,
-        target: "on a scale of",
-        meaning: "〜段階評価で、〜の尺度で",
-        blankBefore: "",
-        blankAfter: " one to ten, how confident do our supervisors feel handling escalations independently?",
-        phraseJa: "1から10までの段階で、スーパーバイザーたちはエスカレーション対応を独力でこなすことにどのくらい自信を持っていますか？",
-        etymology: "on ＋ a scale（ラテン語 scala＝はしご・目盛り）＋ of。",
-        nuance: "「〜段階評価で・〜の尺度で」と評価基準の物差しを提示するときの定番。"
-      },
-      {
-        id: 117,
-        target: "appreciate",
-        meaning: "高く評価する、真価を認める／感謝する",
-        blankBefore: "I really ",
-        blankAfter: " your thorough analysis of the overseas supplier’s quality audit report.",
-        phraseJa: "海外サプライヤーの品質監査レポートに関するあなたの徹底的な分析を高く評価しています。",
-        etymology: "ラテン語 adpretiare（適正な価値を認める・値踏みする）。",
-        nuance: "「感謝する」だけでなく、提案・努力・品質などの価値を「高く評価する・真価を認める」意味でも頻出。"
-      },
-      {
-        id: 118,
-        target: "the day ahead",
-        meaning: "これから始まる一日・今後の日々",
-        blankBefore: "I took a deep breath and prepared for the busy ",
-        blankAfter: ".",
-        phraseJa: "深呼吸をして、これから始まる忙しい一日に備えた。",
-        etymology: "day（一日）＋ ahead（前方に・先に）。時間を空間的な前方の道になぞらえた表現。",
-        nuance: "単なる「今日」ではなく、期待や課題を含んだ「これから迎える一日」を表す。"
-      },
-      {
-        id: 119,
-        target: "disturb",
-        meaning: "〜を邪魔する・妨げる",
-        blankBefore: "Sorry to ",
-        blankAfter: " you, but could you check this order?",
-        phraseJa: "お忙しいところすみませんが、この注文を確認していただけますか？",
-        etymology: "ラテン語 dis-（離れて・完全に）＋ turbare（かき乱す・動揺させる）。",
-        nuance: "静けさや集中・平穏を乱すニュアンスがあり、丁寧なビジネスメールや気遣いの場面でも使いやすい。"
-      },
-      {
-        id: 120,
-        target: "than ever",
-        meaning: "これまで以上に・かつてないほど",
-        blankBefore: "I want to practice speaking English more ",
-        blankAfter: ".",
-        phraseJa: "これまで以上に英語を話す練習をしたい。",
-        etymology: "比較の基準を示す than ＋「これまでに」を表す ever。",
-        nuance: "比較級の後ろに添えて「過去や普段と比べて一段と〜だ」という時間軸の高まりを出す。"
-      },
-      {
-        id: 121,
-        target: "catch up on",
-        meaning: "遅れを取り戻す・溜まっていた〜を片付ける",
-        blankBefore: "I want to ",
-        blankAfter: " my reading this weekend.",
-        phraseJa: "今週末に読書の遅れを取り戻したい。",
-        etymology: "catch（捕まえる）＋ up（完全に）＋ on（〜の対象について）。",
-        nuance: "未読の本や溜まった仕事・睡眠など、遅れていた物事に追いつくときに使う。"
-      },
-      {
-        id: 122,
-        target: "stay at a hotel",
-        meaning: "ホテルに泊まる",
-        blankBefore: "My wife and daughter are ",
-        blankAfter: " tonight.",
-        answerInContext: "staying at a hotel",
-        phraseJa: "今夜は妻と娘がホテルに泊まっている。",
-        etymology: "古フランス語 ester（とどまる）由来の stay ＋ at a hotel。",
-        nuance: "チェックインの瞬間ではなく、一晩・数泊「ホテルに滞在して泊まる」全体を表す。"
-      },
-      {
-        id: 123,
-        target: "be supposed to",
-        meaning: "〜することになっていた・〜する予定だった",
-        blankBefore: "I ",
-        blankAfter: " eat dinner alone after work.",
-        answerInContext: "was supposed to",
-        phraseJa: "仕事が終わってから一人で夕食を食べることになっていた。",
-        etymology: "ラテン語 sub-（下に）＋ ponere（置く）＝前提として予定しておく。",
-        nuance: "もともとの段取りや予定を述べつつ、「実際は予定が変わった」含みを持たせる万能表現。"
-      },
-      {
-        id: 124,
-        target: "whip something up",
-        meaning: "（食事などを）ササッと手早く作る",
-        blankBefore: "I planned to ",
-        blankAfter: " with food in the fridge.",
-        phraseJa: "冷蔵庫にあるもので何かササッと作ろうと思っていた。",
-        etymology: "泡立て器（whip）を素早く動かす動作から「手早く料理をこしらえる」に拡大。",
-        nuance: "しっかり料理する（cook）ではなく、ありあわせの材料でパパッと作る軽快な表現。"
-      },
-      {
-        id: 125,
-        target: "whatever I had in the fridge",
-        meaning: "冷蔵庫にあるものなら何でも",
-        blankBefore: "I tried to cook using ",
-        blankAfter: ".",
-        phraseJa: "冷蔵庫にあるものを使って料理しようとした。",
-        etymology: "what（もの）＋ ever（何でも）＋ I had in the fridge。",
-        nuance: "特別な買い物に行かず「今ある手持ちの食材をかき集めて」という生活感を表すチャンク。"
-      },
-      {
-        id: 126,
-        target: "crave a beer",
-        meaning: "ビールが無性に飲みたくなる",
-        blankBefore: "I started ",
-        blankAfter: " right after work.",
-        answerInContext: "craving a cold beer",
-        phraseJa: "仕事が終わってすぐに冷えたビールが無性に飲みたくなった。",
-        etymology: "古英語 crafian（強く求める・渇望する）。",
-        nuance: "単なる want よりも「無性に飲みたい！」という体と心の強い欲求・衝動が伝わる。"
-      },
-      {
-        id: 127,
-        target: "hop in the shower",
-        meaning: "サッとシャワーを浴びる",
-        blankBefore: "I ",
-        blankAfter: " as soon as I got home.",
-        answerInContext: "hopped in the shower",
-        phraseJa: "帰宅してすぐにサッとシャワーを浴びた。",
-        etymology: "古英語 hoppian（ピョンと跳ねる・素早く中に入る）。",
-        nuance: "take a shower より「帰宅してすぐ・出かける前にサッとひと浴びする」軽快さが出る。"
-      },
-      {
-        id: 128,
-        target: "convenience store",
-        meaning: "コンビニ",
-        blankBefore: "I walked to the ",
-        blankAfter: " to buy some beer.",
-        phraseJa: "ビールを買うためにコンビニまで歩いた。",
-        etymology: "convenience（便利さ）＋ store（店）。",
-        nuance: "英語では「コンビニ」と略さず convenience store と最後まで発音する。"
-      },
-      {
-        id: 129,
-        target: "snacks",
-        meaning: "おつまみ・軽食",
-        blankBefore: "I bought some ",
-        blankAfter: " to enjoy with my evening drink.",
-        phraseJa: "夜の晩酌と一緒に楽しむおつまみをいくつか買った。",
-        etymology: "中期オランダ語 snacken（パクリとつまんで食べる）。",
-        nuance: "お酒のお供や小腹が空いたときにサッとつまめる袋菓子や軽食・おつまみ全般。"
-      },
-      {
-        id: 130,
-        target: "get tipsy",
-        meaning: "ほろ酔いになる",
-        blankBefore: "I started ",
-        blankAfter: " after two beers.",
-        answerInContext: "getting a little tipsy",
-        phraseJa: "ビールを2本飲んで少しほろ酔いになってきた。",
-        etymology: "tip（少し傾く・フラッとする）＋ -sy。",
-        nuance: "泥酔（get drunk）ではなく「お酒が回っていい気分にほろ酔いになる」状態。"
-      },
-      {
-        id: 131,
-        target: "call it a night",
-        meaning: "今夜はこれでお開きにする・もう寝ることにする",
-        blankBefore: "I thought about ",
-        blankAfter: " and going to bed.",
-        answerInContext: "calling it a night",
-        phraseJa: "今夜は切り上げて寝ようかと思った。",
-        etymology: "call it a night（今やっていることを「一晩の終わり」と宣言する）。",
-        nuance: "晩酌や作業・集まりに区切りをつけて「今日のところはもう切り上げよう」と幕を引く定番表現。"
-      },
-      {
-        id: 132,
-        target: "end up -ing",
-        meaning: "結局〜することになる・最終的に〜してしまう",
-        blankBefore: "I ",
-        blankAfter: " more beer on Uber Eats.",
-        answerInContext: "ended up ordering",
-        phraseJa: "結局ウーバーイーツでビールを追加注文してしまった。",
-        etymology: "end（終わる）＋ up（完全に）＝最終的にその地点に着地する。",
-        nuance: "最初は別のつもりだったのに、流れや気分で「結局〜する羽目になった」とオチを作る万能フレーズ。"
-      },
-      {
-        id: 133,
-        target: "be flooded with",
-        meaning: "〜が殺到する・〜で溢れかえる",
-        blankBefore: "Our office ",
-        blankAfter: " phone orders this morning.",
-        answerInContext: "was flooded with",
-        phraseJa: "今朝はオフィスに電話注文が殺到した。",
-        etymology: "古英語 flod（洪水）の動詞化。堤防が決壊して水が一気に押し寄せる比喩。",
-        nuance: "処理しきれない勢いで電話や注文が押し寄せる現場の逼迫感を一発で伝える。"
-      },
-      {
-        id: 134,
-        target: "pick up",
-        meaning: "（電話に）出る",
-        blankBefore: "No operators were free to ",
-        blankAfter: " the phone right away.",
-        phraseJa: "すぐに電話に出られるオペレーターがいなかった。",
-        etymology: "受話器を持ち上げる（pick up）動作から定着。",
-        nuance: "コールセンター現場や口語で「電話に出る」を短くテンポよく表す表現。"
-      },
-      {
-        id: 135,
-        target: "pile up",
-        meaning: "（仕事や電話などが）山積みになる・溜まる",
-        blankBefore: "Unanswered phone calls kept ",
-        blankAfter: " all morning.",
-        answerInContext: "piling up",
-        phraseJa: "午前中はずっと未対応の電話が溜まり続けていた。",
-        etymology: "ラテン語 pila（積み重ね）。上に積み上がる動きを表す。",
-        nuance: "処理が追いつかずに未対応のコールやタスクが滞留して山になる感覚。"
-      },
-      {
-        id: 136,
-        target: "calm down",
-        meaning: "落ち着く・静まる",
-        blankBefore: "The busy order rush finally ",
-        blankAfter: " around 2 p.m.",
-        answerInContext: "calmed down",
-        phraseJa: "忙しい注文ラッシュは14時頃にようやく落ち着いた。",
-        etymology: "calm（静けさ・凪）＋ down（落ち着く方向へ）。",
-        nuance: "騒がしさや慌ただしさ、人のイライラなど状況全体が穏やかに鎮まる表現。"
-      },
-      {
-        id: 137,
-        target: "one-on-one",
-        meaning: "1対1の面談・個別ミーティング",
-        blankBefore: "I had a ",
-        blankAfter: " with a new member of our team.",
-        phraseJa: "新しくチームに入ったメンバーと1対1の面談を行った。",
-        etymology: "one on one（1対1で向き合う対話）。",
-        nuance: "人事評価のような堅い面接ではなく、上司と部下が本音や進捗をすり合わせる個別面談。"
-      },
-      {
-        id: 138,
-        target: "transfer to",
-        meaning: "〜へ異動する",
-        blankBefore: "He ",
-        blankAfter: " our department earlier this week.",
-        answerInContext: "transferred to",
-        phraseJa: "彼は今週初めに私たちの部署へ異動してきた。",
-        etymology: "ラテン語 trans-（向こうへ）＋ ferre（運ぶ）。",
-        nuance: "社内人事での「部署異動・転属」をプロフェッショナルに表す標準表現。"
-      },
-      {
-        id: 139,
-        target: "come to terms with",
-        meaning: "（不本意な現実などを）受け入れる・折り合いをつける",
-        blankBefore: "He seems to have ",
-        blankAfter: " the transfer now.",
-        phraseJa: "彼は今はその異動を受け入れたようだ。",
-        etymology: "come to（〜に至る）＋ terms（条件・決め事）。",
-        nuance: "最初は納得できなかったことを、時間をかけて気持ちの整理をつけて受け入れる心の動き。"
-      },
-      {
-        id: 140,
-        target: "mistakenly assume",
-        meaning: "〜だと勘違いする・誤って思い込む",
-        blankBefore: "He ",
-        blankAfter: " his old team was doing badly.",
-        answerInContext: "mistakenly assumed",
-        phraseJa: "彼は前のチームがうまくいっていないと思われていると勘違いした。",
-        etymology: "mistakenly（誤って）＋ assume（根拠なく思い込む）。",
-        nuance: "言葉の誤解ではなく、状況や相手の意図を「勝手に〜だと思い込む・勘違いする」。"
-      },
-      {
-        id: 141,
-        target: "run smoothly",
-        meaning: "順調に回る・滞りなく進む",
-        blankBefore: "We want the call center to ",
-        blankAfter: " every day.",
-        phraseJa: "コールセンターが毎日順調に回るようにしたい。",
-        etymology: "run（作動する・回る）＋ smoothly（滑らかに）。",
-        nuance: "部署・シフト・システムなど継続的に運用される仕組みが引っかかりなく回る様子。"
-      },
-      {
-        id: 142,
-        target: "streamline",
-        meaning: "（業務を）整理する・効率化する",
-        blankBefore: "He had just finished ",
-        blankAfter: " his daily tasks.",
-        answerInContext: "streamlining",
-        phraseJa: "彼はちょうど日々の業務の整理を終えたところだった。",
-        etymology: "stream（流れ）＋ line（線）。流体力学の「流線型」が語源。",
-        nuance: "業務のムダや引っかかりを削ぎ落とし、スッキリ流れるように合理化するビジネス語。"
-      },
-      {
-        id: 143,
-        target: "see the light at the end of the tunnel",
-        meaning: "トンネルの先の光が見える・やっと目処が立つ",
-        blankBefore: "We are finally ",
-        blankAfter: ".",
-        answerInContext: "seeing the light at the end of the tunnel",
-        phraseJa: "ようやく完了の目処が立ってきた。",
-        etymology: "長く暗いトンネルの出口に光が見えて希望が湧く英語の定番慣用句。",
-        nuance: "大変な時期の終わりに「やっと落ち着きそうだ・完了の目処が立った」という安堵感を伝える。"
-      },
-      {
-        id: 144,
-        target: "ease someone into",
-        meaning: "（人に新しい仕事などを）少しずつ慣れさせる",
-        blankBefore: "I will ",
-        blankAfter: " the new job slowly.",
-        answerInContext: "ease him into",
-        phraseJa: "彼を新しい仕事に少しずつ慣れさせていくつもりだ。",
-        etymology: "ease（和らげる・そっと動かす）＋ into（〜の中へ）。",
-        nuance: "相手のペースやメンタルに配慮しながら、負荷を小さくして少しずつ任せるマネジメント表現。"
-      },
-      {
-        id: 145,
-        target: "maternity leave",
-        meaning: "産休・育児休暇",
-        blankBefore: "I called two team members who are on ",
-        blankAfter: ".",
-        phraseJa: "産休中のチームメンバー2人に電話をした。",
-        etymology: "ラテン語 maternus（母の）＋ leave（許可された休暇）。",
-        nuance: "出産・育児に伴う休暇の公式な表現（男性の育休は paternity leave）。"
-      },
-      {
-        id: 146,
-        target: "check in on",
-        meaning: "（人の様子などを）気にかけて確認する",
-        blankBefore: "I called to ",
-        blankAfter: " them and their babies.",
-        phraseJa: "彼女たちと赤ちゃんの様子を確認するために電話をした。",
-        etymology: "check（確認する）＋ in（接触して）＋ on（〜の様子について）。",
-        nuance: "事務的な点検ではなく、体調や成長・近況を気にかけて声をかける温かい表現。"
-      },
-      {
-        id: 147,
-        target: "place an order",
-        meaning: "発注する・注文を出す",
-        blankBefore: "I ",
-        blankAfter: " for our new paper cups today.",
-        answerInContext: "placed an order",
-        phraseJa: "今日、新しい紙コップの発注を出した。",
-        etymology: "place（所定の場所に置く）＋ an order（注文）。",
-        nuance: "購買業務としてメーカーや仕入先に正式に「発注する」ときのプロフェッショナルな表現。"
-      },
-      {
-        id: 148,
-        target: "ship out",
-        meaning: "（商品を）出荷する・発送する",
-        blankBefore: "The factory will ",
-        blankAfter: " the items before the holiday.",
-        phraseJa: "工場は連休前に商品を出荷する予定だ。",
-        etymology: "ship（船・輸送手段に積む）＋ out（外へ送り出す）。",
-        nuance: "顧客への配達完了（deliver）ではなく、工場や倉庫から「送り出す（出荷）」に焦点がある。"
-      },
-      {
-        id: 149,
-        target: "short-staffed",
-        meaning: "人手不足の・人員が足りない",
-        blankBefore: "If we are ",
-        blankAfter: ", we will ask other teams for help.",
-        phraseJa: "もし人手が足りなくなったら、他部署に助けを求めるつもりだ。",
-        etymology: "short（不足している）＋ staffed（職員を配置された）。",
-        nuance: "現場のシフトや部署で「今まさに人手が足りていない」状態を手短に言い表す形容詞。"
-      },
-      {
-        id: 150,
-        target: "workload",
-        meaning: "業務量・仕事量・工数",
-        blankBefore: "I want to check our ",
-        blankAfter: " early to plan the shifts.",
-        phraseJa: "シフトを計画するために、早めに業務量を確認したい。",
-        etymology: "work（仕事）＋ load（荷物・負荷）。",
-        nuance: "シフト管理や人員配置で一人ひとり・チーム全体の「工数・業務負荷」を測るときに使う。"
-      },
-      {
-        id: 151,
-        target: "radius",
-        meaning: "半径・〜圏内",
-        blankBefore: "There are three supermarkets within a two-kilometer ",
-        blankAfter: " of our home.",
-        phraseJa: "自宅から半径2キロ圏内にスーパーが3つある。",
-        etymology: "ラテン語 radius（車輪のスポーク・光の線・半径）。",
-        nuance: "幾何学の半径だけでなく、店舗の商圏や生活の「〜km圏内」を表すときにもよく登場する。"
-      },
-      {
-        id: 152,
-        target: "hit a record high of",
-        meaning: "〜の過去最高を記録する",
-        blankBefore: "Our monthly online orders ",
-        blankAfter: " 18,000 shipments.",
-        phraseJa: "月間のオンライン注文数は過去最高の18,000件を記録した。",
-        etymology: "hit（到達する）＋ a record high（記録上の最高値）＋ of。",
-        nuance: "グラフの線が過去の最高ラインに突き当たるように、客観的な史上最高値を更新したときに使う。"
-      },
-      {
-        id: 153,
-        target: "promotional flyer",
-        meaning: "セールチラシ・販促チラシ",
-        blankBefore: "We received many phone orders after sending out the ",
-        blankAfter: ".",
-        phraseJa: "セールチラシを送ったあと、多くの電話注文が入った。",
-        etymology: "promotional（販促の）＋ flyer（配布される1枚刷りのチラシ）。",
-        nuance: "複数ページの冊子（brochure/catalog）に対し、1枚刷りの「セールチラシ・ビラ」を指す。"
-      },
-      {
-        id: 154,
-        target: "get distracted while feeding",
-        meaning: "遊び飲みをする・授乳中に気が散る",
-        blankBefore: "Her baby has started ",
-        blankAfter: " lately.",
-        answerInContext: "getting distracted while feeding",
-        phraseJa: "彼女の赤ちゃんは最近、遊び飲みをするようになった。",
-        etymology: "distract（注意をそらす）＋ while feeding（授乳・ミルクを飲む間に）。",
-        nuance: "周囲の音や景色が気になってキョロキョロしてしまう赤ちゃんの「遊び飲み」を表す自然な英語。"
+            "id": 1,
+            "target": "charger",
+            "meaning": "充電器",
+            "blankBefore": "I always pack a portable ",
+            "blankAfter": " in my bag before heading out for a long day.",
+            "phraseJa": "丸一日外出する前は、いつもモバイルバッテリーをバッグに入れている。",
+            "etymology": "charge（充電する・エネルギーを込める）＋ -er（〜するもの）。",
+            "nuance": "バッテリーに電力を送り込む装置・ケーブル全般。モバイルバッテリー自体を差すこともある。",
+            "synonyms": "power bank はモバイルバッテリー本体に特化。charger は壁コンセント用アダプターやケーブルも含む充電器全般。"
+      },
+      {
+            "id": 2,
+            "target": "goes off",
+            "meaning": "（アラームなどが）鳴る・作動する",
+            "blankBefore": "My alarm ",
+            "blankAfter": " at 5:30 a.m., giving me time to read before the family wakes up.",
+            "phraseJa": "朝5時半にアラームが鳴るので、家族が起きる前に読書する時間が取れる。",
+            "etymology": "go（行く・動く）＋ off（離れて・作動して）。",
+            "nuance": "アラーム・タイマー・警報などが「鳴り響く・作動する」。火器や爆弾が「発砲・爆発する」意味もある。",
+            "synonyms": "ring はベルが鳴り響く音そのもの。go off はタイマーやアラームが設定時刻に自動作動して鳴り出すニュアンス。"
+      },
+      {
+            "id": 3,
+            "target": "go back to sleep",
+            "meaning": "二度寝する・再び眠りにつく",
+            "blankBefore": "When our daughter wakes up at night, it takes a while for us to ",
+            "blankAfter": ".",
+            "phraseJa": "夜中に娘が起きると、私たちが再び眠りにつくまでに少し時間がかかる。",
+            "etymology": "go back（戻る）＋ to sleep（眠りへ）。",
+            "nuance": "途中で目が覚めたあとに「二度寝する・再び眠りに落ちる」自然な日常表現。",
+            "synonyms": "oversleep は寝過ごすこと。go back to sleep は夜中や早朝に一度起きたあと、意図して再び眠りにつく動作。"
+      },
+      {
+            "id": 4,
+            "target": "take care of",
+            "meaning": "〜の面倒を見る・対応する",
+            "blankBefore": "Since my wife ",
+            "blankAfter": " our daughter on weekdays, I give her free time on Saturdays.",
+            "answerInContext": "takes care of",
+            "phraseJa": "平日は妻が娘の面倒を見てくれているので、土曜日は彼女に自由な時間をあげている。",
+            "etymology": "take（取る・引き受ける）＋ care（世話・配慮）＋ of。",
+            "nuance": "子ども・ペットの世話から、業務・案件・トラブルの「対応・処理」まで幅広く使える万能句動詞。",
+            "synonyms": "look after は子どもや体調を気遣いながら見守るニュアンス。take care of は世話だけでなく業務や案件の処理・対応にも広く使える。"
+      },
+      {
+            "id": 5,
+            "target": "go out on one's own",
+            "meaning": "一人で出かける・単独で行動する",
+            "blankBefore": "I suggested that she ",
+            "blankAfter": " for a change, so she headed over to Sakae.",
+            "answerInContext": "go out on her own",
+            "phraseJa": "気分転換に一人で出かけてきたらと提案したら、彼女は栄の方へ行ったようだ。",
+            "etymology": "go out（外出する）＋ on one's own（自分自身の力で・一人で）。",
+            "nuance": "誰かに連れられてではなく、自分の意思やペースで「一人で出かける・自立して踏み出す」。",
+            "synonyms": "go out alone は単に同伴者がいない事実。on one's own は自分のペースで気ままに・自立して行動するニュアンスが加わる。"
+      },
+      {
+            "id": 6,
+            "target": "try to do ~ while -ing",
+            "meaning": "〜しながら…しようと試みる",
+            "blankBefore": "I ",
+            "blankAfter": " our seven-month-old daughter.",
+            "answerInContext": "tried to get some reading done while watching",
+            "phraseJa": "7か月の娘の面倒を見ながら読書をしようと試みた。",
+            "etymology": "try to do（〜しようと試みる）＋ while -ing（〜しながら）。",
+            "nuance": "「〜しながら同時に…を進めようとする」ときの、日常のマルチタスクや工夫を表す型。",
+            "synonyms": "try -ing は「試しに〜してみる」。try to do ~ while -ing は並行作業の中で目標を達成しようと努力するニュアンス。"
+      },
+      {
+            "id": 7,
+            "target": "make some progress on",
+            "meaning": "〜をある程度進める",
+            "blankBefore": "I managed to ",
+            "blankAfter": " my book, though it was slower than usual.",
+            "phraseJa": "いつもよりペースは遅かったものの、なんとか本を読み進めることはできた。",
+            "etymology": "make（作る・進める）＋ progress（ラテン語 progressus＝前へ進むこと）＋ on。",
+            "nuance": "完璧や完遂ではなく「ある程度・少しでも前に進める」という現実的で前向きな手応えを表す。",
+            "synonyms": "finish / complete は完了させること。make some progress on は完了には至らなくても着実に前進した手応えを表す。"
+      },
+      {
+            "id": 8,
+            "target": "not nearly as much as I expected",
+            "meaning": "思っていた半分も〜ない・期待ほど全然〜ない",
+            "blankBefore": "I got through a few chapters, but it wasn't ",
+            "blankAfter": " to read.",
+            "answerInContext": "nearly as much as I had expected",
+            "phraseJa": "数章は読み終えたけれど、自分が思っていた半分も読めなかった。",
+            "etymology": "not nearly（まるで〜に近くない）＋ as much as（〜と同じくらい多く）＋ expected。",
+            "nuance": "「予想していた量の半分にも満たない・期待ほど全然〜できない」と正直なギャップを伝える口語表現。",
+            "synonyms": "less than I expected は単に予想より少ないこと。not nearly を使うと「期待に遠く及ばない」というギャップが強調される。"
+      },
+      {
+            "id": 9,
+            "target": "go for a walk",
+            "meaning": "散歩に行く",
+            "blankBefore": "After my wife got home, we ",
+            "blankAfter": " together and stopped by the supermarket.",
+            "answerInContext": "went for a walk",
+            "phraseJa": "妻が帰宅してから、一緒に散歩がてらスーパーに立ち寄った。",
+            "etymology": "go for（〜しに行く）＋ a walk（散歩）。",
+            "nuance": "目的地に急ぐというより、気分転換やリフレッシュ・運動のために「散歩に出かける」ニュアンス。",
+            "synonyms": "take a walk とほぼ同義だが、go for a walk は「散歩という目的のために外へ出かける」動きがやや強調される。"
+      },
+      {
+            "id": 10,
+            "target": "swing by",
+            "meaning": "〜にちょっと立ち寄る",
+            "blankBefore": "On our walk, we ",
+            "blankAfter": " the local grocery store to pick up a few beers.",
+            "answerInContext": "swung by",
+            "phraseJa": "散歩のついでに地元のスーパーに立ち寄って、ビールを何本か買った。",
+            "etymology": "swing（大きく弧を描いて動く・立ち寄る）＋ by（そばを通って）。",
+            "nuance": "移動のルートから大きく外れず、用事や買い物で「サッと・ちょっと立ち寄る」軽快な口語。",
+            "synonyms": "visit は改まって訪問すること。swing by や stop by は移動のついでに短時間サッと立ち寄るカジュアルな表現。"
+      },
+      {
+            "id": 11,
+            "target": "grab a beer",
+            "meaning": "ビールをサッと買う・一杯やる",
+            "blankBefore": "We swung by the supermarket to ",
+            "blankAfter": " for the evening.",
+            "answerInContext": "grab some beer",
+            "phraseJa": "夜用にビールを買いにスーパーへ立ち寄った。",
+            "etymology": "grab（ひょいと掴む・サッと手に入れる）。",
+            "nuance": "「ビールをサッと買う」にも「軽く一杯飲みに行く」にも使える気楽な日常表現。",
+            "synonyms": "buy a beer は単なる購買行為。grab a beer は気楽にサッと手に入れる、または一杯飲もうと誘う軽快な口語。"
+      },
+      {
+            "id": 12,
+            "target": "crack open a beer",
+            "meaning": "ビールの栓・プルタブをプシュッと開ける",
+            "blankBefore": "I wanted to ",
+            "blankAfter": " and unwind with my book once our daughter went to sleep.",
+            "phraseJa": "娘が寝たあと、ビールを開けて本を読みながらゆっくりしたかった。",
+            "etymology": "crack（パキッ・プシュッと音を立てて割る・開ける）＋ open。",
+            "nuance": "缶のプルタブや瓶の栓を「プシュッと開ける」臨場感があり、1日の終わりのリラックス感を伴う。",
+            "synonyms": "open a beer は単に開けること。crack open は缶や瓶を開ける音や、一日の終わりに一息つく開放感が伝わる。"
+      },
+      {
+            "id": 13,
+            "target": "get hooked on",
+            "meaning": "〜にドハマりする・夢中になる",
+            "blankBefore": "I recently ",
+            "blankAfter": " a YouTube channel where two hosts chat over beers.",
+            "answerInContext": "got hooked on",
+            "phraseJa": "最近、2人のパーソナリティがビールを飲みながら語り合うYouTubeチャンネルにハマっている。",
+            "etymology": "hook（釣り針・フック）に引っかかる状態から「夢中になる・中毒になる」。",
+            "nuance": "興味を持って「ドハマりする・やめられなくなる」という強い没入感を表す口語表現。",
+            "synonyms": "be interested in は単なる興味。get hooked on は釣り針に掛かったように抜け出せないほど夢中になるニュアンス。"
+      },
+      {
+            "id": 14,
+            "target": "hosts",
+            "meaning": "（番組などの）パーソナリティ・司会者",
+            "blankBefore": "Watching the two ",
+            "blankAfter": " drink beer on the show made me want to have a drink too.",
+            "phraseJa": "2人のパーソナリティが番組でビールを飲んでいるのを見て、自分も飲みたくなった。",
+            "etymology": "ラテン語 hospes（客をもてなす主人・宿主）。",
+            "nuance": "番組やポッドキャスト、イベントの「司会者・パーソナリティ・進行役」。",
+            "synonyms": "MC はイベントや音楽番組の司会進行役。host は番組の顔としてゲストや視聴者をもてなしながら進行する役。"
+      },
+      {
+            "id": 15,
+            "target": "rub off on",
+            "meaning": "（癖や雰囲気が）〜にうつる・影響する",
+            "blankBefore": "They always drink beer on the show, and I guess their habit ",
+            "blankAfter": " me.",
+            "answerInContext": "rubbed off on",
+            "phraseJa": "彼らが番組でいつもビールを飲んでいるので、その習慣が僕にもうつったみたいだ。",
+            "etymology": "rub（こする）＋ off（移る）＋ on（〜へ）。",
+            "nuance": "一緒に過ごすうちに、癖・口調・雰囲気・習慣などが「自然と〜にうつる・染み込む」。",
+            "synonyms": "influence は意識的・無意識的な影響全般。rub off on は触れ合ううちにインクが移るように自然と癖や習慣がうつる表現。"
+      },
+      {
+            "id": 16,
+            "target": "hit the road",
+            "meaning": "出発する、帰路につく",
+            "blankBefore": "We’ve wrapped up the factory tour, so let’s ",
+            "blankAfter": " before rush hour starts.",
+            "phraseJa": "工場見学も終わったし、ラッシュアワーが始まる前に出発しよう。",
+            "etymology": "hit（打ちつける・乗り出す）＋ the road（道・旅路）。",
+            "nuance": "車や徒歩で「出発する・帰路につく」ときのテンポの良い定番口語。",
+            "synonyms": "leave / depart は一般的な出発。hit the road は旅や移動へテンポよく乗り出す口語的な響きがある。"
+      },
+      {
+            "id": 17,
+            "target": "presale",
+            "meaning": "先行販売、予約販売",
+            "blankBefore": "We’re running a ",
+            "blankAfter": " for dental clinics ahead of next month’s product launch.",
+            "phraseJa": "来月の新製品発売に先駆けて、歯科医院向けの先行販売を実施している。",
+            "etymology": "pre-（前もって・先行して）＋ sale（販売）。",
+            "nuance": "一般発売や本販売の前に行う「先行販売・予約販売」。",
+            "synonyms": "pre-order は発売前に予約注文を入れること。presale は特定顧客や期間限定で一般発売に先駆けて実施する販売イベント。"
+      },
+      {
+            "id": 18,
+            "target": "doze off",
+            "meaning": "うとうとする、居眠りする",
+            "blankBefore": "I almost ",
+            "blankAfter": " while reading a dense geopolitics book after putting my daughter to bed.",
+            "answerInContext": "dozed off",
+            "phraseJa": "娘を寝かしつけたあと、内容の濃い地政学の本を読んでいて危うくうたた寝するところだった。",
+            "etymology": "doze（うたた寝する・まどろむ）＋ off（意識が離れていく）。",
+            "nuance": "本やテレビを見ながら「うとうとする・コックリ居眠りする」自然な表現。",
+            "synonyms": "fall asleep は普通に眠りにつくこと。doze off は本や電車の中で思わずコックリと居眠りしてしまうニュアンス。"
+      },
+      {
+            "id": 19,
+            "target": "in the long run",
+            "meaning": "長い目で見れば、最終的には",
+            "blankBefore": "Delegating call center operations takes time now, but it will make the team much stronger ",
+            "blankAfter": ".",
+            "phraseJa": "コールセンター業務の権限移譲には今すぐ時間がかかるが、長い目で見ればチームをはるかに強くする。",
+            "etymology": "in the long run（長い競走・長い期間の中で）。",
+            "nuance": "目先の損得や手間ではなく「長い目で見れば・最終的には」と大局を示すビジネス定番。",
+            "synonyms": "eventually は「最終的に・いずれ」。in the long run は目先のコストや手間と対比して「長期的な視点で見れば」と語る際に使う。"
+      },
+      {
+            "id": 20,
+            "target": "a big no-no",
+            "meaning": "絶対にやってはいけないこと、厳禁事項",
+            "blankBefore": "In medical device procurement, skipping quality verification with a new supplier is ",
+            "blankAfter": ".",
+            "phraseJa": "医療機器の調達において、新規サプライヤーとの品質検証を省くことは絶対にNGだ。",
+            "etymology": "no（ダメ）を重ねた幼児語・口語由来の名詞 no-no に big を付けた表現。",
+            "nuance": "ルールやマナー、実務上「絶対にやってはいけないこと・厳禁事項」を軽妙かつ明確に伝える。",
+            "synonyms": "prohibited / forbidden は規則上の「禁止」を表す硬い語。a big no-no は実務やマナーで「それは絶対NG」と親しみやすく伝える。"
+      },
+      {
+            "id": 21,
+            "target": "a silver bullet",
+            "meaning": "特効薬、万能の解決策",
+            "blankBefore": "Implementing a new IT system isn’t ",
+            "blankAfter": "; we still need clear operational rules.",
+            "phraseJa": "新しいITシステムの導入は万能の特効薬ではない。明確な運用ルールがやはり必要だ。",
+            "etymology": "銀の弾丸（伝説や物語で魔物や難題を一撃で倒す特別な弾丸）に由来。",
+            "nuance": "どんな問題も一瞬で解決する「万能の特効薬」。否定文で「それだけでは解決しない」と使うことが多い。",
+            "synonyms": "quick fix は一時しのぎの応急処置。silver bullet は難題を一撃で根本解決する「万能の特効薬」という比喩。"
+      },
+      {
+            "id": 22,
+            "target": "a bullet point",
+            "meaning": "箇条書きの1項目、要点",
+            "blankBefore": "Could you summarize the key takeaways from the supplier call in three or four ",
+            "blankAfter": "?",
+            "answerInContext": "bullet points",
+            "phraseJa": "サプライヤーとの電話会議の要点を、3〜4つの箇条書きにまとめてもらえますか？",
+            "etymology": "bullet（弾丸・黒丸「•」の点）＋ point（項目・要点）。",
+            "nuance": "箇条書きの「・」がついた1項目・要点。会議メモや報告書の整理で頻出。",
+            "synonyms": "summary は文章全体の要約。bullet points は黒丸「•」を使って要点を短く箇条書きに並べた項目を指す。"
+      },
+      {
+            "id": 23,
+            "target": "unforeseen",
+            "meaning": "予期せぬ、想定外の",
+            "blankBefore": "Due to ",
+            "blankAfter": " customs delays, the shipment of dental supplies will arrive three days late.",
+            "phraseJa": "予期せぬ通関の遅延により、歯科用品の出荷は3日遅れて到着する見込みだ。",
+            "etymology": "un-（否定）＋ foresee（前もって予見する）の過去分詞 foreseen。",
+            "nuance": "計画段階で予測できなかった「予期せぬ・想定外の」（遅延やトラブルなどの文脈で頻出）。",
+            "synonyms": "unexpected は日常で広く使える「予想外の」。unforeseen は計画やリスク管理の段階で予見できなかったニュアンスが強い。"
+      },
+      {
+            "id": 24,
+            "target": "takeaway",
+            "meaning": "持ち帰るべき要点、最大の収穫",
+            "blankBefore": "My main ",
+            "blankAfter": " from the Cologne trade show was that clinics are rapidly adopting digital tools.",
+            "phraseJa": "ケルンの見本市から持ち帰った最大の収穫は、歯科医院がデジタルツールを急速に導入していることだった。",
+            "etymology": "take（持ち帰る）＋ away（離れて・持ち去って）。",
+            "nuance": "会議・読書・展示会などから「持ち帰るべき要点・最大の学び・収穫」。",
+            "synonyms": "conclusion は論理的な結論。takeaway は会議や読書・展示会から実務に持ち帰る「学び・要点・収穫」を指す。"
+      },
+      {
+            "id": 25,
+            "target": "breadwinner",
+            "meaning": "家計を支える稼ぎ頭",
+            "blankBefore": "With a young daughter at home, my spouse and I talk openly about sharing responsibilities beyond just being a ",
+            "blankAfter": ".",
+            "phraseJa": "幼い娘がいる中で、家計を支える稼ぎ頭という役割だけでなく、責任をどう分かち合うか妻と率直に話し合っている。",
+            "etymology": "bread（パン・生活の糧）＋ winner（稼ぎ出す人）。",
+            "nuance": "家庭の収入を主に担う「家計の稼ぎ頭」。",
+            "synonyms": "provider は家族を養う人全般。breadwinner は一家の生活費を主に稼ぎ出す「大黒柱・稼ぎ頭」を表す定番語。"
+      },
+      {
+            "id": 26,
+            "target": "climb up from",
+            "meaning": "〜（の順位・水準）から上昇する",
+            "blankBefore": "Our customer satisfaction score ",
+            "blankAfter": " 82% to 91% after we restructured the workflow.",
+            "answerInContext": "climbed up from",
+            "phraseJa": "業務フローを再編したことで、顧客満足度スコアは82%から91%へと上昇した。",
+            "etymology": "climb（よじ登る・上昇する）＋ up＋ from（〜から）。",
+            "nuance": "数値・ランキング・評価などが低い水準から「着実に上昇する」。",
+            "synonyms": "increase from は単なる数値の増加。climb up from は努力や改善によって下位・低水準から着実に這い上がる動きが出る。"
+      },
+      {
+            "id": 27,
+            "target": "come fourth on this year's list",
+            "meaning": "今年のランキングで4位に入る",
+            "blankBefore": "Our private-brand dental composite ",
+            "blankAfter": " of best-selling clinic supplies.",
+            "answerInContext": "came fourth on this year's list",
+            "phraseJa": "当社のプライベートブランドの歯科用コンポジットレジンは、今年の売れ筋医院向け用品リストで4位に入った。",
+            "etymology": "come（ある順位に着く）＋ fourth（4位）＋ on this year's list。",
+            "nuance": "ランキングやリストの中で「4位に入る」ことを示す自然な英語の言い回し。",
+            "synonyms": "rank fourth は「4位にランク付けされる」。come fourth は競争や集計の結果「4位に着地する」自然な口語・記事表現。"
+      },
+      {
+            "id": 28,
+            "target": "rank A for B",
+            "meaning": "Bという観点でAを順位付けする",
+            "blankBefore": "We ",
+            "blankAfter": " different aspects of reliability, including defect rates and lead times.",
+            "answerInContext": "rank our overseas OEM suppliers for",
+            "phraseJa": "当社では、不良率やリードタイムなど信頼性のさまざまな側面ごとに海外OEMサプライヤーをランク付けしている。",
+            "etymology": "rank（等級・順位をつける）＋ A ＋ for B（Bという観点・基準で）。",
+            "nuance": "特定の評価軸（コスト・納期・品質など）ごとにAを「順位付け・格付けする」。",
+            "synonyms": "evaluate A on B は基準に基づいて「評価・査定する」。rank A for B は特定の評価項目ごとに「順位・序列をつける」。"
+      },
+      {
+            "id": 29,
+            "target": "be looking to bring A to B",
+            "meaning": "Aの技術をBの分野に導入しようとしている",
+            "blankBefore": "Our company ",
+            "blankAfter": " call center quality monitoring.",
+            "answerInContext": "is looking to bring similar automation technology to",
+            "phraseJa": "当社は同様の自動化技術をコールセンターの品質モニタリングにも導入しようとしている。",
+            "etymology": "be looking to ~（〜しようとしている）＋ bring A to B（AをBへもたらす）。",
+            "nuance": "技術・仕組み・発想などを別の分野や業務へ「導入・持ち込もうとしている」前向きな計画表現。",
+            "synonyms": "plan to introduce A to B より、be looking to は「前向きに機会をうかがって導入を進めている」柔軟なビジネス表現。"
+      },
+      {
+            "id": 30,
+            "target": "busy places",
+            "meaning": "人通りの多い場所、混雑する場所",
+            "blankBefore": "When walking with a stroller, we tend to avoid overly ",
+            "blankAfter": " on weekends.",
+            "phraseJa": "ベビーカーで歩くときは、週末の混雑しすぎる場所は避けるようにしている。",
+            "etymology": "busy（忙しい・賑わっている）＋ places（場所）。",
+            "nuance": "「忙しい場所」ではなく、人通りや車・買い物客が多くて「混雑する・賑やかな場所」。",
+            "synonyms": "crowded places は人でぎゅうぎゅう詰めの「満員・混雑した場所」。busy places は人や車の往来が多く活気がある場所。"
+      },
+      {
+            "id": 31,
+            "target": "fine A for B",
+            "meaning": "Bの違反でAに罰金を科す",
+            "blankBefore": "Police have started using a new ticket system to ",
+            "blankAfter": " breaking traffic rules.",
+            "answerInContext": "fine cyclists for",
+            "phraseJa": "警察は交通ルールを破った自転車運転者に罰金を科すため、新しい切符制度の運用を開始した。",
+            "etymology": "fine（罰金を科す・罰金）＋ A ＋ for B（Bの行為に対して）。",
+            "nuance": "規則違反や迷惑行為に対して「AにBの科料・罰金を科す」。",
+            "synonyms": "charge A for B はサービスや商品の「料金を請求する」。fine A for B は違反行為に対する「罰金・反則金を科す」。"
+      },
+      {
+            "id": 32,
+            "target": "ride through a red light",
+            "meaning": "（自転車などで）赤信号無視して走る",
+            "blankBefore": "",
+            "blankAfter": " is one of the most dangerous habits among commuters rushing to the station.",
+            "answerInContext": "Riding through a red light",
+            "phraseJa": "赤信号無視で走り抜けることは、駅へ急ぐ通勤客の間で最も危険な習慣の1つだ。",
+            "etymology": "ride（乗って行く）＋ through（通り抜ける）＋ a red light（赤信号）。",
+            "nuance": "自転車やバイクなどで「赤信号を無視して突っ切る・走り抜ける」。",
+            "synonyms": "run a red light は主に自動車での信号無視。自転車やバイクなら ride through a red light が情景にピッタリ。"
+      },
+      {
+            "id": 33,
+            "target": "type in",
+            "meaning": "（文字やデータを）打ち込む、入力する",
+            "blankBefore": "Just ",
+            "blankAfter": " the product code to check real-time warehouse inventory.",
+            "phraseJa": "リアルタイムの倉庫在庫を確認するには、製品コードを入力するだけです。",
+            "etymology": "type（打鍵する・タイプする）＋ in（システム・画面の中へ）。",
+            "nuance": "コード・ID・数値などをキーボードや画面から「打ち込む・入力する」。",
+            "synonyms": "enter はキーボードやシステムにデータを登録・入力する標準語。type in は文字や数字を実際に打ち込む動作を表す。"
+      },
+      {
+            "id": 34,
+            "target": "typical",
+            "meaning": "典型的な、いかにも〜らしい",
+            "blankBefore": "Delays around the Lunar New Year are ",
+            "blankAfter": " when sourcing OEM products from East Asia.",
+            "phraseJa": "東アジアからOEM製品を調達する際、旧正月前後の遅延はよくある典型的な事象だ。",
+            "etymology": "ギリシャ語 typos（型・刻印・見本）に由来。",
+            "nuance": "そのジャンルや状況において「典型的な・いかにもありそうな」。",
+            "synonyms": "normal / ordinary は「普通・平凡な」。typical はその対象や時期ならではの特徴をよく表した「典型的な・いかにもらしい」。"
+      },
+      {
+            "id": 35,
+            "target": "believe in",
+            "meaning": "〜の力・価値を信じている、信条としている",
+            "blankBefore": "I strongly ",
+            "blankAfter": " delegating real authority so my team members can grow into future leaders.",
+            "phraseJa": "チームのメンバーが将来のリーダーへと成長できるよう、実質的な権限を委譲することの力を強く信じている。",
+            "etymology": "believe（信じる）＋ in（〜の中に価値・存在を認める）。",
+            "nuance": "単なる事実の信憑性ではなく、理念・人物・仕組みの「価値や力を信条として信じる」。",
+            "synonyms": "believe（in なし）は発言や事実が「本当だと信じる」。believe in は理念・やり方・人の可能性や価値を信頼すること。"
+      },
+      {
+            "id": 36,
+            "target": "beyond belief",
+            "meaning": "信じられないほど、想像を絶するほど",
+            "blankBefore": "The speed at which AI tools are transforming daily office workflows is almost ",
+            "blankAfter": ".",
+            "phraseJa": "AIツールが日々のオフィス業務を変革しているスピードは、ほとんど信じられないほどだ。",
+            "etymology": "beyond（〜の向こう・限界を超えて）＋ belief（信じられること）。",
+            "nuance": "常識や想像を超えて「信じられないほど・驚異的な」。",
+            "synonyms": "unbelievable は驚きや呆れを含む口語表現。beyond belief は「理解や想像の限界を超えている」という重みがある。"
+      },
+      {
+            "id": 37,
+            "target": "attend to",
+            "meaning": "〜に丁寧に対応する、処理する",
+            "blankBefore": "Our call center team aims to ",
+            "blankAfter": " every defective product report within two business hours.",
+            "phraseJa": "当社のコールセンターチームは、すべての不良品報告に対して2営業時間以内に対応することを目指している。",
+            "etymology": "ラテン語 attendere（ad-「〜へ」＋ tendere「伸ばす・心を向ける」）。",
+            "nuance": "問い合わせ・クレーム・依頼・用件などに「心を向けて丁寧に対応する・処理する」。",
+            "synonyms": "deal with / handle は業務や問題を「処理する」。attend to は顧客や要望に意識を向けて「丁寧に対応する」ニュアンス。"
+      },
+      {
+            "id": 38,
+            "target": "pursue",
+            "meaning": "〜を追求する、目指す",
+            "blankBefore": "The company is ",
+            "blankAfter": " direct OEM sourcing to improve margins on core consumables.",
+            "answerInContext": "pursuing",
+            "phraseJa": "同社は主力消耗品の利益率を改善するため、直接OEM調達を推し進めている。",
+            "etymology": "ラテン語 prosequi（後ろから追い続ける・遂行する）。",
+            "nuance": "目標・戦略・方針などを粘り強く「追求する・推し進める」やや引き締まったビジネス語。",
+            "synonyms": "aim for は目標を「目指す」。pursue は戦略・利益・キャリアなどを継続的かつ積極的に「追求・推進する」。"
+      },
+      {
+            "id": 39,
+            "target": "have access to",
+            "meaning": "〜を利用できる、アクセス権がある",
+            "blankBefore": "Once we upgrade the CRM, every operator will ",
+            "blankAfter": " the customer’s complete order history.",
+            "phraseJa": "CRMをアップグレードすれば、すべてのオペレーターが顧客の完全な注文履歴にアクセスできるようになる。",
+            "etymology": "ラテン語 accedere（近づく・到達する）に由来する access。",
+            "nuance": "情報・システム・データ・施設などを「利用できる・閲覧できる権限や手段を持っている」。",
+            "synonyms": "can use は単に「使える」。have access to はデータ・システム・環境へ「到達・利用できる環境や権限が整っている」表現。"
+      },
+      {
+            "id": 40,
+            "target": "accessible",
+            "meaning": "アクセスしやすい、使いやすい、理解しやすい",
+            "blankBefore": "Podcasts and audio summaries make IT security concepts much more ",
+            "blankAfter": " during my daily walk.",
+            "phraseJa": "ポッドキャストや音声解説のおかげで、毎日のウォーキング中にITセキュリティの概念がずっと理解しやすくなる。",
+            "etymology": "access（近づく・利用する）＋ -ible（〜できる）。",
+            "nuance": "「利用しやすい」だけでなく、専門知識がなくても「理解しやすい・とっつきやすい」意味でも頻出。",
+            "synonyms": "easy to understand は「理解しやすい」に限定。accessible は「物理的に行きやすい・使いやすい・とっつきやすい」まで広い。"
+      },
+      {
+            "id": 41,
+            "target": "benefit",
+            "meaning": "恩恵、メリット／恩恵を受ける",
+            "blankBefore": "Both our purchasing team and our clinic customers will ",
+            "blankAfter": " from shorter lead times.",
+            "phraseJa": "リードタイムが短縮されれば、当社の購買チームと歯科医院のお客様の双方が恩恵を受ける。",
+            "etymology": "ラテン語 bene facere（善いことをする・利益を与える）。",
+            "nuance": "実際に得られる「利益・恩恵・メリット」。動詞でも「恩恵を受ける・利する」と使える。",
+            "synonyms": "advantage は他者と比較した「優位性・強み」。benefit はその施策や変化によって得られる「実利・恩恵」。"
+      },
+      {
+            "id": 42,
+            "target": "beneficial",
+            "meaning": "有益な、ためになる",
+            "blankBefore": "Face-to-face meetings with overseas suppliers are often more ",
+            "blankAfter": " than months of email exchanges.",
+            "phraseJa": "海外サプライヤーとの対面ミーティングは、何ヶ月ものメールのやり取りよりも有益であることが多い。",
+            "etymology": "benefit ＋ -ial（〜の性質を持つ）。",
+            "nuance": "健康・経営・関係性などに対して「有益な・プラスになる・ためになる」。",
+            "synonyms": "useful / helpful は実務的に「役に立つ」。beneficial は長期的な成長・健康・関係構築にとって「有益・プラスになる」響き。"
+      },
+      {
+            "id": 43,
+            "target": "a sense of direction",
+            "meaning": "方向感覚、明確な方向性・指針",
+            "blankBefore": "Giving the call center team ",
+            "blankAfter": " has helped reduce daily micromanagement.",
+            "phraseJa": "コールセンターチームに明確な方向性を示したことで、日々の細かい管理を減らすことができた。",
+            "etymology": "sense（感覚・意識）＋ of ＋ direction（方向・方針）。",
+            "nuance": "進むべき「方向感覚・見通し・軸」。チーム運営やキャリアの文脈でよく使う。",
+            "synonyms": "goal / target は具体的な数値目標。a sense of direction はチーム全体が迷わず進むための「大局的な方向性・指針」。"
+      },
+      {
+            "id": 44,
+            "target": "reveal",
+            "meaning": "〜を明らかにする、公開する",
+            "blankBefore": "A closer look at our inventory data ",
+            "blankAfter": " several slow-moving items tying up warehouse space.",
+            "answerInContext": "revealed",
+            "phraseJa": "在庫データを詳しく調べたところ、倉庫スペースを圧迫している複数の滞留在庫が明らかになった。",
+            "etymology": "ラテン語 revelare（re-「引き剥がす」＋ velum「ベール・覆い」＝覆いを取る）。",
+            "nuance": "隠れていた事実・データ・傾向などを「明らかにする・浮かび上がらせる」。",
+            "synonyms": "show は広く「見せる・示す」。reveal はベールを剥がすように「今まで見えていなかった事実・データを明らかにする」。"
+      },
+      {
+            "id": 45,
+            "target": "go-ahead",
+            "meaning": "ゴーサイン、承認",
+            "blankBefore": "Once we get the ",
+            "blankAfter": " from quality assurance, I’ll place the initial OEM order.",
+            "phraseJa": "品質保証部門からゴーサインが出次第、初回のOEM発注を行います。",
+            "etymology": "go ahead（前へ進め・続けろ）が名詞化した語。",
+            "nuance": "企画・発注・実行に対する「ゴーサイン・承認・許可」。",
+            "synonyms": "approval は正式な「承認」。go-ahead は「さあ進めていいよ」という現場の進行許可・ゴーサインを表す軽快なビジネス語。"
+      },
+      {
+            "id": 46,
+            "target": "in order",
+            "meaning": "整って、不備がなくて、適切で",
+            "blankBefore": "Before importing medical devices, we double-check that all regulatory documents are ",
+            "blankAfter": ".",
+            "phraseJa": "医療機器を輸入する前に、すべての薬事関連書類に不備がないか二重チェックしている。",
+            "etymology": "in（〜の状態で）＋ order（整然とした秩序・配列）。",
+            "nuance": "書類・手続き・準備などが「整っている・不備がない・正常な状態だ」。",
+            "synonyms": "ready は「準備完了」。in order は書類・手続き・順序などがルール通りに整っていて「不備がない」状態を表す。"
+      },
+      {
+            "id": 47,
+            "target": "what's the situation with",
+            "meaning": "〜の件はどういう状況ですか",
+            "blankBefore": "Hi Mark, ",
+            "blankAfter": " the delayed shipment from the Shenzhen factory?",
+            "phraseJa": "マークさん、深セン工場からの遅延している出荷の件、今どういう状況ですか？",
+            "etymology": "what's the situation（状況はどうだ）＋ with（〜に関して）。",
+            "nuance": "案件・納期・トラブルなどの「現在の進捗や状況はどうなっているか」を自然に尋ねる表現。",
+            "synonyms": "how is ~ going? は順調さを尋ねる日常表現。what's the situation with ~? はトラブルや懸案の現状把握に最適。"
+      },
+      {
+            "id": 48,
+            "target": "run late",
+            "meaning": "（予定・会議・交通が）遅れている",
+            "blankBefore": "Sorry, my previous supplier call is ",
+            "blankAfter": "—can we push our meeting back by ten minutes?",
+            "answerInContext": "running late",
+            "phraseJa": "すみません、前のサプライヤーとの電話会議が押していて——ミーティングを10分後ろにずらせますか？",
+            "etymology": "run（進行する・走る）＋ late（遅れて）。",
+            "nuance": "会議・スケジュール・電車・作業などが「押している・遅れている」。",
+            "synonyms": "be late は人が「遅刻する」。run late は会議・電車・業務スケジュール自体が予定より「押している・遅れている」。"
+      },
+      {
+            "id": 49,
+            "target": "work out",
+            "meaning": "うまくいく、解決する／筋トレする",
+            "blankBefore": "There were a few hiccups during the shift handover, but everything ",
+            "blankAfter": " smoothly in the end.",
+            "answerInContext": "worked out",
+            "phraseJa": "シフトの引き継ぎ中に小さなトラブルはあったが、最終的にはすべてうまくいった。",
+            "etymology": "work（働く・動かす）＋ out（最後まで・外へ出し切る）。",
+            "nuance": "「うまくいく・解決する」と「筋トレ・運動をする」の2つの定番の意味を持つ。",
+            "synonyms": "succeed は目標を「達成・成功する」。work out は紆余曲折があっても最終的に「丸く収まる・うまく機能する」ニュアンス。"
+      },
+      {
+            "id": 50,
+            "target": "reliable",
+            "meaning": "信頼できる、当てになる",
+            "blankBefore": "Finding ",
+            "blankAfter": " overseas OEM partners is the backbone of our purchasing strategy.",
+            "phraseJa": "信頼できる海外OEMパートナーを見つけることが、当社の購買戦略の要だ。",
+            "etymology": "rely（頼る・信頼する）＋ -able（〜できる）。",
+            "nuance": "約束や品質・データにおいて「信頼できる・当てになる」。",
+            "synonyms": "honest は人柄が「誠実な」。reliable は品質・納期・人が「期待通りにきちんと機能して当てになる」実務的な信頼。"
+      },
+      {
+            "id": 51,
+            "target": "opt",
+            "meaning": "（〜を）選択する、選ぶ",
+            "blankBefore": "Many dental clinics are ",
+            "blankAfter": " for digital ordering instead of traditional FAX sheets.",
+            "answerInContext": "opting",
+            "phraseJa": "多くの歯科医院が、従来のFAX用紙ではなくデジタル発注を選択している。",
+            "etymology": "ラテン語 optare（望む・選ぶ）。",
+            "nuance": "複数の選択肢の中から「（〜を）選ぶ・選択する」。やや簡潔でスマートな響き。",
+            "synonyms": "choose は最も一般的な「選ぶ」。opt (for) は複数の選択肢を比較検討したうえで意識的に「そちらを選択する」響き。"
+      },
+      {
+            "id": 52,
+            "target": "nightmare",
+            "meaning": "悪夢のような事態、大混乱",
+            "blankBefore": "A sudden port strike right before peak season would be a logistical ",
+            "blankAfter": " for our team.",
+            "phraseJa": "繁忙期直前の突然の港湾ストライキは、チームにとって物流上の悪夢になるだろう。",
+            "etymology": "night（夜）＋ mare（古英語 mara＝悪霊・圧迫する怪物）。",
+            "nuance": "実際の悪夢だけでなく、業務や物流・スケジュール上の「悪夢のような事態・大混乱」。",
+            "synonyms": "disaster は被害が甚大な「大惨事」。nightmare は実務や段取りが収拾つかない「悪夢のような大混乱」を表す口語・ビジネス表現。"
+      },
+      {
+            "id": 53,
+            "target": "afford to",
+            "meaning": "〜する（金銭的・時間的）余裕がある",
+            "blankBefore": "In medical device supply, we cannot ",
+            "blankAfter": " make mistakes when verifying regulatory compliance.",
+            "phraseJa": "医療機器の供給においては、薬事コンプライアンスの確認でミスを犯す余裕は一切ない。",
+            "etymology": "古英語 geforthian（前に進める・余裕を持たせる）に由来。",
+            "nuance": "お金だけでなく時間・リスク・キャパシティ面で「〜する余裕がある」。否定文（cannot afford to）が超頻出。",
+            "synonyms": "have time/money to は単純な保有。afford to は損失やリスクを許容できるだけの「余力・余裕がある」という意味合いが強い。"
+      },
+      {
+            "id": 54,
+            "target": "at an all-time low",
+            "meaning": "過去最低水準にある",
+            "blankBefore": "Thanks to smoother call center workflows, customer complaint rates are ",
+            "blankAfter": " this quarter.",
+            "phraseJa": "コールセンターの業務フローが円滑になったおかげで、今四半期の顧客クレーム率は過去最低水準となっている。",
+            "etymology": "at ＋ an all-time（史上いつでも・全期間を通じた）＋ low（最低水準）。",
+            "nuance": "記録開始以来またはこれまでの期間で「過去最低水準にある」。",
+            "synonyms": "very low は単に「とても低い」。at an all-time low はこれまでの記録の中で「史上最低水準に達している」ことを示す。"
+      },
+      {
+            "id": 55,
+            "target": "flexible",
+            "meaning": "柔軟な、融通が利く",
+            "blankBefore": "Our OEM partner is quite ",
+            "blankAfter": " on minimum order quantities when we test a new dental product.",
+            "phraseJa": "当社のOEMパートナーは、新しい歯科製品をテストする際の最小発注数量についてかなり柔軟に対応してくれる。",
+            "etymology": "ラテン語 flectere（曲げる・たわめる）＋ -ible。",
+            "nuance": "物理的に「しなやかな」だけでなく、条件・働き方・対応が「柔軟な・融通が利く」。",
+            "synonyms": "adaptable は新しい環境や変化に「順応できる」。flexible は条件・時間・ルールに対して「融通を利かせられる」ニュアンス。"
+      },
+      {
+            "id": 56,
+            "target": "trade-offs",
+            "meaning": "トレードオフ、交換条件、二律背反",
+            "blankBefore": "In purchasing, there are always ",
+            "blankAfter": " between unit cost, lead time, and quality consistency.",
+            "phraseJa": "購買業務においては、単価、リードタイム、品質の安定性の間に常にトレードオフが存在する。",
+            "etymology": "trade（取引・交換）＋ off（引き換えに）。",
+            "nuance": "一方を得れば他方を失う「トレードオフ・二律背反・交換条件」。コストと品質・納期の議論で必須。",
+            "synonyms": "compromise は双方が歩み寄る「妥協」。trade-off は一方を優先すると他方を犠牲にせざるを得ない構造的なバランス関係。"
+      },
+      {
+            "id": 57,
+            "target": "tidy",
+            "meaning": "小ぎれいに整頓された、片付いた",
+            "blankBefore": "Keeping the warehouse layout ",
+            "blankAfter": " significantly reduces picking errors during peak shipping hours.",
+            "phraseJa": "倉庫のレイアウトを整然と保っておくことで、出荷ピーク時のピッキングミスが大幅に減る。",
+            "etymology": "tide（適切な時期・整った状態）＋ -y。",
+            "nuance": "散らかっておらず「小ぎれいに整頓された・片付いた」。数値や数字が「まとまった」意味もある。",
+            "synonyms": "clean は汚れがなく「清潔な」。tidy は物が所定の位置にきちんと片付いて「整頓された」状態を指す。"
+      },
+      {
+            "id": 58,
+            "target": "rope in",
+            "meaning": "（仕事や計画に）うまく巻き込む、引っ張り込む",
+            "blankBefore": "We ",
+            "blankAfter": " two senior operators to help train the new call center hires this week.",
+            "answerInContext": "roped in",
+            "phraseJa": "今週、新人のコールセンタースタッフの研修を手伝ってもらうために、ベテランオペレーター2人を引っ張り込んだ。",
+            "etymology": "rope（縄・ロープ）＋ in（中へ引き込む）。",
+            "nuance": "縄で手繰り寄せるように、人を仕事や企画・手伝いに「うまく巻き込む・引っ張り込む」。",
+            "synonyms": "involve はフォーマルに「関与させる」。rope in は人手が必要なときに同僚などを「うまく巻き込んで手伝ってもらう」口語表現。"
+      },
+      {
+            "id": 59,
+            "target": "potluck",
+            "meaning": "持ち寄りパーティー",
+            "blankBefore": "Everyone brought a dish from their home region to the office ",
+            "blankAfter": ".",
+            "phraseJa": "オフィスの持ち寄りパーティーに、みんな自分の出身地の料理を一品ずつ持参した。",
+            "etymology": "pot（鍋・料理）＋ luck（運・成り行き）。",
+            "nuance": "鍋にあるものを分け合う感覚から来た「持ち寄りパーティー・持ち寄り食事会」。",
+            "synonyms": "dinner party は主催者が料理を用意する食事会。potluck は参加者がそれぞれ一品ずつ料理を持ち寄る気さくな集まり。"
+      },
+      {
+            "id": 60,
+            "target": "retention",
+            "meaning": "保持、定着率（社員・顧客・記憶）",
+            "blankBefore": "Improving staff ",
+            "blankAfter": " in the call center is essential before I hand over management duties next year.",
+            "phraseJa": "来年管理業務を引き継ぐ前に、コールセンターのスタッフ定着率を向上させることが不可欠だ。",
+            "etymology": "ラテン語 retinere（re-「後ろに・保持して」＋ tenere「保つ」）。",
+            "nuance": "人材の「定着率」、顧客の「継続率・リテンション」、記憶の「保持」。",
+            "synonyms": "turnover は人の入れ替わり（離職率）。retention は逆に従業員や顧客が離れずに「定着・継続している割合」を指す。"
+      },
+      {
+            "id": 61,
+            "target": "perk",
+            "meaning": "嬉しい特典、役得、福利厚生",
+            "blankBefore": "One major ",
+            "blankAfter": " of living a ten-minute walk from the office is saving over an hour of commuting time daily.",
+            "phraseJa": "オフィスから徒歩10分の場所に住む大きな特典の1つは、毎日1時間以上の通勤時間を節約できることだ。",
+            "etymology": "perquisite（役得・特別手当）の短縮形。",
+            "nuance": "給与や基本条件に付随する「嬉しい特典・役得・福利厚生」。",
+            "synonyms": "benefit は会社が制度として提供する「福利厚生・給付」。perk はそれに加えて日常や仕事に付随する「嬉しいおまけ・役得」。"
+      },
+      {
+            "id": 62,
+            "target": "indispensable",
+            "meaning": "不可欠な、なくてはならない",
+            "blankBefore": "A reliable inventory tracking system has become ",
+            "blankAfter": " for managing domestic and overseas orders.",
+            "phraseJa": "信頼性の高い在庫追跡システムは、国内外の注文を管理する上で不可欠なものとなっている。",
+            "etymology": "in-（否定）＋ dispensable（省ける・分配可能な）。",
+            "nuance": "それなしでは成り立たないほど「不可欠な・なくてはならない」。",
+            "synonyms": "necessary は「必要な」。indispensable は「それを外すと全体が成り立たないほど絶対に欠かせない」という強い表現。"
+      },
+      {
+            "id": 63,
+            "target": "gather speed",
+            "meaning": "スピードを上げる、加速する",
+            "blankBefore": "Digitalization in dental clinics is ",
+            "blankAfter": ", with more practices switching from FAX to online ordering.",
+            "answerInContext": "gathering speed",
+            "phraseJa": "歯科医院のデジタル化は加速しており、FAXからオンライン発注へ切り替える医院が増えている。",
+            "etymology": "gather（集める・増やす）＋ speed（速度）。",
+            "nuance": "動きや変化・普及などが「スピードを上げる・加速する」。",
+            "synonyms": "accelerate は物理的・技術的に「加速する」。gather speed は社会トレンドや普及の動きが次第に速さを増していく様子。"
+      },
+      {
+            "id": 64,
+            "target": "gather momentum",
+            "meaning": "勢いを増す、推進力がつく",
+            "blankBefore": "Our delegation plan in the call center is finally ",
+            "blankAfter": " as senior staff take on more ownership.",
+            "answerInContext": "gathering momentum",
+            "phraseJa": "シニアスタッフがより多くの主体性を持つようになり、コールセンターの権限移譲計画はついに勢いを増している。",
+            "etymology": "gather（集める・高める）＋ momentum（勢い・推進力・運動量）。",
+            "nuance": "プロジェクトや取り組み・機運が「勢いを増す・弾みがつく」。",
+            "synonyms": "gather speed は「速度」が速まること。gather momentum はプロジェクトや機運が止まらない「推進力・勢い」を得る感覚。"
+      },
+      {
+            "id": 65,
+            "target": "undoubtedly",
+            "meaning": "間違いなく、疑いなく",
+            "blankBefore": "The Cologne trade show is ",
+            "blankAfter": " the most important networking event on our calendar for 2027.",
+            "phraseJa": "ケルンの見本市は、2027年の私たちの予定表の中で間違いなく最も重要なネットワーキングイベントだ。",
+            "etymology": "un-（否定）＋ doubted（疑われた）＋ -ly。",
+            "nuance": "反論の余地がないほど「間違いなく・疑いなく」。",
+            "synonyms": "probably は「おそらく（7〜8割）」。undoubtedly は客観的・論理的に「疑う余地なく間違いなく」と断定する副詞。"
+      },
+      {
+            "id": 66,
+            "target": "no doubt",
+            "meaning": "きっと、おそらく、間違いなく",
+            "blankBefore": "",
+            "blankAfter": " the first few weeks of handing over management duties will require close follow-up.",
+            "phraseJa": "管理業務を引き継ぐ最初の数週間は、きっと密なフォローアップが必要になるだろう。",
+            "etymology": "no（ない）＋ doubt（疑い）。",
+            "nuance": "文頭に置くと「きっと・おそらく」、文末や挿入では「間違いなく」と幅のある確信を表す。",
+            "synonyms": "without doubt は「100%疑いようもなく」。文頭の no doubt は「きっとそうなるだろう」という経験則に基づく強い見通し。"
+      },
+      {
+            "id": 67,
+            "target": "without doubt",
+            "meaning": "疑いようもなく、確実に",
+            "blankBefore": "She is, ",
+            "blankAfter": ", one of the most reliable supervisors in our call center department.",
+            "phraseJa": "彼女は間違いなく、コールセンター部門で最も頼りになるスーパーバイザーの1人だ。",
+            "etymology": "without（〜なしで）＋ doubt（疑い）。",
+            "nuance": "疑いの余地がまったくない「疑いようもなく・確実に」。no doubt より確信度が高い。",
+            "synonyms": "certainly は個人的な確信。without doubt は「誰の目から見ても疑いの余地なく確実に」と強調する表現。"
+      },
+      {
+            "id": 68,
+            "target": "in part",
+            "meaning": "一部には、一因として",
+            "blankBefore": "The recent rise in import costs is due ",
+            "blankAfter": " to currency fluctuations and higher freight rates.",
+            "phraseJa": "最近の輸入コストの上昇は、一部には為替変動と海上運賃の高騰によるものだ。",
+            "etymology": "in（〜の状態で）＋ part（部分）。",
+            "nuance": "全体を1つの原因に帰さず「一部には・一因として」とバランスの取れた説明ができる。",
+            "synonyms": "partly とほぼ同義。due in part to ~ の形で「一因としては〜によるものだ」と分析的に述べる際に非常に自然。"
+      },
+      {
+            "id": 69,
+            "target": "continuous",
+            "meaning": "途切れのない、連続的な",
+            "blankBefore": "",
+            "blankAfter": " improvement in call center scripts helps reduce average handling time without sacrificing quality.",
+            "phraseJa": "コールセンターのスクリプトを継続的に改善することで、品質を犠牲にすることなく平均対応時間を短縮できる。",
+            "etymology": "ラテン語 continuus（途切れなく続く・結合した）。",
+            "nuance": "中断や切れ目なく「途切れのない・連続的な」。continual（断続的に繰り返す）との違いに注意。",
+            "synonyms": "continual は「何度も断続的に繰り返される」。continuous は「一度も途切れずにずっと連続している」ニュアンス。"
+      },
+      {
+            "id": 70,
+            "target": "draw attention",
+            "meaning": "注目を集める、注意を向けさせる",
+            "blankBefore": "We want our booth at the Cologne trade show to ",
+            "blankAfter": " to our latest high-precision instruments.",
+            "phraseJa": "ケルンの見本市では、当社の最新の高精度歯科器具に注目を集めるブースにしたい。",
+            "etymology": "draw（引き寄せる・引く）＋ attention（注意）。",
+            "nuance": "視線や関心を「引きつける・注目を集める」。",
+            "synonyms": "attract interest は「興味を惹きつける」。draw attention (to) は視線や意識を特定の対象へ「グッと引き向ける」。"
+      },
+      {
+            "id": 71,
+            "target": "draw a conclusion",
+            "meaning": "結論を導き出す",
+            "blankBefore": "Before ",
+            "blankAfter": " about the defect rate, let’s inspect samples from three production lots.",
+            "answerInContext": "drawing any conclusions",
+            "phraseJa": "不良率について何らかの結論を出す前に、3つの生産ロットのサンプルを検査しよう。",
+            "etymology": "draw（引き出す・導き出す）＋ a conclusion（結論）。",
+            "nuance": "情報や検証をもとに「結論を導き出す・下す」。",
+            "synonyms": "make a decision は行動を「決断する」。draw a conclusion は事実やデータから論理的に「結論を導き出す」。"
+      },
+      {
+            "id": 72,
+            "target": "unfamiliar",
+            "meaning": "不慣れな、よく知らない",
+            "blankBefore": "When I first rotated into purchasing, I was completely ",
+            "blankAfter": " with overseas customs clearance procedures.",
+            "phraseJa": "最初に購買部門へ異動したとき、私は海外の通関手続きについてまったく不慣れだった。",
+            "etymology": "un-（否定）＋ familiar（家族のような・親しみのある）。",
+            "nuance": "経験や知識がなく「不慣れな・よく知らない・なじみのない」。",
+            "synonyms": "unknown は世間的に「知られていない」。unfamiliar with は自分がその分野や手順に「なじみがなく不慣れだ」と述べる表現。"
+      },
+      {
+            "id": 73,
+            "target": "familiarize",
+            "meaning": "（自分・人を）精通させる、慣れさせる",
+            "blankBefore": "Ahead of the Cologne show, I’m ",
+            "blankAfter": " myself with key European regulatory terms.",
+            "answerInContext": "familiarizing",
+            "phraseJa": "ケルンの見本市を前に、欧州の主要な薬事関連用語に精通しておこうとしている。",
+            "etymology": "familiar ＋ -ize（〜にする・〜させる）。",
+            "nuance": "familiarize oneself with ~ で「〜に精通する・慣れる」という能動的な学習表現になる。",
+            "synonyms": "learn は知識を「学ぶ」。familiarize oneself with は実践に向けて手続や用語に「自分で慣れ親しんで精通させる」。"
+      },
+      {
+            "id": 74,
+            "target": "surround",
+            "meaning": "取り囲む、周囲に置く",
+            "blankBefore": "",
+            "blankAfter": " myself with capable team members is key to delegating call center operations smoothly.",
+            "answerInContext": "Surrounding",
+            "phraseJa": "有能なチームメンバーに囲まれることが、コールセンター業務を円滑に権限移譲する鍵だ。",
+            "etymology": "ラテン語 superundare（超えてあふれる・取り囲む）。",
+            "nuance": "物理的に「囲む」だけでなく、優れた人材や環境を「周囲に置く・取り囲む」文脈でも使える。",
+            "synonyms": "enclose は壁や柵で物理的に「囲い込む」。surround は人や環境・情報に「ぐるりと囲まれる・周囲に配置する」。"
+      },
+      {
+            "id": 75,
+            "target": "perceive",
+            "meaning": "〜と認識する、捉える",
+            "blankBefore": "How dental clinics ",
+            "blankAfter": " our brand reliability matters just as much as competitive pricing.",
+            "phraseJa": "歯科医院が当社ブランドの信頼性をどう認識しているかは、競争力のある価格設定と同じくらい重要だ。",
+            "etymology": "ラテン語 percipere（per-「完全に」＋ capere「捉える」）。",
+            "nuance": "単に見る・聞くだけでなく、意味や印象・価値として「認識する・捉える」。",
+            "synonyms": "see / notice は目や感覚で「気づく」。perceive は価値・印象・意味として頭の中でどう「受け止め・認識するか」を表す。"
+      },
+      {
+            "id": 76,
+            "target": "mixed up",
+            "meaning": "ごちゃ混ぜになった、取り違えた",
+            "blankBefore": "I got the two supplier invoices ",
+            "blankAfter": " because they had similar reference numbers.",
+            "phraseJa": "参照番号が似ていたため、2社のサプライヤーの請求書を取り違えてしまいました。",
+            "etymology": "mix（混ぜる）＋ up（ごちゃ混ぜに）。",
+            "nuance": "get A and B mixed up で「AとBを取り違える・混同する」日常・実務の定番。",
+            "synonyms": "confuse はややフォーマルに「混同する」。get ~ mixed up は書類や番号などをうっかり「取り違える」自然な表現。"
+      },
+      {
+            "id": 77,
+            "target": "mainstream",
+            "meaning": "主流の、一般的な",
+            "blankBefore": "Digital impression scanners have moved from niche equipment to ",
+            "blankAfter": " tools in modern dental practices.",
+            "phraseJa": "光学印象スキャナーは、ニッチな機器から現代の歯科医院における主流のツールへと移行した。",
+            "etymology": "main（主要な・本流の）＋ stream（流れ）。",
+            "nuance": "時代の「主流の・一般的な」。ニッチ（niche）の対比語としてよく使われる。",
+            "synonyms": "popular は「人気がある」。mainstream は一部の専門家だけでなく業界全体の「主流・スタンダード」になった状態。"
+      },
+      {
+            "id": 78,
+            "target": "it's not as easy as just",
+            "meaning": "ただ〜するだけで済むほど簡単ではない",
+            "blankBefore": "Delegating call center operations ",
+            "blankAfter": " handing over a manual.",
+            "answerInContext": "is not as easy as just",
+            "phraseJa": "コールセンター業務の権限移譲は、ただマニュアルを渡すだけというほど簡単ではない。",
+            "etymology": "not as easy as（〜ほど簡単ではない）＋ just（ただ〜するだけ）。",
+            "nuance": "「単に〜するだけで済む話ではない」と、実務や判断の奥深さを冷静に伝える前置きチャンク。",
+            "synonyms": "it's difficult to は単に「難しい」。it's not as easy as just ~ は安易な解決策を否定し実務の奥深さを伝える。"
+      },
+      {
+            "id": 79,
+            "target": "overflow",
+            "meaning": "溢れ出る、容量オーバーになる",
+            "blankBefore": "Our main warehouse is nearly full, so we need to arrange ",
+            "blankAfter": " storage before the year-end rush.",
+            "phraseJa": "メイン倉庫がほぼ満杯なので、年末の繁忙期前に溢れた分を保管する追加スペースを手配する必要がある。",
+            "etymology": "over（越えて）＋ flow（流れる）。",
+            "nuance": "容量や限界を超えて「溢れ出る」。在庫・回線・受信トレイ・感情など幅広く使える。",
+            "synonyms": "excess は「過剰な・余剰の」。overflow はキャパシティの器から「溢れ出た分（電話・在庫・メールなど）」を生き生きと表す。"
+      },
+      {
+            "id": 80,
+            "target": "compact",
+            "meaning": "コンパクトな、場所を取らない",
+            "blankBefore": "Japanese dental clinics often have limited floor space, so ",
+            "blankAfter": " diagnostic equipment sells very well.",
+            "phraseJa": "日本の歯科医院は床面積が限られていることが多いため、コンパクトな診断機器は非常に売れ行きが良い。",
+            "etymology": "ラテン語 compactus（com-「共に」＋ pangere「押し固める」）。",
+            "nuance": "無駄なくギュッとまとまって「コンパクトな・場所を取らない」ポジティブな語。",
+            "synonyms": "small は単に「小さい」。compact は機能や中身が詰まったまま「省スペースで場所を取らない」という褒め言葉。"
+      },
+      {
+            "id": 81,
+            "target": "win over",
+            "meaning": "説得して味方につける、心をつかむ",
+            "blankBefore": "We ",
+            "blankAfter": " the skeptical overseas manufacturer by presenting clear sales projections for Japan.",
+            "answerInContext": "won over",
+            "phraseJa": "日本市場の明確な販売予測を提示することで、懐疑的だった海外メーカーを説得し味方につけることができた。",
+            "etymology": "win（勝ち取る）＋ over（こちら側へ）。",
+            "nuance": "懐疑的・反対だった相手を説得や誠意で「味方につける・心をつかむ」。",
+            "synonyms": "persuade は論理的に「説得する」。win over は最初は乗り気でなかった相手の「心を動かして味方に引き入れる」表現。"
+      },
+      {
+            "id": 82,
+            "target": "makeover",
+            "meaning": "大改造、全面リニューアル",
+            "blankBefore": "Our in-house e-commerce site is getting a complete ",
+            "blankAfter": " this quarter to speed up reordering.",
+            "phraseJa": "再注文を速くするため、今四半期に自社ECサイトを全面リニューアルする予定だ。",
+            "etymology": "句動詞 make over（作り直す）の名詞化。",
+            "nuance": "見た目やUI・ブランドなどを「見違えるように一新する・イメージチェンジ」。",
+            "synonyms": "update は部分的な「更新」。makeover は見た目や使い勝手を「見違えるほど全面的に一新する」イメージ。"
+      },
+      {
+            "id": 83,
+            "target": "radiography",
+            "meaning": "放射線撮影、X線撮影技術",
+            "blankBefore": "Digital dental ",
+            "blankAfter": " reduces radiation exposure while delivering much clearer diagnostic images.",
+            "phraseJa": "デジタル歯科X線撮影は、被ばく量を減らしつつ、はるかに鮮明な診断画像を提供する。",
+            "etymology": "ラテン語 radius（光線）＋ ギリシャ語 -graphia（描くこと・記録法）。",
+            "nuance": "X線などによる「放射線撮影・X線撮影技術」。医療・歯科機器の専門用語。",
+            "synonyms": "X-ray は日常会話でも使う「レントゲン・X線」。radiography は医療・歯科業界で撮影技術・システム全体を指す専門語。"
+      },
+      {
+            "id": 84,
+            "target": "in response",
+            "meaning": "〜に応える形で、対応として",
+            "blankBefore": "",
+            "blankAfter": " to growing clinic demand, we expanded our lineup of eco-friendly sterilization pouches.",
+            "phraseJa": "歯科医院からの需要の高まりに応える形で、環境に配慮した滅菌パウチのラインナップを拡充した。",
+            "etymology": "ラテン語 respondere（返答する）に由来する response。",
+            "nuance": "相手の問いかけや市場の変化など「先行する動きへの対応・返答として」。",
+            "synonyms": "because of は単なる理由。in response to は「要望・変化・声を受け止めて、それに応えるアクションとして」を表す。"
+      },
+      {
+            "id": 85,
+            "target": "pick up",
+            "meaning": "（趣味・語学などを）始める、身につける",
+            "blankBefore": "I recently ",
+            "blankAfter": " golf and started taking lessons before hitting the driving range.",
+            "answerInContext": "picked up",
+            "phraseJa": "最近ゴルフを始め、打ちっぱなしに行く前にレッスンを受け始めた。",
+            "etymology": "pick（つまみ上げる）＋ up（上へ）。",
+            "nuance": "趣味・語学・習慣などを「気軽に始める／実践の中で自然と身につける」。",
+            "synonyms": "take up は本格的に「趣味として始める」。pick up は「気軽に始める」と「実地で自然とスキルを身につける」両方に使える。"
+      },
+      {
+            "id": 86,
+            "target": "pour",
+            "meaning": "（時間・労力・資金を）注ぎ込む",
+            "blankBefore": "I’ve ",
+            "blankAfter": " a lot of time and energy into building a delegation system for our call center team.",
+            "answerInContext": "poured",
+            "phraseJa": "コールセンターチームの権限移譲の仕組みを作るために、多くの時間とエネルギーを注ぎ込んできた。",
+            "etymology": "中英語 pouren（液体を注ぐ・どっと流す）。",
+            "nuance": "時間・労力・資金・情熱などを「惜しみなく注ぎ込む」スケール感・熱量のある表現。",
+            "synonyms": "spend は時間やお金を「使う」。pour ~ into は液体をドッと注ぐように「惜しみなく情熱や労力を注ぎ込む」熱量がある。"
+      },
+      {
+            "id": 87,
+            "target": "show some patience",
+            "meaning": "少し辛抱強く待つ、忍耐を見せる",
+            "blankBefore": "Training new supervisors takes time, so we need to ",
+            "blankAfter": " while they build confidence.",
+            "phraseJa": "新しいスーパーバイザーの育成には時間がかかるため、彼らが自信をつけるまでは少し辛抱強く見守る必要がある。",
+            "etymology": "show（示す）＋ some ＋ patience（ラテン語 patientia＝耐えること・忍耐）。",
+            "nuance": "急かさず温かく見守る「少し辛抱強く待つ・忍耐を見せる」大人の表現。",
+            "synonyms": "be patient は「忍耐強くある」。show some patience は育成や交渉の場で「ここは焦らずに辛抱強さを見せる」大人の表現。"
+      },
+      {
+            "id": 88,
+            "target": "build up",
+            "meaning": "徐々に積み上げる、増強する",
+            "blankBefore": "I’m gradually ",
+            "blankAfter": " my gym sessions from once to twice a week to improve my stamina.",
+            "answerInContext": "building up",
+            "phraseJa": "体力を高めるため、ジムでのトレーニングを週1回から週2回へと徐々に増やしている。",
+            "etymology": "build（建てる・作る）＋ up（積み上げる）。",
+            "nuance": "体力・信頼・経験・在庫などを段階的に「積み上げる・増強する・蓄積する」。",
+            "synonyms": "increase は数値が「増える」。build up は土台から一歩ずつ「体力・信頼・在庫・習慣を積み上げて強化する」ニュアンス。"
+      },
+      {
+            "id": 89,
+            "target": "assume",
+            "meaning": "思い込む／（役職・責任を）引き受ける",
+            "blankBefore": "When I ",
+            "blankAfter": " the role of Call Center Manager in September, my first priority was mapping out workflows.",
+            "answerInContext": "assumed",
+            "phraseJa": "9月にコールセンターマネージャーの役職を引き受けたとき、私の最優先事項は業務フローを可視化することだった。",
+            "etymology": "ラテン語 assumere（ad-「〜へ」＋ sumere「取る・引き受ける」）。",
+            "nuance": "「（根拠が十分でないまま）〜と思い込む」と「（役職・責任を）引き受ける」の2大用法。",
+            "synonyms": "take on は仕事や課題を「引き受ける」。assume a role は公式な「役職・責任の座に就く」という引き締まったビジネス表現。"
+      },
+      {
+            "id": 90,
+            "target": "at some point",
+            "meaning": "いずれどこかの時点で、そのうち",
+            "blankBefore": "We’ll need to upgrade our warehouse management system ",
+            "blankAfter": " next year.",
+            "phraseJa": "来年のどこかの時点で倉庫管理システムをアップグレードする必要があるだろう。",
+            "etymology": "at ＋ some（ある）＋ point（時点）。",
+            "nuance": "正確な日時は未定だが「いずれどこかの時点で・そのうち」と柔軟に見通しを語る表現。",
+            "synonyms": "someday は漠然とした「いつか」。at some point は計画や時間軸の中で「いずれどこかのタイミングで」と現実的に指す。"
+      },
+      {
+            "id": 91,
+            "target": "overnight",
+            "meaning": "一夜にして／一晩で、翌日配送の",
+            "blankBefore": "True language fluency doesn’t happen ",
+            "blankAfter": "; it’s the result of consistent daily practice.",
+            "phraseJa": "本当の意味での語学の流暢さは一夜にして身につくものではなく、毎日の継続的な練習の賜物だ。",
+            "etymology": "over（夜を越えて）＋ night（夜）。",
+            "nuance": "「一晩で・翌日配送の」と、変化の速さを表す「一夜にして」の両方で頻出。",
+            "synonyms": "suddenly は「突然に」。overnight は「一晩寝て起きたら変わっているほど一瞬・一夜にして」という比喩的な速さを表す。"
+      },
+      {
+            "id": 92,
+            "target": "a nine-to-five job",
+            "meaning": "定時勤務の仕事、一般的な会社員生活",
+            "blankBefore": "Even with a demanding ",
+            "blankAfter": ", carving out thirty minutes each morning for study keeps me grounded.",
+            "phraseJa": "忙しいフルタイムの仕事があっても、毎朝30分を学習に充てることで自分の軸を保てている。",
+            "etymology": "9時（nine）から5時（five）までの定時勤務時間に由来。",
+            "nuance": "決まった時間帯で働く「一般的な会社員の仕事・定時勤務の仕事」。",
+            "synonyms": "full-time job は雇用形態としての「正社員・フルタイム」。nine-to-five job は「平日の日中に働く一般的な会社員生活」のニュアンス。"
+      },
+      {
+            "id": 93,
+            "target": "far from alone",
+            "meaning": "決して1人ではない、他にも大勢いる",
+            "blankBefore": "If you find balancing management responsibilities with family life challenging, you’re ",
+            "blankAfter": ".",
+            "phraseJa": "管理職の責任と家庭生活の両立が難しいと感じているなら、そう思っているのは決してあなただけではない。",
+            "etymology": "far from（〜からはほど遠い）＋ alone（孤立した）。",
+            "nuance": "「1人どころか同じ状況の人がたくさんいる」と共感や安心感を与える洗練された表現。",
+            "synonyms": "not alone は「1人ではない」。far from alone にすると「1人どころか他にも同じ仲間が大勢いる」と強く励ます表現になる。"
+      },
+      {
+            "id": 94,
+            "target": "rosy",
+            "meaning": "バラ色の、明るい、楽観的な",
+            "blankBefore": "While the overall outlook for the dental market is ",
+            "blankAfter": ", rising import costs remain a concern.",
+            "phraseJa": "歯科市場全体の見通しは明るいものの、輸入コストの上昇は依然として懸念材料だ。",
+            "etymology": "rose（バラ）＋ -y。",
+            "nuance": "見通しや未来が「バラ色の・明るい・楽観的な」（やや楽観的すぎるニュアンスを含むことも）。",
+            "synonyms": "bright / promising は客観的に「明るい・前途有望な」。rosy は「バラ色の・楽観的な（やや楽観視しすぎも含む）」響き。"
+      },
+      {
+            "id": 95,
+            "target": "upsides",
+            "meaning": "プラスの側面、メリット、上振れ余地",
+            "blankBefore": "One of the biggest ",
+            "blankAfter": " of automating order entry is that operators can focus on complex inquiries.",
+            "phraseJa": "受注入力を自動化する最大のメリットの1つは、オペレーターが複雑な問い合わせに集中できることだ。",
+            "etymology": "up（上向き・プラス）＋ side（側面）。",
+            "nuance": "現在の利点だけでなく、将来的な伸びしろを含む「プラスの側面・メリット」。",
+            "synonyms": "pros / advantages は一般的な「長所・利点」。upside はリスクやコスト（downside）と対比した「プラス面・上振れ余地」。"
+      },
+      {
+            "id": 96,
+            "target": "for some time",
+            "meaning": "しばらくの間、かなり前から",
+            "blankBefore": "We have been exploring direct OEM partnerships in Europe ",
+            "blankAfter": " ahead of the Cologne show.",
+            "phraseJa": "ケルン見本市を見据えて、私たちはかなり前から欧州での直接OEM提携を模索してきた。",
+            "etymology": "for ＋ some（かなりの・ある程度の）＋ time。",
+            "nuance": "「しばらくの間・ここしばらくずっと」というまとまった時間の幅を自然に示す。",
+            "synonyms": "for a while は「少しの間」。for some time は「ここしばらく・かなりの期間ずっと」というまとまった長さがある。"
+      },
+      {
+            "id": 97,
+            "target": "extracurricular",
+            "meaning": "課外活動の、本業以外の自主的な",
+            "blankBefore": "Studying geopolitics and golf feels like my personal ",
+            "blankAfter": " curriculum outside of work.",
+            "phraseJa": "地政学やゴルフを学ぶことは、仕事以外の自分だけの課外カリキュラムのように感じられる。",
+            "etymology": "extra-（外側・範囲外）＋ curricular（教育課程・カリキュラム）。",
+            "nuance": "本来のカリキュラムや本業の外にある「課外活動の・自主的な学びや活動」。",
+            "synonyms": "hobby は単なる「趣味」。extracurricular は本業や正規課程の外で行う「自主的な学び・課外活動」という知的な響き。"
+      },
+      {
+            "id": 98,
+            "target": "in play",
+            "meaning": "有効に働いている、検討の土俵に乗っている",
+            "blankBefore": "Direct OEM sourcing in Europe is definitely ",
+            "blankAfter": " as we prepare for next year’s trade show.",
+            "phraseJa": "来年の見本市に向けた準備を進める中で、欧州での直接OEM調達は間違いなく検討の選択肢に入っている。",
+            "etymology": "in ＋ play（試合・動き）。スポーツでボールが生きている状態から転用。",
+            "nuance": "選択肢・要因・案件などが「有効に働いている・検討の土俵に乗っている」。",
+            "synonyms": "available は単に「利用可能」。in play は交渉や戦略のテーブル上で「今まさに選択肢として生きている・動いている」状態。"
+      },
+      {
+            "id": 99,
+            "target": "dictate",
+            "meaning": "指示する、左右する、決定づける",
+            "blankBefore": "Strict regulatory standards ",
+            "blankAfter": " how every medical device must be labeled and documented.",
+            "phraseJa": "厳格な薬事基準によって、すべての医療機器のラベル表示や書類作成の方法が厳密に規定されている。",
+            "etymology": "ラテン語 dictare（dicere「言う」の反復形＝口述する・指図する）。",
+            "nuance": "強い力やルール・状況が「指示する・左右する・決定づける」。",
+            "synonyms": "decide は人が「決定する」。dictate はルール・市場・予算などの強い要因がやり方を「否応なく規定する・左右する」。"
+      },
+      {
+            "id": 100,
+            "target": "feel alert",
+            "meaning": "頭が冴えている、意識がはっきりしている",
+            "blankBefore": "Taking an 8,000-step walk in the morning helps me ",
+            "blankAfter": " before diving into supplier negotiations.",
+            "phraseJa": "朝に8,000歩ウォーキングすることで、サプライヤーとの交渉に取りかかる前に頭がシャキッと冴えた状態になる。",
+            "etymology": "イタリア語 all'erta（見張り台に立って警戒せよ）に由来する alert。",
+            "nuance": "眠気がなく思考や感覚が冴えて「頭がシャキッとしている・意識がはっきりしている」。",
+            "synonyms": "feel awake は単に「目が覚めている」。feel alert は眠気がまったくなく、集中力や反応が「シャキッと冴えわたっている」状態。"
+      },
+      {
+            "id": 101,
+            "target": "unacceptable",
+            "meaning": "受け入れられない、容認できない",
+            "blankBefore": "A defect rate above 2% is completely ",
+            "blankAfter": " for sterile dental consumables.",
+            "phraseJa": "滅菌済みの歯科用消耗品において2%を超える不良率は到底容認できない。",
+            "etymology": "un-（否定）＋ accept（受け取る）＋ -able。",
+            "nuance": "基準や契約・倫理に照らして「到底受け入れられない・容認できない」と毅然と線引きする語。",
+            "synonyms": "bad / poor は単に「悪い・質が低い」。unacceptable は品質や契約基準に照らして「決して容認できない」と毅然と線引きする。"
+      },
+      {
+            "id": 102,
+            "target": "considerate",
+            "meaning": "思いやりのある、気配りができる",
+            "blankBefore": "Our senior call center operators are remarkably ",
+            "blankAfter": " of anxious patients calling on behalf of clinics.",
+            "phraseJa": "当社のベテランオペレーターたちは、医院を代表して電話をかけてくる不安な担当者にも驚くほど気配りが行き届いている。",
+            "etymology": "ラテン語 considerare（星をじっくり観察する・熟考する）＋ -ate。",
+            "nuance": "相手の立場や気持ちを思いやって「気配りができる・配慮のある」。considerable と混同注意。",
+            "synonyms": "kind は全般的に「親切な」。considerate は相手の立場や気持ちを先回りして想像し「気配りができる」知的な優しさ。"
+      },
+      {
+            "id": 103,
+            "target": "considerable",
+            "meaning": "かなりの、相当な（量・規模）",
+            "blankBefore": "Automating order processing saved our call center a ",
+            "blankAfter": " amount of time.",
+            "phraseJa": "受注処理を自動化したことで、コールセンターはかなりの時間を節約できた。",
+            "etymology": "consider ＋ -able（考慮に値する）。",
+            "nuance": "量・金額・時間・労力などが無視できないほど「かなりの・相当な」。",
+            "synonyms": "a lot of は口語的な「たくさんの」。considerable は時間・コスト・労力などが「無視できないほど相当な規模だ」と表す。"
+      },
+      {
+            "id": 104,
+            "target": "merit",
+            "meaning": "本質的な価値、功績、一理ある点",
+            "blankBefore": "There is definitely ",
+            "blankAfter": " in testing a small batch from the new supplier before signing an annual contract.",
+            "phraseJa": "年間契約を結ぶ前に、その新規サプライヤーから小ロットで試験調達してみることには確かに価値がある。",
+            "etymology": "ラテン語 meritum（功績・報酬・価値、mereri「値する」に由来）。",
+            "nuance": "努力や実力・品質に基づく「本質的な価値・功績・一理ある点」。",
+            "synonyms": "advantage は他と比べた「利点」。merit はその提案や方法自体が持つ「本質的な価値・一理ある良さ」を指す。"
+      },
+      {
+            "id": 105,
+            "target": "based on merit",
+            "meaning": "実力・成果・本質的価値に基づいて",
+            "blankBefore": "In our call center, promotions to team leader are decided strictly ",
+            "blankAfter": ", not seniority.",
+            "phraseJa": "当社のコールセンターでは、チームリーダーへの昇格は年功序列ではなく、厳密に実力と成果に基づいて決定される。",
+            "etymology": "based on（〜に基づいて）＋ merit（実力・本質的価値）。",
+            "nuance": "年功や情実・先入観ではなく「純粋な実力・成果・内容の良さに基づいて」公平に判断すること。",
+            "synonyms": "based on seniority は「年功序列で」。based on merit は肩書きや年数ではなく「純粋な実力・成果・中身に基づいて」評価すること。"
+      },
+      {
+            "id": 106,
+            "target": "merit attention",
+            "meaning": "注目・検討に値する",
+            "blankBefore": "Rising shipping lead times from overseas suppliers ",
+            "blankAfter": " ahead of our peak season.",
+            "phraseJa": "繁忙期を前に、海外サプライヤーからの輸送リードタイムの長期化は細心の注意を払うに値する問題だ。",
+            "etymology": "merit（価値がある）＋ attention（注意）。",
+            "nuance": "重要性や影響ゆえに「注目・検討・対応するに値する」と冷静に伝える表現。",
+            "synonyms": "need attention は単に「注意が必要」。merit attention はその課題の重要性ゆえに「しっかり目を向けて検討する価値がある」響き。"
+      },
+      {
+            "id": 107,
+            "target": "appeal",
+            "meaning": "魅力を訴える、心に響く／訴えかける",
+            "blankBefore": "Compact, quiet dental equipment really ",
+            "blankAfter": " to clinics operating in tight urban spaces.",
+            "answerInContext": "appeals",
+            "phraseJa": "コンパクトで静音性の高い歯科機器は、限られた都市部のスペースで運営する医院に強く響く。",
+            "etymology": "ラテン語 appellare（呼びかける・訴える）。",
+            "nuance": "ニーズや価値観に「魅力を訴える・心に響く」ほか、「助けや道理に訴えかける」意味もある。",
+            "synonyms": "attract は人を「惹きつける」。appeal to は相手のニーズや価値観に「グッと心に響く・魅力を訴える」。"
+      },
+      {
+            "id": 108,
+            "target": "appealing",
+            "meaning": "魅力的な、心惹かれる",
+            "blankBefore": "Bundling high-turnover consumables with next-day delivery makes our offer much more ",
+            "blankAfter": ".",
+            "phraseJa": "回転率の高い消耗品に翌日配送をセットにすることで、当社の提案がはるかに魅力的になる。",
+            "etymology": "appeal ＋ -ing。",
+            "nuance": "相手の好みや条件に「魅力的な・心惹かれる・そそられる」。sound appealing で「いいね！」にもなる。",
+            "synonyms": "attractive は外見や条件が「魅力的な」。appealing は提案やアイデアが相手の興味やニーズに「魅力的に映る・心惹かれる」。"
+      },
+      {
+            "id": 109,
+            "target": "respectful",
+            "meaning": "敬意を表す、礼儀正しい",
+            "blankBefore": "Always be ",
+            "blankAfter": " of cultural differences and local business customs when visiting overseas suppliers.",
+            "phraseJa": "海外サプライヤーを訪問する際は、文化の違いや現地の商習慣に対して常に敬意を払うようにしよう。",
+            "etymology": "respect（敬意・振り返って見ること）＋ -ful。",
+            "nuance": "相手に対して敬意や礼儀を持って接する「敬意を表す・礼儀正しい・尊重する」。",
+            "synonyms": "polite はマナーとして「礼儀正しい」。respectful は相手の文化・立場・意見に対して心から「敬意を払って尊重する」姿勢。"
+      },
+      {
+            "id": 110,
+            "target": "respective",
+            "meaning": "それぞれの、各自の",
+            "blankBefore": "Purchasing and call center staff have their own ",
+            "blankAfter": " workflows, yet they need tight coordination.",
+            "phraseJa": "購買とコールセンターのスタッフにはそれぞれの業務フローがあるが、緊密な連携が必要だ。",
+            "etymology": "ラテン語 respectivus（関係づける・個別に向けられた）。",
+            "nuance": "複数の対象それぞれに属する「それぞれの・各自の」。必ず複数名詞の前に置く。",
+            "synonyms": "each は単数名詞の前に置く「それぞれの」。respective は複数名詞の前に置き、各グループに固有に属する「各自の」を表す。"
+      },
+      {
+            "id": 111,
+            "target": "tremendous",
+            "meaning": "ものすごい、莫大な、途方もない",
+            "blankBefore": "Rebuilding a call center delegation system takes ",
+            "blankAfter": " effort upfront, but it pays off over time.",
+            "phraseJa": "コールセンターの権限移譲の仕組みを再構築するには最初に大変な労力がかかるが、やがて大きな成果につながる。",
+            "etymology": "ラテン語 tremendus（tremere「震える」に由来）。",
+            "nuance": "規模・労力・効果などが「ものすごい・莫大な・途方もない」と強く強調する表現。",
+            "synonyms": "huge は大きさや量が「巨大な」。tremendous は労力・成果・インパクトが「驚くほどものすごい」と感情を込めて強調する。"
+      },
+      {
+            "id": 112,
+            "target": "figure out",
+            "meaning": "突き止める、解決策を見つけ出す",
+            "blankBefore": "We need to ",
+            "blankAfter": " why order processing slows down during afternoon peaks.",
+            "phraseJa": "午後のピーク時間帯になぜ受注処理が遅くなるのか、原因を突き止める必要がある。",
+            "etymology": "figure（形・計算）＋ out（導き出す）。",
+            "nuance": "考えたり調べたりして原因・方法・意味を「突き止める・見つけ出す・理解する」万能句動詞。",
+            "synonyms": "find out は情報を「知って見つける」。figure out は頭を使ったり分析したりして原因や解決策を「突き止める・解明する」。"
+      },
+      {
+            "id": 113,
+            "target": "last but not least",
+            "meaning": "最後になりましたが、それと同じくらい重要なことに",
+            "blankBefore": "",
+            "blankAfter": ", thank you to everyone in the call center for keeping customer satisfaction high.",
+            "phraseJa": "最後になりましたが、今月も高い顧客満足度を維持してくれたコールセンターの皆さん、本当にありがとうございます。",
+            "etymology": "last（最後）＋ but ＋ not least（最も少なくない＝軽視できない）。",
+            "nuance": "「最後になりましたが、それと同じくらい重要なことに」と敬意や重みを込めて締めくくる定番。",
+            "synonyms": "finally は単なる順序の「最後に」。last but not least は「順番は最後でも重要度はまったく劣らない」と敬意を込める表現。"
+      },
+      {
+            "id": 114,
+            "target": "the last thing I want to do",
+            "meaning": "一番やりたくないこと、真っ先に避けたいこと",
+            "blankBefore": "",
+            "blankAfter": " is deal with an out-of-stock crisis right before a major campaign.",
+            "phraseJa": "大型キャンペーンの直前に欠品危機に対応することなんて、一番やりたくないことだ。",
+            "etymology": "一番最後＝真っ先に避けたいこと（the last thing I want to do）。",
+            "nuance": "「一番やりたくないこと・絶対に避けたいこと」という強い嫌悪感や危機感を自然に伝える。",
+            "synonyms": "I don't want to は単なる「したくない」。the last thing I want to do は「他の何よりも一番避けたい」という強い拒絶を表す。"
+      },
+      {
+            "id": 115,
+            "target": "impacted wisdom teeth",
+            "meaning": "埋伏親知らず、埋伏智歯",
+            "blankBefore": "Surgical instruments designed for extracting ",
+            "blankAfter": " are a steady category in dental supply.",
+            "phraseJa": "埋伏智歯の抜歯用に設計された外科用器具は、歯科サプライにおける安定したカテゴリーだ。",
+            "etymology": "impacted（押し込まれた・埋伏した）＋ wisdom teeth（親知らず）。",
+            "nuance": "歯茎や骨の中に埋まって正常に生えていない「埋伏親知らず・埋伏智歯」の歯科表現。",
+            "synonyms": "wisdom teeth は一般的な「親知らず」。impacted をつけると歯茎や骨に埋まって抜歯が難しい「埋伏智歯」という歯科専門用語になる。"
+      },
+      {
+            "id": 116,
+            "target": "on a scale of",
+            "meaning": "〜段階評価で、〜の尺度で",
+            "blankBefore": "",
+            "blankAfter": " one to ten, how confident do our supervisors feel handling escalations independently?",
+            "phraseJa": "1から10までの段階で、スーパーバイザーたちはエスカレーション対応を独力でこなすことにどのくらい自信を持っていますか？",
+            "etymology": "on ＋ a scale（ラテン語 scala＝はしご・目盛り）＋ of。",
+            "nuance": "「〜段階評価で・〜の尺度で」と評価基準の物差しを提示するときの定番。",
+            "synonyms": "out of ten は「10点満点中」。on a scale of 1 to 10 は「1から10までの段階評価・目盛りで」と度合いを尋ねる定番。"
+      },
+      {
+            "id": 117,
+            "target": "appreciate",
+            "meaning": "高く評価する、真価を認める／感謝する",
+            "blankBefore": "I really ",
+            "blankAfter": " your thorough analysis of the overseas supplier’s quality audit report.",
+            "phraseJa": "海外サプライヤーの品質監査レポートに関するあなたの徹底的な分析を高く評価しています。",
+            "etymology": "ラテン語 adpretiare（適正な価値を認める・値踏みする）。",
+            "nuance": "「感謝する」だけでなく、提案・努力・品質などの価値を「高く評価する・真価を認める」意味でも頻出。",
+            "synonyms": "thank は相手に「ありがとうと言う」。appreciate は事柄や努力の「真価を認めて高く評価する・深く感謝する」ビジネス語。"
+      },
+      {
+            "id": 118,
+            "target": "get up off",
+            "meaning": "〜から起き上がる、〜から立ち上がる",
+            "blankBefore": "I finally ",
+            "blankAfter": " my chair and stretched after two hours of handling supplier calls.",
+            "answerInContext": "got up off",
+            "phraseJa": "サプライヤーとの電話対応を2時間続けたあと、ようやく椅子から立ち上がって伸びをした。",
+            "etymology": "get up（起き上がる・立ち上がる）＋ off（くっついていた面から離れて）。",
+            "nuance": "ベッド・ソファ・椅子など休んでいた場所から腰を上げて動き出す生活感のある表現。",
+            "synonyms": "stand up / get up は単に立つ動作そのもの。off をつけることで特定の座面や床から離れる情景が明確になる。"
+      },
+      {
+            "id": 119,
+            "target": "be linked with",
+            "meaning": "〜と結びついている、〜と連動している",
+            "blankBefore": "Our purchasing schedules ",
+            "blankAfter": " seasonal demand from dental clinics.",
+            "answerInContext": "are linked with",
+            "phraseJa": "当社の購買スケジュールは、歯科医院からの季節ごとの需要と連動している。",
+            "etymology": "link（鎖の輪・つなぐ）＋ with（〜と）。",
+            "nuance": "偶然ではなく、因果関係や仕組みの上で2つの事柄がしっかり結びついている状態を表す。",
+            "synonyms": "be related to は広い関係性全般。be linked with は鎖でつながるように直接的・構造的に連動する響きが強い。"
+      },
+      {
+            "id": 120,
+            "target": "keystroke",
+            "meaning": "キー入力、打鍵、キーを1回押すこと",
+            "blankBefore": "This new ordering tool saves our call center operators dozens of ",
+            "blankAfter": " per order.",
+            "answerInContext": "keystrokes",
+            "phraseJa": "この新しい受注ツールのおかげで、コールセンターのオペレーターは1件の注文あたり何十回ものキー入力を減らせる。",
+            "etymology": "key（キーボードのキー）＋ stroke（一打ち・1回の動作）。",
+            "nuance": "タイピングの打鍵数やショートカット操作1回ごとの単位を表す数えられる名詞。",
+            "synonyms": "typing は入力行為全体。keystroke はキーを1回押す物理的な動作そのものに焦点がある。"
+      },
+      {
+            "id": 121,
+            "target": "government panel",
+            "meaning": "政府の検討委員会、有識者会議",
+            "blankBefore": "Our company is tracking recommendations from a ",
+            "blankAfter": " on medical supply chain resilience.",
+            "phraseJa": "当社は、医療サプライチェーンの強靭化に関する政府の有識者会議の提言を注視している。",
+            "etymology": "government（政府）＋ panel（特定の議題のために招集された専門家団・委員団）。",
+            "nuance": "政策や課題について議論・提言を行うために政府が集めた少人数の専門家グループを指す。",
+            "synonyms": "government committee は政府内の委員会全般。panel は外部の有識者や専門家を集めた検討会のニュアンスが強い。"
+      },
+      {
+            "id": 122,
+            "target": "Earth observation",
+            "meaning": "地球観測、衛星などによる地球監視",
+            "blankBefore": "",
+            "blankAfter": " data helps logistics companies anticipate severe weather disruptions.",
+            "phraseJa": "地球観測データは、物流会社が悪天候による輸送の乱れを予測するのに役立つ。",
+            "etymology": "Earth（地球）＋ observation（注意深く見守ること・観測）。",
+            "nuance": "人工衛星やセンサーで地球の気象・災害・環境変化を継続的に監視してデータを集める分野。",
+            "synonyms": "weather forecasting は天気予報限定。Earth observation は災害監視や環境・地形変化まで幅広く含む。"
+      },
+      {
+            "id": 123,
+            "target": "point to",
+            "meaning": "〜を指し示す、〜の兆候・根拠となる",
+            "blankBefore": "Recent order trends ",
+            "blankAfter": " a steady recovery in demand from dental clinics.",
+            "phraseJa": "最近の受注傾向は、歯科医院からの需要が着実に回復していることを示している。",
+            "etymology": "point（指をさす・向ける）＋ to（〜の方向へ）。",
+            "nuance": "データや状況が「結論や原因はここにある」と方向性を浮かび上がらせている分析表現。",
+            "synonyms": "indicate は客観的に示す標準語。point to は複数の事実がひとつの結論を指し示すニュアンスが際立つ。"
+      },
+      {
+            "id": 124,
+            "target": "cancel out",
+            "meaning": "〜を相殺する、帳消しにする",
+            "blankBefore": "Higher overseas shipping fees ",
+            "blankAfter": " the cost savings we gained from bulk purchasing.",
+            "answerInContext": "canceled out",
+            "phraseJa": "海外輸送費の上昇が、一括仕入れで得たコスト削減分を相殺してしまった。",
+            "etymology": "cancel（取り消す・バツをつける）＋ out（完全に消えるまで）。",
+            "nuance": "プラスとマイナスの力が打ち消し合って結果がゼロ（帳消し）になる直感的な表現。",
+            "synonyms": "offset は会計・ビジネスで損失を埋め合わせる硬めの語。cancel out は日常から業務まで幅広く使える。"
+      },
+      {
+            "id": 125,
+            "target": "costs for raw material and labor",
+            "meaning": "原材料費と人件費",
+            "blankBefore": "Our overseas OEM suppliers requested a price revision due to rising ",
+            "blankAfter": ".",
+            "phraseJa": "海外のOEMサプライヤーから、原材料費と人件費の高騰を理由に価格改定を求められた。",
+            "etymology": "costs（費用）＋ raw material（加工前の原材料）＋ labor（労働力・人件費）。",
+            "nuance": "ものづくりや仕入れ価格の上昇理由を説明する際に欠かせない2大原価コストのセット。",
+            "synonyms": "production costs は光熱費や設備費も含む製造原価全体。こちらはモノの元手と人手に絞った内訳表現。"
+      },
+      {
+            "id": 126,
+            "target": "unfair price hike",
+            "meaning": "不当な値上げ、便乗値上げ",
+            "blankBefore": "Regulators are monitoring the market closely to prevent ",
+            "blankAfter": " during supply shortages.",
+            "answerInContext": "unfair price hikes",
+            "phraseJa": "供給不足のさなかに便乗値上げが起きないよう、規制当局は市場を厳しく監視している。",
+            "etymology": "unfair（不公正な）＋ price（価格）＋ hike（山登りのように急激に引き上げること）。",
+            "nuance": "正当なコスト増に見合わない急激で不公正な値上げに対する批判的なトーンを含む。",
+            "synonyms": "price increase は中立的な値上げ。price gouging は災害時などの悪質なぼったくり価格つり上げを指す。"
+      },
+      {
+            "id": 127,
+            "target": "mean to do",
+            "meaning": "〜するつもりだった",
+            "blankBefore": "I ",
+            "blankAfter": " wake up at 5:00 a.m., but I didn't notice my alarm and woke up at 6:00.",
+            "answerInContext": "meant to",
+            "phraseJa": "朝5時に起きるつもりだったが、アラームに気が付かずに6時に起きた。",
+            "etymology": "古英語 mænan（意図する・心に抱く）。",
+            "nuance": "過去形で「〜するつもりだった（が実際はできなかった）」と予定変更やうっかりを伝える定番。",
+            "synonyms": "plan to do は具体的な段取りを含む計画。mean to do は気持ちや意図としてそうするつもりだったニュアンス。"
+      },
+      {
+            "id": 128,
+            "target": "jump in",
+            "meaning": "サッと加わる、助っ人に入る",
+            "blankBefore": "Even though I wasn't on the shift, I had to ",
+            "blankAfter": " and answer the overflow calls several times.",
+            "phraseJa": "シフトに入っていなかったが、何度かサッと加わって溢れた電話を取ることになった。",
+            "etymology": "jump（跳び込む）＋ in（現場や輪の中へ）。",
+            "nuance": "電話が鳴り止まないときや忙しい現場に、担当外から即座に飛び込んで手を貸す躍動感。",
+            "synonyms": "help out は広く手伝うこと。jump in は進行中の忙しい現場へスピーディに飛び込むニュアンス。"
+      },
+      {
+            "id": 129,
+            "target": "customer database",
+            "meaning": "顧客名簿、顧客データベース",
+            "blankBefore": "We are currently organizing our ",
+            "blankAfter": ", and the remaining workload is huge.",
+            "phraseJa": "現在、顧客名簿の整理を行っているが、残りの作業量が膨大だ。",
+            "etymology": "customer（顧客）＋ data（情報）＋ base（蓄積の基地）。",
+            "nuance": "連絡先・注文履歴・属性などを整理・管理するシステムやExcel上の顧客リスト全般。",
+            "synonyms": "customer list は単なる一覧表。履歴や属性を整理して管理するニュアンスなら customer database が自然。"
+      },
+      {
+            "id": 130,
+            "target": "earn some extra money",
+            "meaning": "副収入を得る、プラスアルファで稼ぐ",
+            "blankBefore": "An employee from another department wanted to ",
+            "blankAfter": " by working from home.",
+            "phraseJa": "他部署の社員が、自宅で作業をして少しプラスアルファの収入を稼ぎたいと言った。",
+            "etymology": "earn（労働の対価として稼ぐ）＋ extra（追加の）＋ money。",
+            "nuance": "通常の給与に加えて、作業や残業の対価として追加で稼ぐ誠実なニュアンス。",
+            "synonyms": "make money は広く稼ぐ・儲ける口語。earn を使うと労働の対価として着実に稼ぐ響きになる。"
+      },
+      {
+            "id": 131,
+            "target": "help out with",
+            "meaning": "〜の作業を手伝う",
+            "blankBefore": "They agreed to ",
+            "blankAfter": " the data cleanup task from home.",
+            "phraseJa": "彼らは自宅からそのデータ整理の作業を手伝ってくれることになった。",
+            "etymology": "help（助ける）＋ out（負担から外へ逃がす）＋ with（〜に関して）。",
+            "nuance": "忙しい相手や部署の負担を軽くするために手を差し伸べる、温かみのある日常・社内表現。",
+            "synonyms": "assist with はフォーマルな補佐。社内の同僚同士や日常では help out with が自然。"
+      },
+      {
+            "id": 132,
+            "target": "have a full grasp of",
+            "meaning": "〜を完全に把握している",
+            "blankBefore": "My subordinate doesn't ",
+            "blankAfter": " how much work is left for our department.",
+            "phraseJa": "自部署で行うべき作業がどのくらい残っているのか、部下がまだ完全に把握しきれていない。",
+            "etymology": "grasp（手でしっかり握りしめる・掴む）。",
+            "nuance": "全体像や工数・ボリュームを手のひらで掴むようにしっかり掌握・把握している実務的な感覚。",
+            "synonyms": "understand は意味や仕組みの理解。have a grasp of は全体の分量や状況を掌握しているニュアンス。"
+      },
+      {
+            "id": 133,
+            "target": "hours' worth of tasks",
+            "meaning": "何時間分もの作業",
+            "blankBefore": "We need to calculate how many ",
+            "blankAfter": " remain for our team this week.",
+            "phraseJa": "今週、チームに何時間分の作業が残っているのかを計算する必要がある。",
+            "etymology": "hours（時間）＋ worth（〜に相当する価値・分量）＋ of tasks。",
+            "nuance": "作業ボリュームを「〜時間分」と工数ベースで数量化して捉えるビジネス表現。",
+            "synonyms": "tasks that take hours より「〜時間分のボリューム」とスッキリ工数を表現できる。"
+      },
+      {
+            "id": 134,
+            "target": "put everything together",
+            "meaning": "すべてをまとめる、全体像を整理する",
+            "blankBefore": "We are starting by ",
+            "blankAfter": " first so everyone can see the whole schedule.",
+            "answerInContext": "putting everything together",
+            "phraseJa": "全員が全体スケジュールを見られるよう、まずはすべてをまとめることからスタートだ。",
+            "etymology": "put（置く）＋ everything（すべて）＋ together（1か所に集めて）。",
+            "nuance": "バラバラに散らばっている情報や残タスクを漏らさず1つに集約・整理する実務の段取り。",
+            "synonyms": "summarize は要点を短く要約すること。put everything together は散在する要素を漏らさず集約する。"
+      },
+      {
+            "id": 135,
+            "target": "make it to",
+            "meaning": "なんとか行く、たどり着く",
+            "blankBefore": "Even though I woke up at 4:50, I'm glad I could ",
+            "blankAfter": " the gym today.",
+            "phraseJa": "4時50分ごろの起床になってしまったが、今日ジムに行くことができて良かった。",
+            "etymology": "make it（目標を達成する・到着する）＋ to（到達点）。",
+            "nuance": "忙しいスケジュールやハプニングの中でも「無事に行けた・間に合った」という達成感を含む。",
+            "synonyms": "go to は単なる移動の事実。make it to は時間やハードルを乗り越えて行けた手応えを表す。"
+      },
+      {
+            "id": 136,
+            "target": "back-to-back",
+            "meaning": "連続の、立て続けの",
+            "blankBefore": "Today was packed with ",
+            "blankAfter": " meetings from morning until evening.",
+            "phraseJa": "今日は朝から晩まで立て続けの打ち合わせばかりだった。",
+            "etymology": "back（背中）＋ to ＋ back（背中同士がくっつくほど隙間がない様子）。",
+            "nuance": "休憩や空き時間がほとんどないほど、予定や会議が隙間なく連続している状態を表す。",
+            "synonyms": "continuous は途切れなく続く硬めの形容詞。予定や会議の連続には back-to-back が圧倒的に自然。"
+      },
+      {
+            "id": 137,
+            "target": "system outage",
+            "meaning": "システム障害、システム停止",
+            "blankBefore": "We reviewed our internal response to the recent ",
+            "blankAfter": " during today's meeting.",
+            "phraseJa": "今日の会議で、先日起きたシステム障害についての社内対応を振り返った。",
+            "etymology": "out（外へ・停止して）＋ -age（状態・期間）。",
+            "nuance": "サーバーや通信、業務システムが一時的に停止・利用不能になるトラブル全般を指す標準語。",
+            "synonyms": "system crash はプログラムの異常終了。outage はサービスやインフラが止まった障害事象全体を指す。"
+      },
+      {
+            "id": 138,
+            "target": "faultless",
+            "meaning": "文句のつけようがない、非の打ちどころがない",
+            "blankBefore": "Everyone concluded that our team's handling of the incident was completely ",
+            "blankAfter": ".",
+            "phraseJa": "今回のトラブルに対するチームの対応は、まったく文句のつけようがないという結論になった。",
+            "etymology": "fault（欠点・過失）＋ -less（〜がない）。",
+            "nuance": "ミスや手落ちが一つも見当たらず、批判する余地がまったくないという高い評価を表す。",
+            "synonyms": "perfect は広く完璧なこと。faultless は検証の結果「過失や手落ちが一切ない」と評価する響きが強い。"
+      },
+      {
+            "id": 139,
+            "target": "crucial",
+            "meaning": "極めて重要な、決定的な",
+            "blankBefore": "The incident reminded me how ",
+            "blankAfter": " our IT specialist is to daily operations.",
+            "phraseJa": "今回の件で、日々の業務にとってシステム担当がいかに極めて重要かを再認識した。",
+            "etymology": "ラテン語 crux（十字路・分岐点）。",
+            "nuance": "そこが欠けると全体が立ち行かなくなるほど「死活的に重要・成否を分ける」という強い重み。",
+            "synonyms": "important は一般的な重要性。crucial はそれがなければ立ち行かない決定的な重要性を示す。"
+      },
+      {
+            "id": 140,
+            "target": "carve out time",
+            "meaning": "時間を捻出する、切り開いて確保する",
+            "blankBefore": "I have the intention to study IT fundamentals, but I haven't been able to ",
+            "blankAfter": " for it.",
+            "phraseJa": "ITの基礎を勉強しようという意識はあるが、そのための時間をしっかり捻出できていない。",
+            "etymology": "carve（ノミで削り出す）＋ out（スペースを作り出す）。",
+            "nuance": "ぎっしり詰まった予定を削ってでも、意識的に自分の時間枠を切り出す前向きな努力。",
+            "synonyms": "find time は空き時間を見つけること。carve out time は意図的に枠を削り出して確保する意志が強い。"
+      },
+      {
+            "id": 141,
+            "target": "put ~ on hold",
+            "meaning": "〜を一時停止する、保留にする",
+            "blankBefore": "Although our company has ",
+            "blankAfter": " part-time hiring for years, we decided to reconsider it.",
+            "answerInContext": "put",
+            "phraseJa": "パート採用は会社として長年ストップしているが、再検討することになった。",
+            "etymology": "put（置く）＋ on hold（保留・待機の状態に）。",
+            "nuance": "完全な中止ではなく、再開の余地を残して一時凍結・停止している状態を表す実務表現。",
+            "synonyms": "cancel は完全中止。put ~ on hold は状況が変われば再開できる一時保留・凍結のニュアンス。"
+      },
+      {
+            "id": 142,
+            "target": "eliminate potential risks",
+            "meaning": "潜在的なリスクを排除する",
+            "blankBefore": "We plan to consult a labor specialist to ",
+            "blankAfter": " before hiring part-time staff.",
+            "phraseJa": "パートの採用を始めるにあたり、社労士に相談して潜在的なリスクを排除する予定だ。",
+            "etymology": "ラテン語 e-（外へ）＋ limen（敷居＝敷居の外へ追い出す）。",
+            "nuance": "単なる軽減ではなく、起こりうるトラブルの芽を徹底的に取り除く万全の対策姿勢。",
+            "synonyms": "reduce risks はリスクを減らすこと。eliminate は要因をゼロに近づけるほど徹底排除する響き。"
+      },
+      {
+            "id": 143,
+            "target": "barely touch",
+            "meaning": "ほとんど手をつけない、ほとんど食べない",
+            "blankBefore": "My wife messaged me saying our daughter ",
+            "blankAfter": " her baby food today.",
+            "answerInContext": "barely touched",
+            "phraseJa": "奥さんから、今日は娘が離乳食にほとんど手をつけなかったと連絡が来ていた。",
+            "etymology": "barely（かろうじて・ほとんど〜ない）＋ touch（触れる）。",
+            "nuance": "料理や作業に手を出さず、お皿の量がほとんど減っていない様子を自然に表す。",
+            "synonyms": "not eat much は淡々とした事実。barely touch は一口かじったか手付かずかという見た目の少なさが伝わる。"
+      },
+      {
+            "id": 144,
+            "target": "be in a bad mood",
+            "meaning": "機嫌が悪い、不機嫌だ",
+            "blankBefore": "I headed home thinking she must ",
+            "blankAfter": ", but that wasn't the case at all.",
+            "phraseJa": "機嫌が悪いんだろうなと思いながら家に帰ったが、そんなことは全然なかった。",
+            "etymology": "in（〜の状態の中に）＋ a bad mood（悪い気分・機嫌）。",
+            "nuance": "怒りというより、疲れやモヤモヤで機嫌が優れない状態をやわらかく表す（反対は in a good mood）。",
+            "synonyms": "angry は怒りの感情そのもの。be in a bad mood は不機嫌なムードになっている日常表現。"
+      },
+      {
+            "id": 145,
+            "target": "that wasn't the case at all",
+            "meaning": "そんなことは全然なかった",
+            "blankBefore": "I worried the new workflow would confuse the staff, but ",
+            "blankAfter": ".",
+            "phraseJa": "新しい業務フローでスタッフが混乱するかと心配したが、そんなことは全然なかった。",
+            "etymology": "that（その推測）＋ wasn't the case（事実・実情ではなかった）＋ at all（まったく）。",
+            "nuance": "事前の予想や思い込みが、実際にはまったく当てはまらなかったことをスッキリ打ち消す。",
+            "synonyms": "I was wrong は自分の間違いに焦点。こちらは想定していた状況自体が成り立たなかった客観表現。"
+      },
+      {
+            "id": 146,
+            "target": "stay awake",
+            "meaning": "起きたままでいる、眠らずにいる",
+            "blankBefore": "I tried putting our daughter to sleep, though she didn't seem sleepy yet and ",
+            "blankAfter": ".",
+            "answerInContext": "stayed awake",
+            "phraseJa": "寝かしつけをしたが、まだ娘が眠くなかったようで起きていた。",
+            "etymology": "stay（とどまる）＋ awake（目を覚ましている）。",
+            "nuance": "寝る時間や寝かしつけの場面で、眠りに落ちずに覚醒したままでいる状態を表す。",
+            "synonyms": "not sleep は単に寝ない事実。stay awake は寝るべき状況でも意識を保って起き続けている様子。"
+      },
+      {
+            "id": 147,
+            "target": "stir-fry",
+            "meaning": "炒める、炒め物",
+            "blankBefore": "After taking a shower, I quickly ",
+            "blankAfter": " some pork with whatever I had in the fridge.",
+            "answerInContext": "stir-fried",
+            "phraseJa": "シャワーを浴びて、冷蔵庫にあったもので豚肉をサッと炒めた。",
+            "etymology": "stir（かき混ぜる）＋ fry（油で加熱する）。",
+            "nuance": "フライパンや鍋の中で混ぜながら手早く火を通す調理法を表す日常の定番語。",
+            "synonyms": "fry は揚げる・焼く全般。stir-fry はかき混ぜながら手早く炒める動作がはっきり伝わる。"
+      },
+      {
+            "id": 148,
+            "target": "make sounds",
+            "meaning": "音を出す、声を出す",
+            "blankBefore": "Lately, our daughter has been ",
+            "blankAfter": ", even though they aren't actual words yet.",
+            "answerInContext": "making more sounds",
+            "phraseJa": "最近、娘は言葉にはなっていないが音を発することが増えてきた。",
+            "etymology": "make（生み出す）＋ sounds（音・声）。",
+            "nuance": "言葉になる前の赤ちゃんの喃語や発声、物音など「音を生み出すこと」全般に使える。",
+            "synonyms": "speak / talk は意味のある言葉で話すこと。言葉になる前の発声なら make sounds が自然。"
+      },
+      {
+            "id": 149,
+            "target": "actual words",
+            "meaning": "本物の言葉、実際の単語",
+            "blankBefore": "She isn't saying ",
+            "blankAfter": " yet, just babbling happily every evening.",
+            "phraseJa": "まだ実際の言葉は話していないが、毎晩ご機嫌におしゃべりしている。",
+            "etymology": "actual（実際の・現実の）＋ words（言葉）。",
+            "nuance": "単なる声や身振りと対比させて、「意味のある本物の言葉・単語」であることを示す。",
+            "synonyms": "words 単体よりも actual をつけることで「音ではなく実際の言葉」という対比が際立つ。"
+      },
+      {
+            "id": 150,
+            "target": "any day now",
+            "meaning": "もうすぐ、今か今かと待たれるほど近く",
+            "blankBefore": "She'll be eight months old soon—could she start speaking words ",
+            "blankAfter": "?",
+            "phraseJa": "まもなく8か月。もうすぐ言葉を発するのか！？",
+            "etymology": "any day（今日も含め近い日のどれか＝いつ起きてもおかしくない日）＋ now。",
+            "nuance": "「今日明日にも・もうすぐ」という期待感やワクワク感を込めて未来を語る口語表現。",
+            "synonyms": "soon は一般的な近未来。any day now は時期が熟して今か今かと心待ちにする臨場感が増す。"
+      },
+      {
+            "id": 151,
+            "target": "engagement",
+            "meaning": "エンゲージメント、仕事やチームへの主体的な関わり",
+            "blankBefore": "Giving operators more ownership has noticeably improved ",
+            "blankAfter": " in our call center.",
+            "phraseJa": "オペレーターにより多くの裁量を持たせたことで、コールセンターのエンゲージメントが目に見えて向上した。",
+            "etymology": "engage（歯車が噛み合う・約束して関わる）＋ -ment。",
+            "nuance": "言われた仕事だけをこなすのではなく、自分事として前向きに心を寄せて関わっている状態。",
+            "synonyms": "motivation は個人の内側のやる気。engagement は個人と組織・仕事との双方向の愛着や主体性を指す。"
+      },
+      {
+            "id": 152,
+            "target": "recognition",
+            "meaning": "承認、功績・努力をきちんと認めること",
+            "blankBefore": "Regular ",
+            "blankAfter": " from managers keeps call center staff motivated during busy seasons.",
+            "phraseJa": "マネージャーからの定期的な承認があることで、繁忙期でもコールセンターのスタッフの意欲が保たれる。",
+            "etymology": "re-（再び）＋ cognoscere（知る＝価値を改めて認識する）。",
+            "nuance": "日々の地道な貢献や成果に光を当て、リーダーや組織として正しく認めて価値づけること。",
+            "synonyms": "praise はその場で言葉にして褒めること。recognition は貢献や役割を見極めて公に認める承認を指す。"
+      },
+      {
+            "id": 153,
+            "target": "praise",
+            "meaning": "称賛、褒めること・褒め言葉",
+            "blankBefore": "The supervisor offered genuine ",
+            "blankAfter": " for how calmly the new operator handled a difficult call.",
+            "phraseJa": "スーパーバイザーは、新人オペレーターが難しい電話に落ち着いて対応したことを心から称賛した。",
+            "etymology": "ラテン語 pretium（価値をつけること・高く評価すること）。",
+            "nuance": "具体的な良い行動や出来栄えに対して、その場で感情を込めて高く褒めたたえること。",
+            "synonyms": "compliment は見た目やセンスへのライトな褒め言葉。praise は努力や立派な対応への本格的な称賛。"
+      },
+      {
+            "id": 154,
+            "target": "stick to a budget",
+            "meaning": "予算を守る、予算内に収める",
+            "blankBefore": "Our purchasing team works closely with OEM suppliers to ",
+            "blankAfter": " without sacrificing quality.",
+            "phraseJa": "当社の購買チームは、品質を犠牲にすることなく予算内に収めるため、OEMサプライヤーと密に連携している。",
+            "etymology": "stick to（ピタッとくっついて離れない）＋ a budget（予算）。",
+            "nuance": "誘惑や想定外の出費があっても、最初に決めた上限ラインをはみ出さずに貫く姿勢。",
+            "synonyms": "stay within a budget は数値的な範囲内。stick to a budget は予算方針をブレずに守り抜く意志が強い。"
+      },
+      {
+            "id": 155,
+            "target": "reputation",
+            "meaning": "評判、世間の評価、信用",
+            "blankBefore": "We've built a strong ",
+            "blankAfter": " among dental clinics for reliable next-day delivery.",
+            "phraseJa": "当社は、確実な翌日配送によって歯科医院の間で高い評価と信頼を築いてきた。",
+            "etymology": "re-（繰り返し）＋ putare（考える・見なす＝人々から繰り返し評価されること）。",
+            "nuance": "実績や行動の積み重ねによって周囲から下される実質的な評判・ブランド評価。",
+            "synonyms": "image は表面的な印象。reputation は実績の裏付けを伴う世間からの実質的な評判・信用を指す。"
+      },
+      {
+            "id": 156,
+            "target": "take effect",
+            "meaning": "発効する、効力を発する、適用開始となる",
+            "blankBefore": "The revised pricing from our overseas OEM suppliers will ",
+            "blankAfter": " starting next month.",
+            "phraseJa": "海外OEMサプライヤーからの改定価格は、来月から適用開始となる。",
+            "etymology": "take（帯びる）＋ effect（効果・効力）。",
+            "nuance": "法律・価格改定・ルール・薬などが、実際の現実世界で効力を持って働き始めるタイミング。",
+            "synonyms": "come into force は法律・条約向けの非常に硬い表現。take effect は価格改定から薬まで最も汎用性が高い。"
+      },
+      {
+            "id": 157,
+            "target": "battleground",
+            "meaning": "戦場、主戦場、激しい競争・対立の場",
+            "blankBefore": "Digital ordering platforms have become the key ",
+            "blankAfter": " for dental supply companies.",
+            "phraseJa": "デジタル発注プラットフォームは、歯科用品メーカー各社にとって競争の主戦場となっている。",
+            "etymology": "battle（戦い）＋ ground（土地・場）。",
+            "nuance": "シェアを奪い合う市場の「主戦場」や、選挙・議論で勝敗を分ける「激戦区・最大の争点」を表す比喩。",
+            "synonyms": "battlefield は物理的な戦地そのもの。battleground は市場競争や選挙などの比喩的な主戦場に非常に強い。"
       }
-    ];
+];
 
     // ==========================================
     // Anki式 間隔反復（SRS）データ管理
@@ -2120,9 +2306,18 @@
       const notesBox = document.getElementById("quiz-notes-box");
       const etymEl = document.getElementById("quiz-etymology");
       const nuanceEl = document.getElementById("quiz-nuance");
-      if (item.etymology || item.nuance) {
+      const synRow = document.getElementById("quiz-synonyms-row");
+      const synEl = document.getElementById("quiz-synonyms");
+
+      if (item.etymology || item.nuance || item.synonyms) {
         etymEl.textContent = item.etymology || "—";
         nuanceEl.textContent = item.nuance || "—";
+        if (item.synonyms) {
+          synEl.textContent = item.synonyms;
+          synRow.classList.remove("hidden");
+        } else {
+          synRow.classList.add("hidden");
+        }
         notesBox.classList.remove("hidden");
       } else {
         notesBox.classList.add("hidden");
