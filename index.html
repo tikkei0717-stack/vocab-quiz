@@ -50,11 +50,11 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Today's Review</span>
             <h2 id="today-due-title" class="text-lg font-extrabold text-slate-900 mt-0.5">
-              今日の復習対象: 157問
+              今日の復習対象: 190問
             </h2>
           </div>
           <span id="total-summary" class="text-xs text-slate-500 font-semibold bg-slate-100 px-2.5 py-1 rounded-full">
-            全157問
+            全190問
           </span>
         </div>
 
@@ -75,14 +75,14 @@
           type="button"
           class="w-full bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 font-bold text-sm py-3 rounded-xl transition"
         >
-          全157問をランダムで開始する
+          全190問をランダムで開始する
         </button>
       </div>
     </section>
 
     <!-- ==================== 2. クイズ画面（iPhoneワン画面収まり最適化） ==================== -->
-    <section id="screen-quiz" class="screen flex-col justify-between flex-1 min-h-0 gap-2">
-      <div class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto">
+    <section id="screen-quiz" class="screen flex-col justify-start flex-1 min-h-0 gap-2.5 overflow-y-auto pb-2">
+      <div class="flex flex-col gap-2 shrink-0">
         <!-- モード＆スケジュールバッジ -->
         <div class="flex items-center justify-between shrink-0">
           <div class="flex items-center gap-1.5">
@@ -113,7 +113,7 @@
         </div>
 
         <!-- フレーズ（穴埋め / 正解表示）カード -->
-        <div class="bg-white rounded-xl p-3.5 shadow-xs border border-blue-200 flex-1 min-h-0 flex flex-col justify-between overflow-y-auto">
+        <div class="bg-white rounded-xl p-3 shadow-xs border border-blue-200 flex flex-col">
           <div>
             <div class="text-[11px] font-bold text-blue-600 mb-1 flex items-center gap-1">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>
@@ -238,7 +238,7 @@
 
   <script>
     // ==========================================
-    // 問題データ（全157問：語源・ニュアンス・類義語比較付き）
+    // 問題データ（全190問：語源・ニュアンス・類義語比較付き）
     // ==========================================
     const QUIZ_DATA = [
       {
@@ -2014,6 +2014,373 @@
             "etymology": "battle（戦い）＋ ground（土地・場）。",
             "nuance": "シェアを奪い合う市場の「主戦場」や、選挙・議論で勝敗を分ける「激戦区・最大の争点」を表す比喩。",
             "synonyms": "battlefield は物理的な戦地そのもの。battleground は市場競争や選挙などの比喩的な主戦場に非常に強い。"
+      },
+      {
+            "id": 158,
+            "target": "quantum",
+            "meaning": "量子（の）",
+            "blankBefore": "The ",
+            "blankAfter": " industry is growing fast because people want to solve hard problems quickly.",
+            "phraseJa": "難しい問題を素早く解きたいという需要から、量子産業は急速に伸びている。",
+            "etymology": "ラテン語 quantus（どのくらいの量か＝エネルギーや物理量の最小単位）。",
+            "nuance": "量子力学・量子コンピューターなど、次世代の科学技術や産業を表すキーワード。",
+            "synonyms": "next-generation は「次世代の」全般。quantum は原子・電子レベルの物理法則を応用する最先端分野を指す。"
+      },
+      {
+            "id": 159,
+            "target": "apply",
+            "meaning": "応用する、適用する",
+            "blankBefore": "Scientists ",
+            "blankAfter": " new ideas to make better medicines.",
+            "phraseJa": "科学者たちはより良い薬を作るために新しいアイデアを応用する。",
+            "etymology": "ラテン語 applicare（ad-「〜へ」＋ plicare「折り重ねる・くっつける」）。",
+            "nuance": "理論や技術を実際の場面や製品開発に「応用する・適用する」。",
+            "synonyms": "use は単に「使う」。apply は学んだ理論や新技術を別の分野や実務に「当てはめて活用する」ニュアンス。"
+      },
+      {
+            "id": 160,
+            "target": "expect A to do",
+            "meaning": "Aが〜することを期待する・見込む",
+            "blankBefore": "We ",
+            "blankAfter": " save time every day.",
+            "answerInContext": "expect the new system to",
+            "phraseJa": "私たちは新しいシステムが毎日の時間を節約してくれることを期待している。",
+            "etymology": "ラテン語 exspectare（ex-「外へ」＋ spectare「じっと見る・待ち望む」）。",
+            "nuance": "将来の見通しや根拠に基づいて「Aが〜することを期待する・見込む」。",
+            "synonyms": "hope は実現を願う気持ち。expect は根拠や流れから「そうなるだろうと見込む・期待する」実務的な表現。"
+      },
+      {
+            "id": 161,
+            "target": "error",
+            "meaning": "誤り、ミス",
+            "blankBefore": "We must check the data carefully to find any ",
+            "blankAfter": " before sending the report.",
+            "phraseJa": "報告書を送る前に誤りがないかデータを注意深く確認しなければならない。",
+            "etymology": "ラテン語 errare（道に迷う・踏み外す）。",
+            "nuance": "計算・システム・データ処理などにおける「誤り・エラー」。",
+            "synonyms": "mistake は人間のうっかりミス全般。error は計算・プログラム・データ処理上の「誤り・誤差」に特に強い。"
+      },
+      {
+            "id": 162,
+            "target": "solve",
+            "meaning": "（問題・課題を）解決する、解く",
+            "blankBefore": "Our team worked together to ",
+            "blankAfter": " the problem quickly.",
+            "phraseJa": "私たちのチームは問題を素早く解決するために協力した。",
+            "etymology": "ラテン語 solvere（結び目を解きほぐす・解放する）。",
+            "nuance": "絡まった問題や難題を解きほぐして「解決する・答えを出す」。",
+            "synonyms": "handle / deal with は問題に「対処・対応する」。solve は原因を取り除いて「完全に解決する」ニュアンス。"
+      },
+      {
+            "id": 163,
+            "target": "exchange",
+            "meaning": "取引所（証券取引所）、交換",
+            "blankBefore": "Investors can buy and sell stocks on a stock ",
+            "blankAfter": " during set hours.",
+            "phraseJa": "投資家は決められた時間帯に証券取引所で株を売買できる。",
+            "etymology": "ex-（外へ・互いに）＋ change（変える・取り替える）。",
+            "nuance": "「互いに交換する場」から証券取引所・商品取引所・為替市場を指す。",
+            "synonyms": "market は市場全般の抽象的な概念。exchange は東京証券取引所（TSE）など売買を成立させる具体的な取引機関。"
+      },
+      {
+            "id": 164,
+            "target": "extend",
+            "meaning": "（時間・期間を）延長する",
+            "blankBefore": "The market decided to ",
+            "blankAfter": " trading hours so more global investors can join.",
+            "phraseJa": "より多くの海外投資家が参加できるよう、市場は取引時間を延長することを決めた。",
+            "etymology": "ラテン語 extendere（ex-「外へ」＋ tendere「引き伸ばす」）。",
+            "nuance": "時間・期限・契約期間などを「延長する・引き伸ばす」。",
+            "synonyms": "expand は面積や規模・領域を「拡大する」。extend は時間・期限・距離などを「長く延ばす」ニュアンス。"
+      },
+      {
+            "id": 165,
+            "target": "thin",
+            "meaning": "（取引・流動性が）薄い、少ない",
+            "blankBefore": "When trading hours become too long, trading volume per hour can become ",
+            "blankAfter": ".",
+            "phraseJa": "取引時間が長くなりすぎると、1時間あたりの取引量が薄くなることがある。",
+            "etymology": "古英語 thynne（薄い・まばらな）。",
+            "nuance": "物理的な「薄い」から転じて、出来高・流動性が「手薄な・まばらな」状態を表す。",
+            "synonyms": "low は数値が「低い」。thin は注文の厚みがなく「出来高が薄くて値動きが荒くなりやすい」市場感覚を表す。"
+      },
+      {
+            "id": 166,
+            "target": "release",
+            "meaning": "公表する、発表する／発表・開示",
+            "blankBefore": "Many companies wait until after market hours to ",
+            "blankAfter": " their earnings reports.",
+            "phraseJa": "多くの企業は取引時間が終わるまで待ってから決算報告を発表する。",
+            "etymology": "ラテン語 relaxare（再び緩める・解き放つ）。",
+            "nuance": "社内に留めていた情報や製品を外へ解き放つイメージから「公表する・開示する・発売する」。",
+            "synonyms": "announce は口頭や公式声明で「告知する」。release は決算資料やデータ・新製品を外部へ「公開・放出する」ニュアンス。"
+      },
+      {
+            "id": 167,
+            "target": "hydropower",
+            "meaning": "水力発電",
+            "blankBefore": "",
+            "blankAfter": " uses the force of moving water to turn turbines and make electricity.",
+            "phraseJa": "水力発電は動く水の力を使ってタービンを回し、電気を作る。",
+            "etymology": "hydro-（ギリシャ語 hydor＝水）＋ power（動力・電力）。",
+            "nuance": "水の流れや落差を利用する再生可能エネルギーの基盤電源。",
+            "synonyms": "hydroelectric power の短縮形で、ニュースやビジネス記事で最もよく使われるコンパクトな表現。"
+      },
+      {
+            "id": 168,
+            "target": "produce",
+            "meaning": "（電気・製品を）生み出す、生産する",
+            "blankBefore": "Clean energy sources ",
+            "blankAfter": " electricity without adding CO2 to the air.",
+            "phraseJa": "クリーンエネルギー源は空気中にCO2を増やすことなく電気を生み出す。",
+            "etymology": "ラテン語 producere（pro-「前へ」＋ ducere「導き出す」）。",
+            "nuance": "電力・製品・成果などを「生み出す・生産する」。make より記事やビジネス文脈で自然。",
+            "synonyms": "make は日常的な「作る」。produce はエネルギーや工業製品を「生産・発電する」公式・実務的な表現。"
+      },
+      {
+            "id": 169,
+            "target": "steady",
+            "meaning": "安定した、着実な",
+            "blankBefore": "Unlike solar or wind power, water power provides a ",
+            "blankAfter": " supply of energy in any weather.",
+            "phraseJa": "太陽光や風力と異なり、水力はどんな天候でも安定したエネルギー供給をもたらす。",
+            "etymology": "stead（場所・定位置）＋ -y（定位置にしっかり留まっている）。",
+            "nuance": "上下に大きくぶれず、一定水準を保ち続ける「安定した・着実な」。",
+            "synonyms": "stable は構造が崩れず「安定している」。steady は供給や成長のペースが途切れず「一定で着実な」ニュアンス。"
+      },
+      {
+            "id": 170,
+            "target": "aging",
+            "meaning": "老朽化した、年数を経た",
+            "blankBefore": "",
+            "blankAfter": " power plants often lose efficiency and need costly repairs.",
+            "phraseJa": "老朽化した発電所は効率が落ちることが多く、高額な修繕が必要になる。",
+            "etymology": "age（年を重ねる・経年する）＋ -ing。",
+            "nuance": "設備・インフラ・人口などの「老朽化した・高齢化している」を表す定番形容詞。",
+            "synonyms": "old は単に「古い」。aging は年月を経て劣化や更新の必要性が高まっている「老朽化しつつある」進行感がある。"
+      },
+      {
+            "id": 171,
+            "target": "guideline",
+            "meaning": "指針、ガイドライン",
+            "blankBefore": "The government updated its basic ",
+            "blankAfter": " to show the future direction of space projects.",
+            "phraseJa": "政府は宇宙プロジェクトの将来の方向性を示すため、基本指針を改定した。",
+            "etymology": "guide（導く・案内する）＋ line（線・道筋）。",
+            "nuance": "進むべき道筋を示す「基本指針・ガイドライン」。",
+            "synonyms": "rule / regulation は違反すると罰則がある「規則・規制」。guideline は方向性や判断基準を示す「指針」。"
+      },
+      {
+            "id": 172,
+            "target": "double",
+            "meaning": "2倍にする（なる）",
+            "blankBefore": "Japan aims to ",
+            "blankAfter": " the size of its space market from 4 trillion to 8 trillion yen.",
+            "phraseJa": "日本は宇宙市場の規模を4兆円から8兆円へと2倍にすることを目指している。",
+            "etymology": "ラテン語 duplus（2重の・2倍の）。",
+            "nuance": "数値や規模を「2倍にする・2倍になる」。目標や実績を簡潔に述べる際に非常に便利。",
+            "synonyms": "increase by 100% と同じ意味だが、動詞 double 1語で「倍増する」とスッキリ表現できる。"
+      },
+      {
+            "id": 173,
+            "target": "satellite",
+            "meaning": "人工衛星",
+            "blankBefore": "Weather and communication ",
+            "blankAfter": " play a key role in both daily life and national safety.",
+            "answerInContext": "satellites",
+            "phraseJa": "気象衛星や通信衛星は、日常生活と国家の安全の両方で重要な役割を果たしている。",
+            "etymology": "ラテン語 satelles（随行者・惑星の周りを回る天体）。",
+            "nuance": "地球の軌道を回って通信・測位・観測を担う「人工衛星」。",
+            "synonyms": "probe は惑星や深宇宙へ向かう「宇宙探査機」。satellite は地球などの周回軌道を回る「人工衛星」。"
+      },
+      {
+            "id": 174,
+            "target": "infrastructure",
+            "meaning": "社会基盤、インフラ",
+            "blankBefore": "Leaders are discussing how to use space technology as national ",
+            "blankAfter": ".",
+            "phraseJa": "指導者たちは宇宙技術を国家インフラとしてどのように活用するかを議論している。",
+            "etymology": "infra-（下の・土台の）＋ structure（構造）。",
+            "nuance": "電気・水道・通信・交通・衛星網など、社会や経済を下支えする不可欠な基盤。",
+            "synonyms": "facility は個別の「施設・設備」。infrastructure は国や都市全体の活動を支える「社会インフラ網全体」を指す。"
+      },
+      {
+            "id": 175,
+            "target": "market value",
+            "meaning": "時価総額、市場価値",
+            "blankBefore": "The total ",
+            "blankAfter": " of US stocks reached 77 trillion dollars after growing rapidly.",
+            "phraseJa": "米国株の時価総額は急成長を経て77兆ドルに達した。",
+            "etymology": "market（市場）＋ value（価値）。",
+            "nuance": "市場で評価されている株式や資産の合計価値＝「時価総額」。",
+            "synonyms": "market capitalization（時価総額）の専門的な響きに対し、market value は平易で会話や記事でも広く通じる。"
+      },
+      {
+            "id": 176,
+            "target": "list",
+            "meaning": "上場する（リストに載せる）",
+            "blankBefore": "Several major tech and space companies chose to ",
+            "blankAfter": " their shares on US markets.",
+            "phraseJa": "複数の大手テック企業や宇宙企業が、自社株を米国市場に上場することを選んだ。",
+            "etymology": "古英語 liste（帯・一覧表）。取引所の銘柄一覧に登録することから転用。",
+            "nuance": "証券取引所に自社株を登録して「上場する（上場させる）」。",
+            "synonyms": "go public は非公開企業が初めて株式公開（IPO）する口語表現。list on ~ は特定の取引所に「上場する」実務表現。"
+      },
+      {
+            "id": 177,
+            "target": "expand",
+            "meaning": "拡大する、広げる",
+            "blankBefore": "US stock markets have ",
+            "blankAfter": " their trading sessions to 23 hours a day.",
+            "answerInContext": "expanded",
+            "phraseJa": "米国株式市場は取引時間帯を1日23時間へと拡大した。",
+            "etymology": "ラテン語 expandere（ex-「外へ」＋ pandere「広げる」）。",
+            "nuance": "規模・領域・市場・時間帯などの枠を大きく「拡大する・広げる」。",
+            "synonyms": "extend は線や時間を「長く延ばす」。expand は面や規模・取引枠を「大きく広げる」イメージ。"
+      },
+      {
+            "id": 178,
+            "target": "regular",
+            "meaning": "通常の、定時の",
+            "blankBefore": "Trading outside ",
+            "blankAfter": " market hours usually has fewer buyers and sellers.",
+            "phraseJa": "通常取引時間外の売買は、通常より買い手と売り手が少なくなる。",
+            "etymology": "ラテン語 regula（定規・規則）に由来。",
+            "nuance": "時間外や特別枠ではない「通常の・定時の」（regular hours＝通常取引時間）。",
+            "synonyms": "normal は状態が「異常ではない・普通」。regular は決められた規則・スケジュール通りの「定時の・通常の」。"
+      },
+      {
+            "id": 179,
+            "target": "call for a delay",
+            "meaning": "延期を求める、先送りを要請する",
+            "blankBefore": "Several overseas suppliers ",
+            "blankAfter": " in implementing the new packaging regulations.",
+            "answerInContext": "called for a delay",
+            "phraseJa": "複数の海外サプライヤーが、新しい包装規制の導入延期を求めた。",
+            "etymology": "call for（声を上げて要求する・呼びかける）＋ a delay（遅延・延期）。",
+            "nuance": "単なる個人的なお願いではなく、公の場やビジネスの場で「延期すべきだ」と強く要請・主張するニュアンス。",
+            "synonyms": "postpone / put off は「延期する」行為そのもの。call for a delay は周囲や決定権者に「延期を要求・提唱する」アクションに焦点。"
+      },
+      {
+            "id": 180,
+            "target": "subsidies for",
+            "meaning": "〜に対する補助金、助成金",
+            "blankBefore": "The government announced new ",
+            "blankAfter": " dental clinics investing in digital equipment.",
+            "phraseJa": "政府は、デジタル機器に投資する歯科医院向けの新たな補助金を発表した。",
+            "etymology": "ラテン語 subsidium（sub-「下に」＋ sedere「座る・支える」＝下から支える資金・援軍）。",
+            "nuance": "自力では進めにくい事業や政策推進に対し、国や自治体が制度的に資金を下支えする硬めのビジネス・行政表現。",
+            "synonyms": "grant は研究やプロジェクトに対して審査の上で与えられる「助成金」。subsidy は産業保護や価格維持のため制度的に支給される「補助金」。"
+      },
+      {
+            "id": 181,
+            "target": "initiative",
+            "meaning": "主導権、新しい取り組み・構想、自発性",
+            "blankBefore": "We launched a new ",
+            "blankAfter": " to reduce order processing errors in the call center.",
+            "phraseJa": "コールセンターでの受注処理ミスを減らすための新しい取り組みを開始した。",
+            "etymology": "ラテン語 initiare（in-「中へ」＋ ire「行く」＝最初に一歩踏み出すこと）。",
+            "nuance": "誰も手をつけていない領域に最初に踏み出すイメージから、「意欲的な新しい取り組み」や「自ら進んで行動する主体性」を表す。",
+            "synonyms": "project / plan は枠組みが決まった計画。initiative は現状を変えるために新しく立ち上げた前向きで意欲的な取り組み・構想。"
+      },
+      {
+            "id": 182,
+            "target": "lighthouse",
+            "meaning": "灯台、道しるべ",
+            "blankBefore": "In a rapidly changing market, clear company values act as a ",
+            "blankAfter": " for employees.",
+            "phraseJa": "急速に変化する市場において、明確な企業理念は従業員にとっての道しるべとなる。",
+            "etymology": "light（光）＋ house（家・建物）。",
+            "nuance": "暗い海を照らす「光の家」。転じて、困難や変化の激しい状況における「道しるべ・指針」という比喩でも使われる。",
+            "synonyms": "beacon は「のろし・信号灯」が由来で、灯台そのものよりも「標識・希望の光」という比喩表現（a beacon of hope）で頻出。"
+      },
+      {
+            "id": 183,
+            "target": "coast guard",
+            "meaning": "沿岸警備隊（※日本では海上保安庁）",
+            "blankBefore": "Heavy fog forced the ",
+            "blankAfter": " to issue a warning to all vessels in the area.",
+            "phraseJa": "濃霧のため、沿岸警備隊はその海域の全船舶に警報を発令せざるを得なかった。",
+            "etymology": "coast（海岸線）＋ guard（守る・警備する組織）。",
+            "nuance": "海難救助、密輸取締り、領海警備など、海の警察と消防を合わせた役割を担う組織。日本の海上保安庁は Japan Coast Guard。",
+            "synonyms": "navy（海軍）は国防や軍事作戦を担う軍隊。coast guard は平時の治安維持や海難救助を行う法執行・救助機関。"
+      },
+      {
+            "id": 184,
+            "target": "come up with",
+            "meaning": "〜を思いつく、〜を提案・捻り出す",
+            "blankBefore": "We need to ",
+            "blankAfter": " a solid staffing plan for the call center before next fall.",
+            "phraseJa": "来年の秋までに、コールセンターのしっかりとした人員配置計画を考え出す必要がある。",
+            "etymology": "come up（水面下から浮かび上がってくる）＋ with（〜を伴って）。",
+            "nuance": "頭の中の深いところからアイデアや解決策が浮かび上がるイメージ。知恵を絞って解決策や資金を「ひねり出す」能動的な表現。",
+            "synonyms": "think of はふと頭の中に「思い浮かぶ・思い出す」。come up with は課題に対して知恵を絞り、解決策や案を「生み出す・用意する」。"
+      },
+      {
+            "id": 185,
+            "target": "defense budget",
+            "meaning": "防衛費、国防予算",
+            "blankBefore": "Lawmakers are debating how to fund the rising ",
+            "blankAfter": " without raising taxes immediately.",
+            "phraseJa": "議員たちは、直ちに増税することなく増加する防衛費の財源をどう確保するか議論している。",
+            "etymology": "defense（防衛・防御）＋ budget（革袋・専用の財布・予算）。",
+            "nuance": "国を外敵から守るためにあらかじめ確保しておく専用の予算枠。政府の公式発表や地政学・経済ニュースで頻出。",
+            "synonyms": "military spending は実際に使われた「軍事支出（実績）」。defense budget は政府が公式に編成・承認する「予算計画」という制度的な響き。"
+      },
+      {
+            "id": 186,
+            "target": "financial burden",
+            "meaning": "経済的負担、財政上の重荷",
+            "blankBefore": "Rising shipping costs from overseas suppliers have placed a heavy ",
+            "blankAfter": " on the company.",
+            "phraseJa": "海外サプライヤーからの輸送費の高騰が、会社に重い経済的負担をかけている。",
+            "etymology": "financial（財政・金銭の）＋ burden（重荷・背負う荷物）。",
+            "nuance": "支払いや資金面の責任がずっしり重い荷物となって肩にのしかかり、生活や経営を圧迫している苦しさを伴う表現。",
+            "synonyms": "expense / cost は単なる「費用・経費」。financial burden は「払うのが大変だ・経営や家計を圧迫する」という重圧を伴う。"
+      },
+      {
+            "id": 187,
+            "target": "spending cuts",
+            "meaning": "歳出削減、経費削減",
+            "blankBefore": "To offset the loss in revenue, management announced strict ",
+            "blankAfter": " across all departments.",
+            "phraseJa": "収益の減少を補うため、経営陣は全部署にわたる厳しい経費削減を発表した。",
+            "etymology": "spending（支出・歳出）＋ cuts（切り落とすこと・削減）。",
+            "nuance": "膨らみすぎた支出の枝葉をハサミでバッサリ切り落とすイメージ。政府の歳出削減や赤字回避のための痛みを伴う予算削減に使う。",
+            "synonyms": "cost reduction は業務効率化や仕入れ見直しによる前向きな「コスト削減」。spending cuts は予算枠そのものを削る強制力や痛みを伴う響き。"
+      },
+      {
+            "id": 188,
+            "target": "sneak in",
+            "meaning": "こっそり入る、忍び込む",
+            "blankBefore": "Since they sleep right next to the living room, I ",
+            "blankAfter": " so I don't wake them up.",
+            "phraseJa": "彼女たちはリビングの隣で寝ているので、起こさないようにこっそりと入る。",
+            "etymology": "sneak（忍び足で動く・こっそり行動する）＋ in（中へ）。",
+            "nuance": "足音を忍ばせ、誰にも気づかれないようにスーッと忍び込むイメージ。家族を起こさないように静かに部屋に入る温かい場面でも使える。",
+            "synonyms": "tiptoe は「つま先立ちで歩く」という歩き方そのもの。sneak in は「気づかれずに中に入る」という状況全体を表す自然な口語。"
+      },
+      {
+            "id": 189,
+            "target": "as quietly as possible",
+            "meaning": "なるべく音を立てないように、できる限り静かに",
+            "blankBefore": "Moving ",
+            "blankAfter": ", I put some instant coffee into my insulated thermos.",
+            "phraseJa": "なるべく音を立てないように動いて、インスタントコーヒーを保温水筒に入れる。",
+            "etymology": "as ＋ quietly（静かに）＋ as possible（可能な限り）。",
+            "nuance": "可能な範囲のギリギリまで静かさの度合いを引き上げた比較表現。早朝の家族への配慮など日常の動作描写に非常に自然。",
+            "synonyms": "without making a sound は「一切の音を立てずに」というゼロ状態の強調。日常の配慮であれば as quietly as possible の方がリアルで自然。"
+      },
+      {
+            "id": 190,
+            "target": "insulated thermos",
+            "meaning": "保温できる水筒、魔法瓶",
+            "blankBefore": "I always carry an ",
+            "blankAfter": " filled with hot coffee to my desk.",
+            "phraseJa": "いつもホットコーヒーを入れた保温水筒をデスクに持っていく。",
+            "etymology": "insulated（ラテン語 insula「島」＝外の空気から隔離・断熱された）＋ thermos（魔法瓶）。",
+            "nuance": "外気から中身を隔離して温度を保つ構造の水筒・ステンレスボトル。",
+            "synonyms": "water bottle は冷たい水や常温用の一般的なプラスチック等の水筒。保温・保冷機能を示したいときは insulated thermos や insulated bottle を使う。"
       }
 ];
 
