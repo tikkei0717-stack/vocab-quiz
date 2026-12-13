@@ -50,11 +50,11 @@
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Today's Review</span>
             <h2 id="today-due-title" class="text-lg font-extrabold text-slate-900 mt-0.5">
-              今日の復習対象: 190問
+              今日の復習対象: 234問
             </h2>
           </div>
           <span id="total-summary" class="text-xs text-slate-500 font-semibold bg-slate-100 px-2.5 py-1 rounded-full">
-            全190問
+            全234問
           </span>
         </div>
 
@@ -75,7 +75,7 @@
           type="button"
           class="w-full bg-blue-50 hover:bg-blue-100 active:bg-blue-200 text-blue-700 border border-blue-200 font-bold text-sm py-3 rounded-xl transition"
         >
-          全190問をランダムで開始する
+          全234問をランダムで開始する
         </button>
       </div>
     </section>
@@ -137,15 +137,15 @@
             <div id="quiz-notes-box" class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 flex flex-col gap-1.5 text-left">
               <div class="leading-snug">
                 <span class="inline-block text-[10px] font-extrabold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded mr-1">語源</span>
-                <span id="quiz-etymology" class="text-[11px] text-slate-700"></span>
+                <span id="quiz-etymology" class="text-[11px] text-slate-700 whitespace-pre-line"></span>
               </div>
               <div class="pt-1.5 border-t border-slate-200/80 leading-snug">
                 <span class="inline-block text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded mr-1">ニュアンス</span>
-                <span id="quiz-nuance" class="text-[11px] text-slate-700"></span>
+                <span id="quiz-nuance" class="text-[11px] text-slate-700 whitespace-pre-line"></span>
               </div>
               <div id="quiz-synonyms-row" class="pt-1.5 border-t border-slate-200/80 leading-snug">
                 <span class="inline-block text-[10px] font-extrabold text-violet-800 bg-violet-100 px-1.5 py-0.5 rounded mr-1">類義語</span>
-                <span id="quiz-synonyms" class="text-[11px] text-slate-700"></span>
+                <span id="quiz-synonyms" class="text-[11px] text-slate-700 whitespace-pre-line"></span>
               </div>
             </div>
           </div>
@@ -238,7 +238,7 @@
 
   <script>
     // ==========================================
-    // 問題データ（全190問：語源・ニュアンス・類義語比較付き）
+    // 問題データ（全234問：語源・ニュアンス・類義語比較付き）
     // ==========================================
     const QUIZ_DATA = [
       {
@@ -2381,6 +2381,497 @@
             "etymology": "insulated（ラテン語 insula「島」＝外の空気から隔離・断熱された）＋ thermos（魔法瓶）。",
             "nuance": "外気から中身を隔離して温度を保つ構造の水筒・ステンレスボトル。",
             "synonyms": "water bottle は冷たい水や常温用の一般的なプラスチック等の水筒。保温・保冷機能を示したいときは insulated thermos や insulated bottle を使う。"
+      },
+      {
+            "id": 191,
+            "target": "embarrassed",
+            "meaning": "恥ずかしい、ばつが悪い、困惑した",
+            "blankBefore": "I felt a bit ",
+            "blankAfter": " when I mispronounced the supplier's name during our online meeting.",
+            "phraseJa": "オンライン会議でサプライヤーの名前を読み間違えたとき、少し恥ずかしい思いをしました。",
+            "etymology": "em-（中に）＋ bar（障害物・かんぬき）。自分の失敗や予測外の出来事で身の置き場がなくなるイメージ。",
+            "nuance": "人前でのちょっとした失敗や照れなど、社会的な気まずさを表す日常・ビジネス頻出表現。",
+            "synonyms": "【ashamed：恥じ入る】道徳的な罪悪感や深い後悔を伴う恥ずかしさ。\n例）He felt deeply ashamed of lying to his team.（彼はチームに嘘をついたことを深く恥じた。）"
+      },
+      {
+            "id": 192,
+            "target": "ashamed",
+            "meaning": "恥じ入って、良心の呵責を感じて",
+            "blankBefore": "He felt deeply ",
+            "blankAfter": " of hiding the quality issue from the client.",
+            "phraseJa": "彼は顧客に品質問題を隠していたことを深く恥じた。",
+            "etymology": "a-（強意）＋ shame（恥・不名誉）。自分の良心や誇りが傷つくイメージ。",
+            "nuance": "単なる照れや気まずさではなく、道徳的な罪悪感や後悔を伴う重い恥ずかしさを表す。",
+            "synonyms": "【embarrassed：恥ずかしい・ばつが悪い】人前でのうっかりミスなど軽い気まずさに使う。\n例）I felt a bit embarrassed when I mispronounced her name.（彼女の名前を読み間違えて少し恥ずかしかった。）"
+      },
+      {
+            "id": 193,
+            "target": "acts of kindness",
+            "meaning": "親切な行為、思いやりのある行動",
+            "blankBefore": "Small ",
+            "blankAfter": ", like helping a new colleague, improve the atmosphere in our call center.",
+            "phraseJa": "新人スタッフを手伝うような小さな親切な行為が、コールセンターの雰囲気を良くします。",
+            "etymology": "act（具体的な1つひとつの行動）の複数形 ＋ kindness（親切心・優しさ）。",
+            "nuance": "親切心という抽象的な感情が、見返りを求めない具体的なアクションとして形になったものを指す。",
+            "synonyms": "【favor：お願い・一肌脱ぐこと】相手から頼まれて行う親切や手助け。\n例）Could you do me a favor and check this invoice?（お願いがあるのですが、この請求書を確認してもらえますか？）"
+      },
+      {
+            "id": 194,
+            "target": "favor",
+            "meaning": "親切な行為、お願い、一肌脱ぐこと",
+            "blankBefore": "Could you do me a ",
+            "blankAfter": " and double-check this supplier quotation?",
+            "phraseJa": "お願いがあるのですが、このサプライヤーの見積書を二重チェックしてもらえますか？",
+            "etymology": "ラテン語 favere（好意を示す・味方する）。",
+            "nuance": "相手からの依頼に応じて「一肌脱ぐ・お願いを聞く」という対人関係の手助けを表す。",
+            "synonyms": "【acts of kindness：自発的な親切行為】見返りや依頼なしに行う思いやりの行動。\n例）Random acts of kindness can brighten your entire day.（ふとした親切がその日一日を明るくしてくれる。）"
+      },
+      {
+            "id": 195,
+            "target": "unexpected",
+            "meaning": "予期せぬ、思いがけない",
+            "blankBefore": "We faced an ",
+            "blankAfter": " surge in orders right after the holiday weekend.",
+            "phraseJa": "連休明け直後に、予期せぬ注文の急増に直面しました。",
+            "etymology": "un-（否定）＋ ex-（外へ）＋ spect（見る）。あらかじめ先を見通していなかった＝想定外のイメージ。",
+            "nuance": "「予想・計画外だった」という事実を冷静に伝えるビジネス・日常の必須形容詞。",
+            "synonyms": "【sudden：突然の】時間的な急激さや驚きを強調する。\n例）A sudden storm delayed our cargo flight.（突然の嵐で貨物便が遅れた。）"
+      },
+      {
+            "id": 196,
+            "target": "sudden",
+            "meaning": "突然の、急な",
+            "blankBefore": "The ",
+            "blankAfter": " drop in temperature caused several water pipes to freeze.",
+            "phraseJa": "気温の急激な低下により、いくつかの水道管が凍結しました。",
+            "etymology": "ラテン語 subire（sub-「下に・ひそかに」＋ ire「行く」＝前触れなく急にやってくる）。",
+            "nuance": "予想外かどうかよりも、「時間的にあっという間・前触れなく急に」というスピード感を強調する。",
+            "synonyms": "【unexpected：予期せぬ】計画や予想の範囲外だったことを冷静に表す。\n例）Thank you for handling the unexpected system trouble calmly.（予期せぬシステムトラブルへの冷静な対応に感謝します。）"
+      },
+      {
+            "id": 197,
+            "target": "go both ways",
+            "meaning": "どちらとも言える、双方に当てはまる／両面がある",
+            "blankBefore": "Good communication ",
+            "blankAfter": "; we need to listen to our suppliers just as much as we share our requests.",
+            "answerInContext": "goes both ways",
+            "phraseJa": "良いコミュニケーションは双方向で成り立つものです。要望を伝えるのと同じくらい、相手の話に耳を傾ける必要があります。",
+            "etymology": "道が「A方向にもB方向にも進める」イメージから、双方向性やメリット・デメリットの両面を表す。",
+            "nuance": "「お互い様・双方向である」という人間関係にも、「良い面と悪い面の両方がある」という分析にも使える。",
+            "synonyms": "【cut both ways：諸刃の剣である】利益にも不利益にもなり得るという少し鋭い比喩表現。\n例）Strict rules can cut both ways in a creative team.（厳格なルールは創造的なチームでは諸刃の剣になり得る。）"
+      },
+      {
+            "id": 198,
+            "target": "cut both ways",
+            "meaning": "諸刃の剣である、利益にも不利益にもなる",
+            "blankBefore": "Automation in customer support can ",
+            "blankAfter": "—it speeds up replies, yet it may feel impersonal.",
+            "phraseJa": "カスタマーサポートの自動化は諸刃の剣になり得る——返信は速くなるが、冷たい印象を与えることもある。",
+            "etymology": "両刃の剣（both ways に切れる刃）が敵だけでなく使い手も傷つけ得ることに由来。",
+            "nuance": "ある施策や性質が「プラス効果と同時にマイナス効果も生み出す」という鋭い二面性を指摘する表現。",
+            "synonyms": "【go both ways：双方に当てはまる・両面がある】より日常的で幅広い双方向性・両面性を表す。\n例）Working from home can go both ways depending on the person.（在宅勤務は人によって良い面も悪い面もある。）"
+      },
+      {
+            "id": 199,
+            "target": "even if",
+            "meaning": "たとえ〜だとしても",
+            "blankBefore": "",
+            "blankAfter": " the shipment is delayed by a few days, we still have enough safety stock in our warehouse.",
+            "phraseJa": "たとえ出荷が数日遅れたとしても、倉庫にはまだ十分な安全在庫があります。",
+            "etymology": "even（平らな・〜でさえ）＋ if（もし〜なら）。極端な仮定が起きても結論は変わらないイメージ。",
+            "nuance": "「まだ起きていない仮定の条件」に対して、たとえそうなっても結論は揺るがないと伝える譲歩表現。",
+            "synonyms": "【even though：〜だけれども（事実）】すでに事実として起きていることに対する逆接。\n例）Even though it was raining, he walked 8,000 steps.（雨が降っていたにもかかわらず、彼は8,000歩歩いた。）"
+      },
+      {
+            "id": 200,
+            "target": "even though",
+            "meaning": "〜だけれども、〜にもかかわらず（事実）",
+            "blankBefore": "",
+            "blankAfter": " the supplier raised their prices, we decided to continue working with them for their quality.",
+            "phraseJa": "サプライヤーは値上げをしたけれども、品質の高さを評価して取引を続けることにした。",
+            "etymology": "even（強意）＋ though（〜だけれども）。現実の事実を認めた上で対比させる表現。",
+            "nuance": "仮定ではなく「すでに起きている確定した事実」を受け入れた上で、それでも〜だと述べる。",
+            "synonyms": "【even if：たとえ〜だとしても（仮定）】未発生の仮定条件に使う。\n例）Even if the price rises, we will still need to order this item.（たとえ価格が上がっても、この商品は発注する必要がある。）"
+      },
+      {
+            "id": 201,
+            "target": "disconnected",
+            "meaning": "つながりが切れた、孤立した、連絡が途絶えた",
+            "blankBefore": "Remote workers sometimes feel ",
+            "blankAfter": " from the rest of the team.",
+            "phraseJa": "リモートワーカーは時として、チームの他のメンバーから孤立しているように感じることがあります。",
+            "etymology": "dis-（分離・否定）＋ connect（つなぐ）。コンセントが抜けて接続がプツンと切れている状態。",
+            "nuance": "システムや電話回線の「切断」にも、本来つながっているべき人との「一体感の喪失」にも使える。",
+            "synonyms": "【isolated：孤立した・隔離された】物理的・地理的にポツンと切り離された状態。\n例）The heavy snow left several mountain villages isolated.（大雪でいくつかの山村が孤立した。）"
+      },
+      {
+            "id": 202,
+            "target": "isolated",
+            "meaning": "孤立した、隔離された、単独の",
+            "blankBefore": "Thankfully, the billing mistake was just an ",
+            "blankAfter": " incident rather than a system-wide flaw.",
+            "phraseJa": "幸いにも、その請求ミスはシステム全体の欠陥ではなく単発の孤立した事例に過ぎなかった。",
+            "etymology": "イタリア語 isola（島）。周囲から切り離されてポツンと島のように独立しているイメージ。",
+            "nuance": "物理的に隔離されている状態や、他と無関係に単独で発生した「単発の・孤立した」事象を表す。",
+            "synonyms": "【disconnected：つながりが切れた】本来つながっていた回線や関係性が途切れた状態。\n例）Our phone lines were temporarily disconnected due to an outage.（障害で電話回線が一時切断された。）"
+      },
+      {
+            "id": 203,
+            "target": "take a step toward",
+            "meaning": "〜に向けて一歩を踏み出す",
+            "blankBefore": "By attending IDS in Cologne, we are ",
+            "blankAfter": " expanding our OEM network.",
+            "answerInContext": "taking a step toward",
+            "phraseJa": "ケルンのIDSに参加することで、私たちはOEMネットワーク拡大に向けた一歩を踏み出します。",
+            "etymology": "ゴール（toward）を見据えて、具体的な最初の一歩（a step）を踏み出す行動のイメージ。",
+            "nuance": "大きな目標や変革に対して、具体的な最初のアクションを起こす瞬間を前向きに表現する。",
+            "synonyms": "【make progress toward：〜に向けて前進する】継続的な進捗のプロセスを表す。\n例）We are making steady progress toward our annual sales goal.（年間売上目標に向けて着実に前進している。）"
+      },
+      {
+            "id": 204,
+            "target": "find out if",
+            "meaning": "〜かどうかを調べる、突き止める",
+            "blankBefore": "Could you contact the manufacturer and ",
+            "blankAfter": " they can ship the samples before Friday?",
+            "phraseJa": "メーカーに連絡して、金曜日までにサンプルを出荷できるかどうか確認してもらえますか？",
+            "etymology": "find（見つける）＋ out（外へ引き出す）。隠れている事実を外へ引っ張り出して白黒（if）はっきりさせるイメージ。",
+            "nuance": "相手に問い合わせたり調査したりして、未確認の事実を「突き止める・知る」実務の必須表現。",
+            "synonyms": "【check if：〜かどうか確認する】手元の資料や画面を見てサッと確認するニュアンス。\n例）Let me check if we have enough stock in the warehouse.（倉庫に十分な在庫があるか確認させてください。）"
+      },
+      {
+            "id": 205,
+            "target": "the results were encouraging",
+            "meaning": "結果は心強いものだった、前向きな結果が出た",
+            "blankBefore": "We tested the new call routing system last week, and ",
+            "blankAfter": ".",
+            "phraseJa": "先週新しい電話振り分けシステムをテストしましたが、結果は非常に前向きなものでした。",
+            "etymology": "encourage（en-「〜にする」＋ courage「勇気」）。結果が関係者に「これならいける！」と勇気を与えるイメージ。",
+            "nuance": "トライアルや検証の数値が、これまでの努力を裏付けて次へ進む自信を与えてくれるときの報告表現。",
+            "synonyms": "【promising：将来性がある・期待できる】今後の成長や成功が見込まれるニュアンス。\n例）The initial trial showed very promising results.（初期試験は非常に期待の持てる結果を示した。）"
+      },
+      {
+            "id": 206,
+            "target": "promising",
+            "meaning": "将来性がある、前途有望な、期待できる",
+            "blankBefore": "This young OEM manufacturer looks very ",
+            "blankAfter": " in terms of both quality and innovation.",
+            "phraseJa": "この新興OEMメーカーは、品質と革新性の両面で非常に将来性がありそうだ。",
+            "etymology": "promise（約束する・見込みがある）＋ -ing。良い未来を約束してくれているイメージ。",
+            "nuance": "人や企業・新しい技術・初期データが「今後大きく伸びそうだ・期待できる」と評価するときに使う。",
+            "synonyms": "【encouraging：心強い・励みになる】これまでの取り組みに対して安心感や勇気を与えるニュアンス。\n例）The feedback from the pilot clinics was very encouraging.（試験導入した医院からの反応はとても心強いものだった。）"
+      },
+      {
+            "id": 207,
+            "target": "have O ~ing",
+            "meaning": "Oに〜させる／Oが〜している状態にする",
+            "blankBefore": "Our new marketing campaign ",
+            "blankAfter": " the center nonstop all morning.",
+            "answerInContext": "had customers calling",
+            "phraseJa": "新しい販促キャンペーンのおかげで、午前中ずっとお客様からセンターに電話がかかりっぱなしでした。",
+            "etymology": "使役動詞 have に現在分詞（~ing）が続き、Oがずっと〜し続けている状況を自分の状況として生み出すイメージ。",
+            "nuance": "単発の指示ではなく、結果として「〜という状態が継続して起きている（電話が鳴り続ける、待たせ続けるなど）」を表す。",
+            "synonyms": "【have O do（原形）：Oに〜してもらう】単発の動作を依頼・指示して完了させる。\n例）I'll have my assistant send you the updated catalog.（アシスタントに最新カタログを送らせます。）"
+      },
+      {
+            "id": 208,
+            "target": "the fifth consecutive year",
+            "meaning": "5年連続",
+            "blankBefore": "Our company has achieved record-high sales for ",
+            "blankAfter": ".",
+            "phraseJa": "当社は5年連続で過去最高の売上高を達成しました。",
+            "etymology": "consecutive（con-「一緒に」＋ sequi「続く」）。鎖の輪が途切れずに連続してつながっているイメージ。",
+            "nuance": "決算報告、プレスリリース、ニュース記事などで「〜年連続」とフォーマルかつ正確に述べる定番。",
+            "synonyms": "【in a row：連続で】日常会話やカジュアルな報告で非常によく使われる表現。\n例）Our team hit its monthly target five times in a row.（私たちのチームは5回連続で月間目標を達成した。）"
+      },
+      {
+            "id": 209,
+            "target": "in a row",
+            "meaning": "連続して、続けて",
+            "blankBefore": "We have won the customer service award three years ",
+            "blankAfter": ".",
+            "phraseJa": "私たちは3年連続でカスタマーサービス賞を受賞しています。",
+            "etymology": "in a row（一列に並んで）。物事が隙間なく一列に並んでいるイメージ。",
+            "nuance": "会話でもビジネスでも非常に自然でリズムの良い「〜回連続・〜年連続」の口語・標準表現。",
+            "synonyms": "【consecutive：連続した】決算やニュース記事などで好まれるフォーマルな形容詞。\n例）Sales grew for the fifth consecutive year.（売上は5年連続で増加した。）"
+      },
+      {
+            "id": 210,
+            "target": "It was the first time since",
+            "meaning": "〜以来初めてのことだった",
+            "blankBefore": "",
+            "blankAfter": " 2019 that we attended an international dental trade show in person.",
+            "phraseJa": "私たちが国際歯科展示会に現地参加したのは、2019年以来初めてのことでした。",
+            "etymology": "過去の基準点（since）から長い空白期間があり、久しぶりにその出来事が起きたことを強調する構文。",
+            "nuance": "「具体的な年や出来事（2019年、パンデミックなど）」を起点にして久しぶりであることを伝える。",
+            "synonyms": "【for the first time in [期間]：〜年ぶりに】期間の長さに焦点を当てる表現。\n例）I visited Germany for the first time in seven years.（7年ぶりにドイツを訪れた。）"
+      },
+      {
+            "id": 211,
+            "target": "for the first time in",
+            "meaning": "〜年ぶりに、〜ぶりの",
+            "blankBefore": "Our call center received over 1,000 calls in a single day ",
+            "blankAfter": " five years.",
+            "phraseJa": "コールセンターが1日に1,000件以上の電話を受けたのは、5年ぶりのことでした。",
+            "etymology": "for the first time（初めて）＋ in [期間]（〜という期間の中で）。",
+            "nuance": "起点となる西暦ではなく「5年ぶり・3か月ぶり」と経過した期間の長さを強調するときに使う。",
+            "synonyms": "【It was the first time since ~：〜以来初めて】具体的な時点や出来事を起点にする表現。\n例）It was the first time since last winter that it snowed so heavily.（これほど大雪が降ったのは去年の冬以来初めてだった。）"
+      },
+      {
+            "id": 212,
+            "target": "overall",
+            "meaning": "全体として、総合的に見ると／全体の",
+            "blankBefore": "",
+            "blankAfter": ", the negotiations with the German supplier went very smoothly.",
+            "phraseJa": "全体として、ドイツのサプライヤーとの交渉は非常にスムーズに進みました。",
+            "etymology": "over（覆う）＋ all（すべて）。すべての要素の上から布をかけて細かい凸凹をならし全体を眺めるイメージ。",
+            "nuance": "複数のデータや要素をすべて合算・総合して評価するときの、会議の総括に欠かせない表現。",
+            "synonyms": "【in general：一般的には】例外はあるが世間の傾向としてそうだと言うときに使う。\n例）In general, dental clinics prefer fast delivery over slight discounts.（一般的に歯科医院はわずかな値引きより迅速な配送を好む。）"
+      },
+      {
+            "id": 213,
+            "target": "in general",
+            "meaning": "一般的には、概して",
+            "blankBefore": "",
+            "blankAfter": ", overseas OEM negotiations take longer than domestic ones.",
+            "phraseJa": "一般的に、海外のOEM交渉は国内の交渉よりも時間がかかります。",
+            "etymology": "in（〜の状態で）＋ general（一般的な・全体の）。個別の例外ではなく大枠の傾向を指す。",
+            "nuance": "個々のケースを合算する overall に対し、「世間一般の傾向として・概して」と語るときに使う。",
+            "synonyms": "【overall：総合的に見ると】複数の要素や結果をすべて踏まえた総括に使う。\n例）Overall, our Q4 performance exceeded expectations.（総合的に見て、第4四半期の業績は期待を上回った。）"
+      },
+      {
+            "id": 214,
+            "target": "drawn by",
+            "meaning": "〜に引き寄せられて、〜に魅力を感じて",
+            "blankBefore": "Thousands of dental professionals visit IDS in Cologne, ",
+            "blankAfter": " the latest innovations in dental technology.",
+            "phraseJa": "最新の歯科技術革新に惹かれ、何千人もの歯科関係者がケルンのIDSを訪れます。",
+            "etymology": "draw（グッと手前に引き寄せる）。磁石に引き寄せられるように、ある魅力やメリットに惹きつけられるイメージ。",
+            "nuance": "分詞構文として文の後半に添えると、ニュース記事やプレゼンのように洗練された因果・理由の描写ができる。",
+            "synonyms": "【attracted by：〜に惹きつけられて】ほぼ同義だが、drawn by は強い引力やトレンドに自然と引き寄せられる響きが強い。\n例）Many clinics are attracted by our 24/7 online ordering.（多くの医院が24時間オンライン発注に魅力を感じている。）"
+      },
+      {
+            "id": 215,
+            "target": "easy access to",
+            "meaning": "〜への容易なアクセス、〜を手軽に利用できること",
+            "blankBefore": "Our e-commerce platform gives dental clinics ",
+            "blankAfter": " thousands of consumables 24/7.",
+            "phraseJa": "当社のECプラットフォームにより、歯科クリニックは24時間365日、何千もの消耗品に手軽に注文・アクセスできます。",
+            "etymology": "access（ac-「〜へ」＋ cess「行く」）。障壁がなく目的の商品・情報へスッと近づいて手に入れられるイメージ。",
+            "nuance": "物理的な交通だけでなく、商品・データ・サービスをストレスなく利用できる強みを伝える定番表現。",
+            "synonyms": "【convenient access to：〜への便利なアクセス】特に交通の便や立地の良さを表すときに好まれる。\n例）The hotel offers convenient access to the exhibition center.（そのホテルは展示会場へのアクセスが便利だ。）"
+      },
+      {
+            "id": 216,
+            "target": "raise concerns about",
+            "meaning": "〜についての懸念を引き起こす、〜への不安の声を上げる",
+            "blankBefore": "Recent raw material price hikes have ",
+            "blankAfter": " shrinking profit margins.",
+            "phraseJa": "最近の原材料価格の高騰は、利益率の縮小に対する懸念を引き起こしています。",
+            "etymology": "raise（下にあるものをグッと持ち上げる）。水面下の不安を議論のテーブルの上に持ち上げて注目させるイメージ。",
+            "nuance": "ある出来事やデータ、または関係者が「周囲に懸念を引き起こす・疑問を提起する」客観的なビジネス表現。",
+            "synonyms": "【express concern about：〜に懸念を表明する】自分自身の心配な気持ちを丁寧に伝える表現。\n例）Several staff members expressed concern about the new shift schedule.（数名のスタッフが新しいシフト表に懸念を表明した。）"
+      },
+      {
+            "id": 217,
+            "target": "eye-opener",
+            "meaning": "目から鱗が落ちるような出来事・気づき",
+            "blankBefore": "Visiting the supplier's factory in person was a real ",
+            "blankAfter": " for our purchasing team.",
+            "phraseJa": "サプライヤーの工場を直接視察したことは、私たちの購買チームにとって本当に目から鱗が落ちる経験でした。",
+            "etymology": "今まで閉じていた目がパッと開く（eye ＋ opener）イメージ。視野や認識を一気に広げてくれる体験。",
+            "nuance": "本や視察・対話を通じてハッとさせられた気づきを、親しみやすく生き生きと伝える表現。",
+            "synonyms": "【revelation：新事実の発覚・啓示】ややフォーマルで劇的な響きを持つ。\n例）The audit findings were a major revelation for management.（監査結果は経営陣にとって大きな発見だった。）"
+      },
+      {
+            "id": 218,
+            "target": "built-in",
+            "meaning": "組み込まれた、備え付けの、本質的に備わっている",
+            "blankBefore": "Our new ordering system has a ",
+            "blankAfter": " reminder feature to prevent missed deadlines.",
+            "phraseJa": "新しい受注システムには、期限漏れを防ぐためのリマインダー機能が組み込まれています。",
+            "etymology": "建物や機械の内部（in）に最初から組み立てられて（built）一体化しているイメージ。",
+            "nuance": "ITシステムの標準機能にも、人間の認知に最初から組み込まれた性質にも使える万能形容詞。",
+            "synonyms": "【inherent：生来の・固有の】硬めの書き言葉で、物事の本質に最初から備わっている性質を指す。\n例）There are inherent risks in overseas procurement.（海外調達には本質的に伴うリスクがある。）"
+      },
+      {
+            "id": 219,
+            "target": "inherent",
+            "meaning": "本来備わっている、固有の、生来の",
+            "blankBefore": "Every investment carries some ",
+            "blankAfter": " risk that cannot be completely eliminated.",
+            "phraseJa": "どんな投資にも、完全には排除できない固有のリスクが伴う。",
+            "etymology": "ラテン語 inhaerere（in-「中に」＋ haerere「くっつく」＝内部にしっかりくっついて離れない）。",
+            "nuance": "その仕組みや性質と切り離せない「本質的・固有の」というフォーマルで知的な響き。",
+            "synonyms": "【built-in：組み込まれた】会話やシステム説明で使いやすい日常・実務表現。\n例）Human memory has built-in limits and biases.（人間の記憶には構造的な限界と偏りが組み込まれている。）"
+      },
+      {
+            "id": 220,
+            "target": "on top of that",
+            "meaning": "その上さらに、加えて",
+            "blankBefore": "Shipping costs have increased, and ",
+            "blankAfter": ", the yen has weakened significantly.",
+            "phraseJa": "輸送費が上昇しており、その上さらに円安が大きく進んでいます。",
+            "etymology": "すでに積み上がった情報や理由の一番てっぺん（on top）に、さらにドンと新しい要素を乗せるイメージ。",
+            "nuance": "スピーキングやエッセイで、良いことでも悪いことでも理由を2つ、3つとリズムよく重ねるときの必須つなぎ言葉。",
+            "synonyms": "【furthermore：さらにその上】論文や公式プレゼンで使う硬めの接続副詞。\n例）The product is durable; furthermore, it is competitively priced.（その製品は耐久性があり、さらに価格競争力もある。）"
+      },
+      {
+            "id": 221,
+            "target": "make complete sense",
+            "meaning": "完全に納得がいく、まったく理にかなっている",
+            "blankBefore": "Once she explained the background of the delay, the supplier's decision ",
+            "blankAfter": ".",
+            "answerInContext": "made complete sense",
+            "phraseJa": "彼女が遅延の背景を説明してくれたことで、サプライヤーの決定は完全に納得のいくものになりました。",
+            "etymology": "make sense（筋が通る）に complete（完全な）を添えて、パズルのピースがすべてハマって腑に落ちる感覚。",
+            "nuance": "相手の説明や本の理論に対して「感情的にも理屈としてもスッと腹落ちする」と伝える自然な同意表現。",
+            "synonyms": "【be logical：論理的だ】客観的・冷静に筋道が通っていると評価する響き。\n例）Your plan to hire part-time staff is completely logical.（パートスタッフを雇う計画は完全に論理的だ。）"
+      },
+      {
+            "id": 222,
+            "target": "spell things out",
+            "meaning": "事細かに明確に説明する、はっきり言葉にして伝える",
+            "blankBefore": "When working with overseas OEM partners, we need to ",
+            "blankAfter": " in our contracts to avoid misunderstandings.",
+            "phraseJa": "海外のOEMパートナーと仕事をする際は、誤解を避けるために契約書で条件を明確に言語化する必要があります。",
+            "etymology": "単語のつづりを1文字ずつ（S-P-E-L-L）すべて外に出すイメージから、空気や推測に頼らず言葉にする意味。",
+            "nuance": "「言わなくても察してくれるだろう」をやめ、前提やルールを省略せず明確に言語化して伝えるビジネス必須表現。",
+            "synonyms": "【explain in detail：詳しく説明する】単に詳細を述べること。\n例）She explained the new workflow in detail during the meeting.（彼女は会議で新しい業務フローを詳しく説明した。）"
+      },
+      {
+            "id": 223,
+            "target": "in front of",
+            "meaning": "〜の目の前に、〜の前で",
+            "blankBefore": "Even if a rule is right ",
+            "blankAfter": " us on a screen, we sometimes miss it.",
+            "phraseJa": "たとえ画面上の目の前にルールが表示されていても、見落としてしまうことがあります。",
+            "etymology": "in ＋ front（正面）＋ of。視界の真正面にある位置関係を表す基本フレーズ。",
+            "nuance": "物理的に「目の前にある」だけでなく、「人前で（in front of people）」という場面でも頻出。",
+            "synonyms": "【ahead of：〜より先に・前方に】時間的・空間的に自分の進行方向の「先に」あるイメージ。\n例）We have a busy week ahead of us.（私たちの前には忙しい1週間が待っている。）"
+      },
+      {
+            "id": 224,
+            "target": "block out",
+            "meaning": "〜を遮断する、頭から締め出す",
+            "blankBefore": "People tend to ",
+            "blankAfter": " information they don't want to hear.",
+            "phraseJa": "人は聞きたくない情報を無意識に遮断する傾向があります。",
+            "etymology": "block（ブロックで塞ぐ）＋ out（外へ締め出す）。光・音・不都合な情報が中に入らないよう壁を作るイメージ。",
+            "nuance": "光や騒音を遮る物理的な意味と、都合の悪い意見や記憶を無意識にシャットアウトする心理的な意味の両方で使う。",
+            "synonyms": "【ignore：無視する】気づいていながら意図的に相手にしないこと。\n例）We cannot ignore the warning signs in the market.（市場の警告サインを無視することはできない。）"
+      },
+      {
+            "id": 225,
+            "target": "blame each other",
+            "meaning": "お互いを責め合う",
+            "blankBefore": "When a mistake happens at work, we shouldn't ",
+            "blankAfter": "; we should improve the system.",
+            "phraseJa": "職場でミスが起きたときは、お互いを責め合うのではなく、仕組みを改善すべきです。",
+            "etymology": "blame（責任を負わせる・非難する）＋ each other（お互いに）。",
+            "nuance": "トラブルが起きたときに個人攻撃や責任の押し付け合いをする不毛な状態を表す。",
+            "synonyms": "【criticize：批判する】作品や政策・やり方の問題点を分析して批評・批判すること。\n例）The report criticized the company's slow response.（その報告書は同社の対応の遅さを批判した。）"
+      },
+      {
+            "id": 226,
+            "target": "fall into a trap",
+            "meaning": "罠に陥る、思い込みにはまる",
+            "blankBefore": "It is easy to ",
+            "blankAfter": " of thinking our common sense works everywhere.",
+            "phraseJa": "自分たちの常識がどこでも通用すると考える罠に陥りがちです。",
+            "etymology": "fall into（〜の中へ落ち込む）＋ a trap（仕掛けられた罠）。",
+            "nuance": "気づかないうちに認知バイアスや思考の落とし穴にスッポリはまり込んでしまう様子を表す。",
+            "synonyms": "【make a mistake：間違いを犯す】単発のミスや誤りに焦点がある。\n例）Everyone makes mistakes when learning a new skill.（新しいスキルを学ぶときは誰でも間違いを犯すものだ。）"
+      },
+      {
+            "id": 227,
+            "target": "become more comfortable with",
+            "meaning": "〜にだんだん慣れてきている、抵抗がなくなる",
+            "blankBefore": "Our newly transferred staff member is ",
+            "blankAfter": " handling customer calls on his own.",
+            "answerInContext": "becoming more comfortable with",
+            "phraseJa": "新しく異動してきたスタッフは、一人で顧客対応の電話をこなすことにだんだん慣れてきています。",
+            "etymology": "become（〜になる）＋ more comfortable（より心地よい・安心できる）＋ with。",
+            "nuance": "最初は緊張や戸惑いがあったが、少しずつ心理的なハードルが下がって安心感が増している成長の過程を表す。",
+            "synonyms": "【get used to：〜に慣れる】繰り返すことで習慣・感覚として慣れる客観的な表現。\n例）It took me a few weeks to get used to the early morning routine.（早朝のルーティンに慣れるのに数週間かかった。）"
+      },
+      {
+            "id": 228,
+            "target": "get used to",
+            "meaning": "〜に慣れる（習慣・感覚として）",
+            "blankBefore": "More clinics are ",
+            "blankAfter": " placing orders through our mobile app instead of by phone.",
+            "answerInContext": "getting used to",
+            "phraseJa": "電話ではなくモバイルアプリで注文することに慣れてきているクリニックが増えています。",
+            "etymology": "get（〜の状態になる）＋ used（使い慣れた）＋ to（〜に対して／後ろは名詞・動名詞）。",
+            "nuance": "新しい環境やツールに何度も触れることで、違和感なく当たり前にこなせるようになるプロセス。",
+            "synonyms": "【become more comfortable with：〜に抵抗がなくなる】精神的な安心感や自信が増すポジティブな慣れ。\n例）She is becoming more comfortable with speaking English in meetings.（彼女は会議で英語を話すことにだんだん慣れてきている。）"
+      },
+      {
+            "id": 229,
+            "target": "in a period of change",
+            "meaning": "変化の時期に、変革期に",
+            "blankBefore": "Our call center is currently ",
+            "blankAfter": " as we reorganize the team and update our workflows.",
+            "phraseJa": "チームの再編成と業務フローの刷新を進めており、現在コールセンターは変革期にあります。",
+            "etymology": "period（ひとまとまりの時間の区切り）＋ of change（変化の）。古いやり方から新しいやり方へ移行している最中。",
+            "nuance": "組織改革や業界の転換点など、変化が進行している過渡期をわかりやすく伝える定番表現。",
+            "synonyms": "【in a period of transition：移行期・過渡期に】ややフォーマルでビジネス文書やプレゼン向きの表現。\n例）The dental industry is in a period of transition toward digital workflows.（歯科業界はデジタル業務フローへの移行期にある。）"
+      },
+      {
+            "id": 230,
+            "target": "in a period of transition",
+            "meaning": "移行期に、過渡期に",
+            "blankBefore": "Clear leadership is essential when a department is ",
+            "blankAfter": ".",
+            "phraseJa": "部署が移行期にあるときは、明確なリーダーシップが不可欠です。",
+            "etymology": "transition（trans-「越えて」＋ ition「行くこと」＝ある状態から別の状態へ移り変わること）。",
+            "nuance": "AからBへと体制や世代が移り変わる「過渡期・移行期」を表す洗練されたビジネス表現。",
+            "synonyms": "【in a period of change：変化の時期に】日常会話でもスピーチでも使いやすい平易な表現。\n例）In a period of change, frequent communication prevents misunderstandings.（変化の時期には頻繁なコミュニケーションが誤解を防ぐ。）"
+      },
+      {
+            "id": 231,
+            "target": "get one's hands on",
+            "meaning": "〜を手に入れる、入手する",
+            "blankBefore": "We finally ",
+            "blankAfter": " the sample units of the new dental scanner from our German partner.",
+            "answerInContext": "got our hands on",
+            "phraseJa": "ドイツのパートナーから、新しい歯科用スキャナーのサンプル機をついに手に入れました。",
+            "etymology": "欲しいものの上に自分の両手（hands）をガシッと乗せて（on）掴み取るイメージ。",
+            "nuance": "希少なもの・待望のサンプル・必要な資料などを「なんとかして手元に引き寄せた」という手触りと達成感がある。",
+            "synonyms": "【obtain：入手する・取得する】契約書やビジネス文書で使うフォーマルな表現。\n例）We need to obtain regulatory approval before selling the device.（その機器を販売する前に薬事承認を取得する必要がある。）"
+      },
+      {
+            "id": 232,
+            "target": "obtain",
+            "meaning": "〜を入手する、取得する",
+            "blankBefore": "Importers must ",
+            "blankAfter": " proper certification before distributing medical devices in Japan.",
+            "phraseJa": "輸入業者は日本で医療機器を販売する前に、適切な認証を取得しなければなりません。",
+            "etymology": "ラテン語 obtinere（ob-「〜に対して」＋ tenere「しっかり保つ」＝自分のものとして手に入れる）。",
+            "nuance": "許可・認証・データ・商品などを正式な手続きや努力を経て「取得する・入手する」フォーマルなビジネス語。",
+            "synonyms": "【get one's hands on：〜を手に入れる】待望のものやレアな品をようやく掴み取る生き生きとした表現。\n例）Many clinics are eager to get their hands on the new composite resin.（多くの医院がその新しいコンポジットレジンを早く手に入れたがっている。）"
+      },
+      {
+            "id": 233,
+            "target": "the company behind",
+            "meaning": "〜を手がけている会社、〜の背後にいる開発・運営元",
+            "blankBefore": "We are planning to meet ",
+            "blankAfter": " the cloud ordering platform at IDS in Cologne.",
+            "phraseJa": "ケルンで開催されるIDSで、そのクラウド発注プラットフォームを手がける企業と面談する予定です。",
+            "etymology": "表舞台に出ている製品やサービスのすぐ後ろ（behind）に立って、それを支え生み出している企業という空間イメージ。",
+            "nuance": "メーカー・開発元・運営会社を問わず「この製品・サービスの仕掛け人となっている企業」とスマートに表現できる。",
+            "synonyms": "【the developer of ~：〜の開発元】ソフトウェアや技術開発に役割を限定する表現。\n例）We contacted the developer of the inventory software for support.（サポートを求めてその在庫管理ソフトの開発元に連絡した。）"
+      },
+      {
+            "id": 234,
+            "target": "make the most of",
+            "meaning": "〜を最大限に活用する、〜を存分に楽しむ",
+            "blankBefore": "I want to ",
+            "blankAfter": " my trip to Cologne by scheduling meetings with potential OEM suppliers.",
+            "phraseJa": "有望なOEMサプライヤーとの面談を組むことで、ケルン出張を最大限に活用したいです。",
+            "etymology": "与えられた時間・チャンス・資源の中から一番大きな割合（the most）を引き出して作り上げるイメージ。",
+            "nuance": "限られた時間や貴重な機会を無駄にせず、100%の成果や喜びを引き出す前向きな表現。",
+            "synonyms": "【make good use of：〜を有効に使う】無駄にせず上手に活用するという落ち着いた表現。\n例）She makes good use of her commuting time by listening to English podcasts.（彼女は英語のポッドキャストを聴いて通勤時間を有効活用している。）"
       }
 ];
 
